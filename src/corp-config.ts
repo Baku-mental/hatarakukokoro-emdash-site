@@ -8,6 +8,8 @@ export const CORP = {
 	// お問い合わせは旧サイトと同じ Google フォーム
 	contactForm:
 		"https://docs.google.com/forms/d/e/1FAIpQLSfu_VmvWvQh8PDcS_BggS04wssUi_aEYG8eabHCV5TuaUOP3A/viewform?embedded=true",
+	// スポットメンタルケアの申し込みフォームの送信先（Google Apps Script のウェブアプリ URL）。コードは hatarakukokoro/tools/spot-apply-gas.js
+	spotApplyGas: "https://script.google.com/macros/s/AKfycbztuHO9NFNcvZCs44LbLgai679XMUOvB_jUOcSOdyWNSB5btzqwYl3XurL-CLLnJVo_/exec",
 	links: {
 		kimochi: "https://kimochi-mental.com/",
 		k4b: "https://kimochi-mental.com/business/", // 旧サイトと同じ（2026-11-14 Rioto OK）

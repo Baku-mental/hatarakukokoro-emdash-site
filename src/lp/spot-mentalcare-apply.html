@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>利用申し込み｜スポットメンタルケア</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#002F57;--teal:#3D9CA3;--teal-dark:#2C7D84;--teal-pale:#DCEFF0;--teal-bg:#ECF6F7;
+  --off:#F9FBFC;--yellow:#EFB03D;--yellow-pale:#FCE3AE;--sub:#4F6478;--line:#DCEFF0;--err:#D6424D;
+  --shadow:0 10px 32px rgba(0,47,87,.08);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;color:var(--navy);line-height:1.8;background:var(--off);-webkit-font-smoothing:antialiased}
+a{color:var(--teal-dark)}
+h1,h2,h3,p{margin:0}
+
+/* header */
+.header{background:#fff;border-bottom:1px solid var(--line)}
+.header__inner{max-width:1120px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:700;font-size:20px;letter-spacing:.04em;text-decoration:none;color:var(--navy)}
+.brand span{color:var(--teal)}
+.header a.back{font-size:14px;color:var(--navy);text-decoration:none}
+
+/* page head */
+.page-head{background:linear-gradient(180deg,var(--teal-bg),var(--off));padding:48px 24px 32px;text-align:center}
+.page-head .label{font-family:Inter,sans-serif;font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--teal-dark)}
+.page-head h1{font-size:clamp(24px,3vw,32px);line-height:1.5;margin-top:6px}
+.page-head p{margin-top:10px;color:var(--sub);font-size:15px}
+.steps{display:flex;justify-content:center;gap:8px;margin-top:24px;flex-wrap:wrap}
+.steps li{list-style:none;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.steps li b{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--teal-pale);color:var(--teal-dark);font-family:Inter,sans-serif;font-size:12px}
+.steps li.is-current{color:var(--navy);border-color:var(--teal)}
+.steps li.is-current b{background:var(--teal);color:#fff}
+.steps{padding:0;margin-bottom:0}
+
+/* layout */
+.wrap{max-width:1120px;margin:0 auto;padding:24px 24px 96px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
+.card{background:#fff;border-radius:24px;box-shadow:var(--shadow);padding:36px 40px}
+.fieldset{border:none;margin:0;padding:0}
+.fieldset + .fieldset{margin-top:12px;padding-top:36px;background:linear-gradient(var(--line),var(--line)) top left/100% 1px no-repeat}
+.fieldset legend{float:left;width:100%}
+.fieldset legend + *{clear:both}
+.fieldset legend{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700;margin-bottom:24px;padding:0}
+.fieldset legend .num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;font-family:Inter,sans-serif;font-size:13px}
+.grid2{display:grid;grid-template-columns:1fr;gap:28px}
+.field{display:flex;flex-direction:column;gap:8px;margin-bottom:28px}
+.grid2 .field{margin-bottom:0}
+.grid2 + .field,.grid2 + .grid2{margin-top:28px}
+label.lbl,.lbl{font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.req{font-size:11px;font-weight:700;color:#fff;background:var(--err);padding:1px 8px;border-radius:4px}
+.opt{font-size:11px;font-weight:700;color:var(--sub);background:#EEF2F5;padding:1px 8px;border-radius:4px}
+.hint{font-size:12px;color:var(--sub)}
+.mailnote{display:flex;gap:6px;align-items:flex-start;font-size:13px;color:var(--sub)}
+.mailnote::before{content:"✉";color:var(--teal-dark);font-size:14px;line-height:1.6}
+input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea{
+  width:100%;font:inherit;font-size:16px;color:var(--navy);background:var(--off);border:1.5px solid #DDE6EA;border-radius:10px;padding:10px 14px;min-height:48px;outline:none;transition:border-color .15s,box-shadow .15s}
+textarea{min-height:110px;resize:vertical;line-height:1.7}
+input:focus,select:focus,textarea:focus{background:#fff;border-color:var(--teal);box-shadow:0 0 0 4px rgba(61,156,163,.15)}
+.is-invalid input,.is-invalid select,.is-invalid textarea{border-color:var(--err)}
+.err{display:none;font-size:12px;color:var(--err);font-weight:500}
+.is-invalid .err{display:block}
+
+/* choice cards */
+.choices{display:grid;gap:10px}
+.choices--3{grid-template-columns:repeat(3,1fr)}
+.choices--4{grid-template-columns:repeat(4,1fr)}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.choice span{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:72px;border:1.5px solid #CCD8DE;border-radius:12px;padding:10px 8px;font-weight:700;font-size:15px;line-height:1.4;background:#fff;transition:all .15s}
+.choice span small{font-size:12px;font-weight:500;color:var(--sub)}
+.choice input:checked + span{border-color:var(--teal);background:var(--teal-bg);box-shadow:0 0 0 3px rgba(61,156,163,.15)}
+.choice input:focus-visible + span{outline:3px solid rgba(61,156,163,.4);outline-offset:2px}
+.is-invalid .choice span{border-color:var(--err)}
+
+.nextflow{margin-top:8px;background:var(--teal-bg);border-radius:16px;padding:24px 24px 8px}
+.nextflow h2{font-size:16px;margin-bottom:6px}
+.nextflow__lead{font-size:13px;color:var(--navy);margin-bottom:16px}
+.nextflow ol{list-style:none;margin:0;padding:0}
+.nextflow li{position:relative;display:flex;gap:14px;padding-bottom:18px}
+.nextflow li:not(:last-child)::before{content:"";position:absolute;left:15px;top:32px;bottom:2px;width:2px;background:#BFE0E3}
+.nextflow .n{width:32px;height:32px;flex:none;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-family:Inter,sans-serif;font-weight:700;font-size:14px}
+.nextflow b{display:block;font-size:15px;line-height:1.5;margin-top:4px}
+.nextflow p{font-size:13px;color:var(--sub);margin-top:2px}
+.check{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:500;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--teal);flex:none}
+.contract-box{border-left:3px solid var(--teal-pale);padding-left:18px;display:grid;gap:28px}
+.contract-box .field{margin:0}
+.contract-box[hidden]{display:none}
+.grid2 .field[data-field="contractDiff"]{margin-top:-14px}
+.choice .pp{display:block;margin-top:4px;font-style:normal;font-family:Inter,sans-serif;font-size:14px;font-weight:700;color:var(--teal-dark)}
+.estimate{background:var(--navy);color:#fff;border-radius:16px;padding:22px 24px;margin:4px 0 28px}
+.estimate__title{font-size:14px;font-weight:700;opacity:.9;margin-bottom:10px}
+.estimate dl{margin:0;display:grid;gap:8px}
+.estimate dl > div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.15)}
+.estimate dt{font-size:14px;opacity:.85}
+.estimate dd{margin:0;text-align:right;font-weight:700;font-size:16px}
+.estimate dd small{display:block;font-size:11px;font-weight:500;opacity:.8}
+.estimate .zero{color:var(--yellow);font-size:18px}
+.estimate s.orig{font-size:13px;font-weight:500;opacity:.7;margin-right:10px}
+.orig-side{font-size:13px;color:var(--sub)}
+.orig-side s{margin-left:4px}
+.estimate .total{border-bottom:none;padding-bottom:0}
+.estimate .total dd{font-family:Inter,"Noto Sans JP",sans-serif;font-size:28px;color:#fff}
+.estimate .total dd small{font-family:"Noto Sans JP",sans-serif}
+.estimate__note{margin-top:12px;font-size:11px;opacity:.75;line-height:1.6}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;background:var(--off);border-radius:12px;padding:14px 16px}
+.agree input{width:20px;height:20px;margin-top:4px;accent-color:var(--teal);flex:none}
+
+.submit{margin-top:32px;text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:60px;min-width:300px;padding:0 36px;border:none;border-radius:999px;font:inherit;font-weight:700;font-size:17px;cursor:pointer;background:linear-gradient(90deg,#3D9CA3,#2F8C93);color:#fff;box-shadow:0 6px 18px rgba(61,156,163,.35);transition:transform .15s,opacity .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn[disabled]{opacity:.6;cursor:wait;transform:none}
+.btn svg{width:18px;height:18px}
+.submit .note{margin-top:12px;font-size:12px;color:var(--sub)}
+.form-error{display:none;margin-top:16px;padding:12px 16px;border-radius:10px;background:#FDECEE;color:var(--err);font-size:14px;font-weight:500;text-align:left}
+.form-error.show{display:block}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* side */
+.side{position:sticky;top:24px;display:flex;flex-direction:column;gap:16px}
+.side .box{background:#fff;border-radius:20px;padding:24px;box-shadow:var(--shadow)}
+.side h3{font-size:15px;margin-bottom:12px}
+.camp{background:var(--yellow-pale)!important;box-shadow:none!important}
+.camp .zero{font-size:16px;font-weight:700}
+.camp .zero b{font-family:Inter,sans-serif;font-size:40px;color:var(--navy);line-height:1}
+.camp p{font-size:12px;color:var(--sub);margin-top:6px}
+.summary dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 12px;font-size:14px}
+.summary dt{color:var(--sub)}
+.summary dd{margin:0;font-weight:700;text-align:right}
+.next ol{margin:0;padding-left:1.2em;font-size:14px;color:var(--sub)}
+.next li{margin:4px 0}
+.side .help{font-size:13px;color:var(--sub)}
+.side .help a{font-weight:700}
+
+/* done */
+.done{display:none;text-align:center;padding:24px 0}
+.done.show{display:block}
+.done .icon{width:72px;height:72px;margin:0 auto 16px;border-radius:50%;background:var(--teal-bg);display:flex;align-items:center;justify-content:center}
+.done .icon svg{width:36px;height:36px}
+.done h2{font-size:24px;line-height:1.5}
+.done p{margin-top:12px;color:var(--sub)}
+.done-steps{list-style:none;padding:0;margin:24px auto 0;display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+.done-steps li{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;background:var(--teal-bg);border-radius:999px;padding:6px 14px}
+.done-steps b{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;align-items:center;justify-content:center;font-size:12px}
+.done .btn{margin-top:28px;text-decoration:none;min-width:240px}
+
+.footer{background:var(--navy);color:#fff;padding:24px;font-size:13px;text-align:center}
+
+@media (max-width:960px){
+  .wrap{grid-template-columns:1fr}
+  .side{position:static;order:-1}
+  .side .summary,.side .next,.side .box:last-child{display:none}
+}
+@media (max-width:600px){
+  .card{padding:28px 20px;border-radius:20px}
+  .grid2{grid-template-columns:1fr;gap:24px}
+  .choices--3,.choices--4{grid-template-columns:1fr 1fr}
+  .btn{min-width:0;width:100%}
+  .steps li{font-size:12px;padding:5px 10px}
+  .header a.back{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header__inner">
+    <a class="brand" href="/spot-mentalcare/">スポット<span>メンタルケア</span></a>
+    <a class="back" href="/spot-mentalcare/">サービス紹介に戻る</a>
+  </div>
+</header>
+
+<section class="page-head">
+  <span class="label">APPLICATION</span>
+  <h1>利用申し込み</h1>
+  <p>ご利用条件をご入力ください。お申し込み後は、担当者が導入までしっかりサポートします。</p>
+</section>
+
+<main class="wrap">
+  <div class="card">
+    <form id="applyForm" novalidate>
+
+      <fieldset class="fieldset">
+        <legend><span class="num">1</span>ご利用条件</legend>
+
+        <div class="field" data-field="headcount">
+          <span class="lbl">対象人数 <span class="req">必須</span></span>
+          <select name="headcount" required>
+            <option value="">選択してください</option>
+            <option>1名</option><option>2名</option><option>3名</option><option>4名</option><option>5名</option>
+            <option>6名</option><option>7名</option><option>8名</option><option>9名</option><option>10名</option>
+            <option>11名以上（要相談）</option>
+          </select>
+          <span class="hint">10名までを目安としています。11名以上の場合もご相談ください。</span>
+          <span class="err">対象人数を選択してください</span>
+        </div>
+
+        <div class="field" data-field="plan">
+          <span class="lbl">カウンセリングのプラン <span class="req">必須</span></span>
+          <div class="choices choices--4" role="radiogroup">
+            <label class="choice"><input type="radio" name="plan" value="月1回／〜60分" data-price="11000" required><span>月1回<small>〜60分</small><em class="pp">¥11,000</em></span></label>
+            <label class="choice"><input type="radio" name="plan" value="月2回／〜60分" data-price="14300"><span>月2回<small>〜60分</small><em class="pp">¥14,300</em></span></label>
+            <label class="choice"><input type="radio" name="plan" value="月4回／〜60分" data-price="28600"><span>月4回<small>〜60分</small><em class="pp">¥28,600</em></span></label>
+            <label class="choice"><input type="radio" name="plan" value="未定（相談したい）"><span>未定<small>相談したい</small></span></label>
+          </div>
+          <span class="hint">金額は1名あたりの月額（税込）です。</span>
+          <span class="err">プランを選択してください</span>
+        </div>
+
+        <div class="field" data-field="term">
+          <span class="lbl">会社・団体の負担期間 <span class="req">必須</span></span>
+          <div class="choices choices--4" role="radiogroup">
+            <label class="choice"><input type="radio" name="term" value="3ヶ月" data-months="3" required><span>3ヶ月</span></label>
+            <label class="choice"><input type="radio" name="term" value="6ヶ月" data-months="6"><span>6ヶ月</span></label>
+            <label class="choice"><input type="radio" name="term" value="12ヶ月" data-months="12"><span>12ヶ月</span></label>
+            <label class="choice"><input type="radio" name="term" value="継続（期間を決めない）"><span>継続<small>期間を決めない</small></span></label>
+          </div>
+          <span class="hint">会社・団体のご契約は最低3ヶ月からです。期間終了後は、本人の希望で個人利用に乗り換えられます。</span>
+          <span class="err">負担期間を選択してください</span>
+        </div>
+
+        <div class="estimate" aria-live="polite">
+          <p class="estimate__title">お見積り（目安・税込）</p>
+          <dl>
+            <div><dt>導入手数料</dt><dd><s class="orig">通常 ¥20,000</s><span class="zero">0円</span><small>リリース記念キャンペーン※</small></dd></div>
+            <div class="total"><dt>月額</dt><dd id="estMonthly">条件を選ぶと表示されます</dd></div>
+          </dl>
+          <p class="estimate__note">※導入手数料0円は2027年3月31日までのお申し込みが対象です。正式な金額は契約書でご案内します。</p>
+        </div>
+
+        <div class="field" data-field="startDate">
+          <label class="lbl" for="startDate">利用開始の希望日 <span class="opt">任意</span></label>
+          <input type="date" id="startDate" name="startDate">
+        </div>
+      </fieldset>
+
+      <fieldset class="fieldset">
+        <legend><span class="num">2</span>お申し込み者の情報</legend>
+
+        <div class="grid2">
+          <div class="field" data-field="orgName">
+            <label class="lbl" for="orgName">会社・事務所・団体名 <span class="req">必須</span></label>
+            <input type="text" id="orgName" name="orgName" autocomplete="organization" required>
+            <span class="err">会社・事務所・団体名を入力してください</span>
+          </div>
+          <div class="field" data-field="orgType">
+            <label class="lbl" for="orgType">業種・団体の種類 <span class="opt">任意</span></label>
+            <select id="orgType" name="orgType">
+              <option value="">選択してください</option>
+              <option>IT・Web</option><option>芸能・ライバー事務所</option><option>介護・福祉</option>
+              <option>医療</option><option>教育</option><option>小売・サービス</option><option>製造</option>
+              <option>NPO・団体</option><option>その他</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="field" data-field="name">
+            <label class="lbl" for="name">ご担当者名 <span class="req">必須</span></label>
+            <input type="text" id="name" name="name" autocomplete="name" required>
+            <span class="err">ご担当者名を入力してください</span>
+          </div>
+          <div class="field" data-field="position">
+            <label class="lbl" for="position">部署・役職 <span class="opt">任意</span></label>
+            <input type="text" id="position" name="position" autocomplete="organization-title">
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="field" data-field="email">
+            <label class="lbl" for="email">メールアドレス <span class="req">必須</span></label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+            <span class="hint mailnote">担当者からのご連絡、導入までのご案内・サポートに使います。契約書（電子契約）も、特にご指定がなければこちらにお送りします。</span>
+            <span class="err">正しいメールアドレスを入力してください</span>
+          </div>
+          <div class="field" data-field="tel">
+            <label class="lbl" for="tel">電話番号 <span class="req">必須</span></label>
+            <input type="tel" id="tel" name="tel" autocomplete="tel" inputmode="tel" required>
+            <span class="err">電話番号を入力してください</span>
+          </div>
+          <div class="field" data-field="contractDiff">
+            <label class="check"><input type="checkbox" id="contractDiff" name="contractDiff" value="別の送付先"><span>契約書の送付先が上記と異なる場合はチェック</span></label>
+          </div>
+          <div class="contract-box" id="contractBox" hidden>
+            <div class="field" data-field="contractEmail">
+              <label class="lbl" for="contractEmail">契約書の送付先メールアドレス</label>
+              <input type="email" id="contractEmail" name="contractEmail" autocomplete="off">
+              <span class="hint">総務・法務のご担当者など、契約手続きを行う方のアドレスをご入力ください。</span>
+              <span class="err">正しいメールアドレスを入力してください</span>
+            </div>
+            <div class="field" data-field="contractName">
+              <label class="lbl" for="contractName">契約手続きのご担当者名 <span class="opt">任意</span></label>
+              <input type="text" id="contractName" name="contractName">
+            </div>
+          </div>
+        </div>
+
+        <div class="field" data-field="message" style="margin-top:28px">
+          <label class="lbl" for="message">ご質問・ご要望 <span class="opt">任意</span></label>
+          <textarea id="message" name="message" placeholder="例）対象の方への案内方法を相談したい、請求書払いを希望 など"></textarea>
+          <span class="hint">対象の方の個人的なご事情（体調や悩みの内容など）は、ここには書かないでください。</span>
+        </div>
+      </fieldset>
+
+      <section class="nextflow" aria-labelledby="nextTitle">
+        <h2 id="nextTitle">お申し込み後の流れ</h2>
+        <p class="nextflow__lead">お申し込み後は、担当者が導入まで伴走します。対象の方への伝え方など、迷うところも一緒に考えますのでご安心ください。</p>
+        <ol>
+          <li><span class="n">1</span><div><b>担当者からご連絡・契約書の送付</b><p>ご入力いただいた内容を確認し、担当者からご連絡します。あわせて、電子契約で契約書をお送りします。</p></div></li>
+          <li><span class="n">2</span><div><b>お支払いと、ご利用者の共有</b><p>ご入金の確認後、利用する方の情報（お名前・メールアドレス）をご共有ください。ご本人への声のかけ方もご相談いただけます。</p></div></li>
+          <li><span class="n">3</span><div><b>スポットメンタルケアからご案内</b><p>対象の方へ、私たちから直接ご利用方法をご案内します。利用開始後も、困りごとがあれば担当者がサポートします。</p></div></li>
+        </ol>
+      </section>
+
+      <div class="field" data-field="agree" style="margin-top:24px">
+        <label class="agree">
+          <input type="checkbox" name="agree" value="同意する" required>
+          <span><a href="/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>に同意します</span>
+        </label>
+        <span class="err">同意が必要です</span>
+      </div>
+
+      <!-- スパム対策（人には見えない） -->
+      <div class="hp" aria-hidden="true"><label>空欄のまま<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+      <div class="submit">
+        <button type="submit" class="btn" id="submitBtn">この内容で申し込む
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+        <p class="note">送信後、担当者からご連絡し、契約書をお送りします。ご契約の締結までは料金は発生しません。</p>
+        <div class="form-error" id="formError" role="alert"></div>
+      </div>
+    </form>
+
+    <div class="done" id="done" role="status" aria-live="polite">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#3D9CA3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div>
+      <h2>お申し込みを受け付けました</h2>
+      <p>受付完了のメールをお送りしました。<br>内容を確認のうえ、担当者からご連絡し、契約書をお送りします。<br>導入まで担当者がサポートしますので、ご不明点はお気軽にお尋ねください。</p>
+      <ol class="done-steps">
+        <li><b>1</b>担当者からご連絡・契約書の締結</li>
+        <li><b>2</b>ご入金・ご利用者情報の共有</li>
+        <li><b>3</b>対象の方へご案内</li>
+      </ol>
+      <a class="btn" href="/spot-mentalcare/">サービス紹介に戻る</a>
+    </div>
+  </div>
+
+  <aside class="side">
+    <div class="box camp">
+      <p class="orig-side">導入手数料 <s>通常 ¥20,000</s></p>
+      <p class="zero"><b>0</b>円<sup>※</sup></p>
+      <p>※「リリース記念キャンペーン」の特典です。2027年3月31日までのお申し込みが対象です。</p>
+    </div>
+    <div class="box summary" aria-live="polite">
+      <h3>入力中のご利用条件</h3>
+      <dl>
+        <dt>対象人数</dt><dd id="sumHeadcount">未選択</dd>
+        <dt>プラン</dt><dd id="sumPlan">未選択</dd>
+        <dt>負担期間</dt><dd id="sumTerm">未選択</dd>
+        <dt>月額合計</dt><dd id="sumMonthly">—</dd>
+      </dl>
+    </div>
+    <div class="box next">
+      <h3>お申し込み後の流れ</h3>
+      <ol>
+        <li>担当者からご連絡・契約書の送付</li>
+        <li>ご入金・ご利用者情報の共有</li>
+        <li>対象の方へご案内・利用開始後もサポート</li>
+      </ol>
+    </div>
+    <div class="box">
+      <p class="help">申し込む前に相談したい方は<br><a href="https://www.jicoo.com/t/remental/e/spot-mentalcare?ref=apply-page">無料相談を予約する</a></p>
+    </div>
+  </aside>
+</main>
+
+<footer class="footer">運営：株式会社remental</footer>
+
+<script>
+/* ===== 設定：GASのウェブアプリURLをここに貼る ===== */
+const GAS_URL = '__GAS_URL__';
+
+(function(){
+  const form = document.getElementById('applyForm');
+  const btn = document.getElementById('submitBtn');
+  const errBox = document.getElementById('formError');
+
+  // 契約書送付先の切り替え
+  const diff = document.getElementById('contractDiff');
+  const box = document.getElementById('contractBox');
+  const cEmail = document.getElementById('contractEmail');
+  diff.addEventListener('change', () => {
+    box.hidden = !diff.checked;
+    cEmail.required = diff.checked;
+    if (diff.checked) cEmail.focus();
+    else { cEmail.value = ''; document.getElementById('contractName').value = ''; cEmail.closest('.field').classList.remove('is-invalid'); }
+  });
+
+  // お見積り（目安）
+  const yen = n => '¥' + n.toLocaleString('ja-JP');
+  function estimate(){
+    const hc = form.headcount.value;
+    const planEl = form.querySelector('input[name=plan]:checked');
+    const m = document.getElementById('estMonthly'), sm = document.getElementById('sumMonthly');
+    const n = parseInt(hc, 10);
+    const price = planEl && planEl.dataset.price ? parseInt(planEl.dataset.price, 10) : null;
+    let txt = '条件を選ぶと表示されます';
+    if (hc.indexOf('11名') === 0 || (planEl && !price)) txt = 'ご相談のうえお見積り';
+    else if (n && price) txt = yen(n * price) + '<small>' + yen(price) + ' × ' + n + '名</small>';
+    m.innerHTML = txt;
+    sm.textContent = (n && price) ? yen(n * price) : '—';
+    return { monthly: (n && price) ? n * price : '' };
+  }
+  form.addEventListener('change', estimate);
+
+  // 右側の条件サマリー
+  const sum = {headcount:'sumHeadcount', plan:'sumPlan', term:'sumTerm'};
+  form.addEventListener('change', e => {
+    const k = e.target.name;
+    if (sum[k]) document.getElementById(sum[k]).textContent = e.target.value || '未選択';
+    const f = e.target.closest('.field'); if (f) f.classList.remove('is-invalid');
+  });
+
+  function validate(){
+    let ok = true, first = null;
+    form.querySelectorAll('.field[data-field]').forEach(f => {
+      const inputs = f.querySelectorAll('input,select,textarea');
+      if (f.closest('[hidden]')) { f.classList.remove('is-invalid'); return; }
+      const req = [...inputs].some(i => i.required);
+      if (!req) return;
+      let valid;
+      const t = inputs[0].type;
+      if (t === 'radio') valid = [...inputs].some(i => i.checked);
+      else if (t === 'checkbox') valid = inputs[0].checked;
+      else if (t === 'email') valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inputs[0].value.trim());
+      else if (t === 'tel') valid = /^[0-9+\-()\s]{9,}$/.test(inputs[0].value.trim());
+      else valid = inputs[0].value.trim() !== '';
+      f.classList.toggle('is-invalid', !valid);
+      if (!valid) { ok = false; if (!first) first = f; }
+    });
+    if (first) { first.scrollIntoView({behavior:'smooth', block:'center'}); const i = first.querySelector('input,select,textarea'); if (i) i.focus({preventScroll:true}); }
+    return ok;
+  }
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    errBox.classList.remove('show');
+    if (!validate()) return;
+
+    const data = Object.fromEntries(new FormData(form).entries());
+    const est = estimate();
+    data.estimateMonthly = est.monthly ? String(est.monthly) : '';
+    data.pageUrl = location.href;
+    data.userAgent = navigator.userAgent;
+    data.utm = location.search;
+
+    btn.disabled = true; btn.firstChild.textContent = '送信中… ';
+    try {
+      // text/plain で送る（GASでCORSの事前確認を発生させないため）
+      const res = await fetch(GAS_URL, {method:'POST', body: JSON.stringify(data)});
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.error || '送信に失敗しました');
+      form.style.display = 'none';
+      document.getElementById('done').classList.add('show');
+      window.scrollTo({top:0, behavior:'smooth'});
+      if (typeof gtag === 'function') gtag('event', 'apply_submit', { plan: data.plan || '', term: data.term || '', headcount: data.headcount || '' });
+    } catch(err) {
+      errBox.textContent = '送信できませんでした。時間をおいて再度お試しいただくか、無料相談の予約ページからご連絡ください。';
+      errBox.classList.add('show');
+      btn.disabled = false; btn.firstChild.textContent = 'この内容で申し込む ';
+    }
+  });
+})();
+</script>
+</body>
+</html>
