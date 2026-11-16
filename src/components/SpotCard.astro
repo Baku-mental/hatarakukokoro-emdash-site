@@ -1,0 +1,74 @@
+---
+/** スポットメンタルケア（/spot-mentalcare/）の小さな案内カード。記事ページのバナーの下に置く（2026-11-16 Rioto 依頼） */
+interface Props {
+	class?: string;
+	/** GA4 で場所を見分けるための ref */
+	ref?: string;
+}
+const { class: className, ref = "hataraku" } = Astro.props;
+---
+
+<a href={`/spot-mentalcare/?ref=${ref}`} class:list={["spot-card", className]}>
+	<span class="spot-card__badge">1名から使える</span>
+	<span class="spot-card__title">気になる「あの人」だけに、<br />公認心理師のカウンセリングを</span>
+	<span class="spot-card__text">全社導入の前に、必要な人へ必要な期間だけ。会社・団体の負担で届けられます。</span>
+	<span class="spot-card__more">スポットメンタルケアを見る</span>
+</a>
+
+<style>
+	.spot-card {
+		display: block;
+		margin-top: 1rem;
+		padding: 1.25rem;
+		border: 1px solid var(--color-teal-pale);
+		border-radius: 12px;
+		background: #fff;
+		color: var(--color-navy);
+		text-decoration: none;
+		box-shadow: 0 2px 10px rgb(0 47 87 / 0.08);
+		transition:
+			transform 0.2s,
+			box-shadow 0.2s;
+	}
+
+	.spot-card:hover {
+		transform: translateY(-2px);
+		box-shadow: 0 6px 18px rgb(0 47 87 / 0.14);
+		color: var(--color-navy);
+	}
+
+	.spot-card__badge {
+		display: inline-block;
+		padding: 2px 10px;
+		border-radius: 999px;
+		background: #fbe68e;
+		font-size: 0.75rem;
+		font-weight: 700;
+	}
+
+	.spot-card__title {
+		display: block;
+		margin-top: 0.6rem;
+		font-weight: 700;
+		line-height: 1.5;
+	}
+
+	.spot-card__text {
+		display: block;
+		margin-top: 0.4rem;
+		font-size: 0.85rem;
+		line-height: 1.7;
+	}
+
+	.spot-card__more {
+		display: block;
+		margin-top: 0.75rem;
+		font-size: 0.85rem;
+		font-weight: 700;
+		color: var(--color-teal-dark);
+	}
+
+	.spot-card__more::after {
+		content: " →";
+	}
+</style>

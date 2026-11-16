@@ -29,7 +29,7 @@ export const ORG = {
 	url: "https://remental.co.jp/",
 	logo: { "@type": "ImageObject", url: "https://remental.co.jp/icon-512.png", width: 512, height: 512 },
 	description:
-		"公認心理師の専門性とテクノロジーで、こころを整える仕組みを個人から社会へ届ける会社。オンラインカウンセリング「Kimochi」、法人向けメンタルウェルネス「Kimochi for Business」、セルフケアアプリ「ココシェ」を運営。",
+		"公認心理師の専門性とテクノロジーで、こころを整える仕組みを個人から社会へ届ける会社。オンラインカウンセリング「Kimochi」、法人向けメンタルウェルネス「Kimochi for Business」、1名から使える法人・団体向けカウンセリング「スポットメンタルケア」、セルフケアアプリ「ココシェ」を運営。",
 	foundingDate: "2022-01",
 	founder: { "@type": "Person", name: "佐藤 利音" },
 	address: { "@type": "PostalAddress", addressRegion: "東京都", addressLocality: "文京区", addressCountry: "JP" },
@@ -37,6 +37,7 @@ export const ORG = {
 	brand: [
 		{ "@type": "Brand", name: "Kimochi", url: "https://kimochi-mental.com/" },
 		{ "@type": "Brand", name: "Kimochi for Business", url: "https://kimochi-mental.com/business/" },
+		{ "@type": "Brand", name: "スポットメンタルケア", url: "https://remental.co.jp/spot-mentalcare/" },
 		{ "@type": "Brand", name: "ココシェ", url: "https://kimochi-care.net/kokoshe/" },
 		{ "@type": "Brand", name: "はたらくこころ研究所", url: "https://remental.co.jp/business/" },
 		{ "@type": "Brand", name: "かぞくる", url: "https://kazokuru.com/" },

@@ -113,6 +113,7 @@ a:hover .arrow{transform:translateX(4px)}
 .svc-navy{background:var(--navy);color:#fff}
 .svc-teal{background:#E8F2F3;color:var(--ink)}
 .svc-amber{background:#FFF4E8;color:var(--ink)}
+.svc-sky{background:#EEF4FB;color:var(--ink)}.svc-sky:hover{color:var(--ink)}.svc-sky .svc-no{color:var(--teal-ink)}.svc-sky .svc-btn{background:var(--teal);color:#fff}
 .svc-navy:hover{color:#fff}.svc-teal:hover,.svc-amber:hover{color:var(--ink)}
 .svc-meta{display:flex;align-items:center;gap:14px}
 .svc-no{font-family:var(--latin);font-size:14px;letter-spacing:.1em}

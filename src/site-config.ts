@@ -123,6 +123,7 @@ export const KENSHU = {
 export const FOOTER_LINKS: Array<{ label: string; href: string; external?: boolean }> = [
 	{ label: "こころ研修ナビ", href: "/business/kenshu/" },
 	{ label: "無料チェックツール", href: "/business/tools/" },
+	{ label: "スポットメンタルケア（1名から）", href: "/spot-mentalcare/" },
 	{ label: "メディア方針", href: "/business/media-policy/" },
 	{ label: "プライバシーポリシー", href: "/business/privacy-policy/" },
 	{ label: "運営会社", href: "https://remental.co.jp/", external: true },
