@@ -151,21 +151,53 @@ const year = new Date().getFullYear();
 						// 申し込み・資料フォーム（Jicoo）へのボタンが押されたら、どのフォームを、ページのどこから開いたかを GA4 に送る
 						// （Jicoo 側には GA4 を入れていないので、サイトで分かるのはここまで）
 						var FORMS = { TsIogv9EWwor: "組織診断", "37kJrBL59zGV": "資料請求", LeMBxTC8QLak: "研修相談", "9PWI47WQnBGw": "講師申し込み" };
+						// 行き先の種類（cta_target）。toB の申し込みは tob_*、Kimochi は toc_kimochi（2026-12-05 依頼）
+						// ボタンに data-cta-target があればそちらを優先する
+						var TARGETS = { TsIogv9EWwor: "tob_contact", "37kJrBL59zGV": "tob_document", LeMBxTC8QLak: "tob_contact", "9PWI47WQnBGw": "provider_apply" };
+						var CTA_LINKS = 'a[href*="jicoo.com/"], a[href*="kimochi-mental.com"], a[href*="/spot-mentalcare/"], a[data-cta-target]';
+						// Kimochi へのリンクに流入元の目印を付ける（utm_campaign は記事のスラッグ、記事以外はパスの最後、トップは top）
+						var slug = location.pathname.replace(/\/+$/, "").split("/").pop() || "top";
+						if (slug === "business") slug = "top";
+						function tagKimochi() {
+							document.querySelectorAll('a[href*="kimochi-mental.com"]').forEach(function (a) {
+								try {
+									var u = new URL(a.href);
+									if (u.searchParams.has("utm_source")) return;
+									u.searchParams.set("utm_source", "hatarakukokoro");
+									u.searchParams.set("utm_medium", "referral");
+									u.searchParams.set("utm_campaign", slug);
+									a.href = u.toString();
+								} catch (err) {}
+							});
+						}
+						if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tagKimochi);
+						else tagKimochi();
 						var PLACES = [
 							[".site-header", "ヘッダー"], [".home-hero", "トップ"], [".k-cta-mid", "記事_文中"],
 							[".k-cta-foot", "記事_記事末"], [".banner--inline", "記事_バナー"], [".banner--rail", "記事_右バナー"], [".rail-cta", "記事_右追従"], [".cta-dock", "記事_下バー"], [".cta-band", "下の帯"],
 							[".kn-modal", "研修ナビ_ポップアップ"], [".kn-provider", "研修ナビ_講師募集"], [".kn-card", "研修ナビ_カード"], [".kn-hero", "研修ナビ_上"], [".site-footer", "フッター"],
 						];
 						document.addEventListener("click", function (e) {
-							var a = e.target.closest && e.target.closest('a[href*="jicoo.com/"]');
+							var a = e.target.closest && e.target.closest(CTA_LINKS);
 							if (!a) return;
-							var m = a.href.match(/\/[fe]\/([A-Za-z0-9]+)/);
+							var form = "その他", target = "";
+							if (a.href.indexOf("jicoo.com/") >= 0) {
+								var m = a.href.match(/\/[fe]\/([A-Za-z0-9]+)/);
+								form = (m && FORMS[m[1]]) || "その他";
+								target = (m && TARGETS[m[1]]) || "";
+							} else if (a.href.indexOf("kimochi-mental.com") >= 0) {
+								form = "Kimochi"; target = "toc_kimochi";
+							} else if (a.href.indexOf("/spot-mentalcare/") >= 0) {
+								form = "スポットメンタルケア"; target = "tob_spot";
+							}
+							if (a.dataset.ctaTarget) target = a.dataset.ctaTarget;
 							var place = "その他";
 							for (var i = 0; i < PLACES.length; i++) {
 								if (a.closest(PLACES[i][0])) { place = PLACES[i][1]; break; }
 							}
 							gtag("event", "cta_click", {
-								form_name: (m && FORMS[m[1]]) || "その他",
+								form_name: form,
+								cta_target: target || "other",
 								cta_place: place,
 								link_text: (a.textContent || a.querySelector("img")?.alt || "").trim().slice(0, 40),
 								transport_type: "beacon",
