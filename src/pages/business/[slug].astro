@@ -173,12 +173,37 @@ const isKimochi = !isEditing && KIMOCHI.slugs.includes(slug);
 const content = isKimochi ? withKimochi(grouped as Array<Record<string, unknown>>, slug) : grouped;
 function withKimochi(blocks: Array<Record<string, unknown>>, s: string) {
 	const lastFoot = blocks.map((b) => b._type === "kGroup" && b.variant === "cta-foot").lastIndexOf(true);
-	return blocks.map((b, i) => {
-		if (b._type !== "kGroup") return b;
-		if (b.variant === "cta-mid") return { _type: "kimochiCta", _key: `${b._key}-kimochi`, variant: "mid", slug: s };
-		if (i === lastFoot) return { _type: "kimochiCta", _key: `${b._key}-kimochi`, variant: "foot", slug: s };
-		return b;
+	const bridges = KIMOCHI.bridges[s] ?? {};
+	const para = (key: string, text: string) => ({
+		_type: "block",
+		_key: key,
+		style: "normal",
+		markDefs: [],
+		children: [{ _type: "span", _key: `${key}-s`, text, marks: [] }],
 	});
+	const textOf = (b: Record<string, unknown> | undefined) =>
+		((b?.children as Array<{ text?: string }> | undefined) ?? []).map((c) => c.text ?? "").join("").trim();
+	const out: Array<Record<string, unknown>> = [];
+	blocks.forEach((b, i) => {
+		const variant =
+			b._type === "kGroup" && b.variant === "cta-mid" ? "mid" : b._type === "kGroup" && i === lastFoot ? "foot" : null;
+		if (!variant) {
+			out.push(b);
+			return;
+		}
+		const br = bridges[variant];
+		if (br) {
+			// 直前の会社向けの誘導文を外す（書き出しが一致したときだけ）。残す文があれば置き換える
+			const prev = out[out.length - 1];
+			if (br.prev && prev?._type === "block" && textOf(prev).startsWith(br.prev)) {
+				out.pop();
+				if (br.prevKeep) out.push(para(`${b._key}-keep`, br.prevKeep));
+			}
+			out.push(para(`${b._key}-bridge`, br.text));
+		}
+		out.push({ _type: "kimochiCta", _key: `${b._key}-kimochi`, variant, slug: s });
+	});
+	return out;
 }
 const contentComponents = { type: { kGroup: WpGroup, kimochiCta: KimochiBlock }, block: PostBlock };
 
