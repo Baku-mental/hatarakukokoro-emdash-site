@@ -20,7 +20,9 @@ import RailCta from "../../components/RailCta.astro";
 import CtaDock from "../../components/CtaDock.astro";
 import PostBlock from "../../components/PostBlock.astro";
 import PopularPosts from "../../components/PopularPosts.astro";
-import { POPULAR_SLUGS } from "../../site-config";
+import { KIMOCHI, POPULAR_SLUGS } from "../../site-config";
+import KimochiCta from "../../components/KimochiCta.astro";
+import KimochiBlock from "../../components/KimochiBlock.astro";
 import { groupWpBlocks } from "../../utils/wp-groups";
 import { legacyWpPath } from "../../utils/wp-legacy";
 import { buildToc, linkedSlugs, splitAtFirstH2 } from "../../utils/toc";
@@ -164,8 +166,21 @@ const popularPosts = POPULAR_SLUGS.map((s) => popularPool.find((p) => p.id === s
 
 // 本文: WordPress の枠（わかること・CTA）を囲み直す。管理画面の編集モードではそのまま渡す
 const isEditing = !!getEditMeta(post.data.content);
-const content = isEditing ? post.data.content : groupWpBlocks(post.data.content);
-const contentComponents = { type: { kGroup: WpGroup }, block: PostBlock };
+const grouped = isEditing ? post.data.content : groupWpBlocks(post.data.content);
+// Kimochi の案内を出す記事（site-config.ts の KIMOCHI.slugs）: 「資料ダウンロード」枠と最後の申し込み枠を Kimochi に差し替える。
+// 途中の申し込み枠（会社向け）はそのまま残す。CMS の中身は変えない
+const isKimochi = !isEditing && KIMOCHI.slugs.includes(slug);
+const content = isKimochi ? withKimochi(grouped as Array<Record<string, unknown>>, slug) : grouped;
+function withKimochi(blocks: Array<Record<string, unknown>>, s: string) {
+	const lastFoot = blocks.map((b) => b._type === "kGroup" && b.variant === "cta-foot").lastIndexOf(true);
+	return blocks.map((b, i) => {
+		if (b._type !== "kGroup") return b;
+		if (b.variant === "cta-mid") return { _type: "kimochiCta", _key: `${b._key}-kimochi`, variant: "mid", slug: s };
+		if (i === lastFoot) return { _type: "kimochiCta", _key: `${b._key}-kimochi`, variant: "foot", slug: s };
+		return b;
+	});
+}
+const contentComponents = { type: { kGroup: WpGroup, kimochiCta: KimochiBlock }, block: PostBlock };
 
 // 目次（H2・H3）。本文の中（最初の H2 の前）と、パソコンの右の列に出す
 const toc = buildToc(post.data.content);
@@ -364,14 +379,14 @@ const updateDate = showUpdated ? formatDate(updatedAt, "long") : null;
 
 					<PopularPosts posts={popularPosts} class="popular--rail" />
 
-					<RailCta />
+					{isKimochi ? <KimochiCta variant="rail" slug={slug} /> : <RailCta />}
 
 				</div>
 			</div>
 		</div>
 	</article>
 
-	<CtaDock />
+	<CtaDock kimochiSlug={isKimochi ? slug : undefined} />
 
 	{
 		otherPostsWithTags.length > 0 && (

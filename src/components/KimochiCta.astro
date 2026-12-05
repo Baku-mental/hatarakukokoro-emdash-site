@@ -1,0 +1,343 @@
+---
+/**
+ * Kimochi（個人向けオンラインカウンセリング）の案内カード（2026-12-05、Rioto のデザイン案をもとに作成）。
+ * variant: mid＝本文の途中（A）、foot＝記事の終わり（B、会社向けの小さなリンク付き）、rail＝パソコンの右の列（C）。
+ * どの記事に出すかは site-config.ts の KIMOCHI.slugs。幅は置き場所に合わせて変わる（コンテナクエリ）。
+ * イラストは装飾なので alt は空。文字は画像にしない（文言を変えやすく、表示を軽くするため）
+ */
+import { LINKS, kimochiUrl } from "../site-config";
+
+interface Props {
+	variant: "mid" | "foot" | "rail";
+	slug: string;
+}
+
+const { variant, slug } = Astro.props;
+const href = kimochiUrl(slug);
+---
+
+{
+	variant === "mid" && (
+		<aside class="kc-card kc-card--mid" aria-label="Kimochi のご案内">
+			<div class="kc-grid kc-grid--mid">
+				<div class="kc-body">
+					<p class="kc-badge">ひとりで抱えていませんか</p>
+					<p class="kc-title">職場の悩み、公認心理師に話してみませんか？</p>
+				</div>
+				<img class="kc-img kc-img--mid" src="/business/images/kimochi/kimochi-cta-relax.jpg" width="440" height="329" alt="" loading="lazy" decoding="async" />
+				<a class="kc-btn" href={href} target="_blank" rel="noopener" data-cta-target="toc_kimochi">
+					Kimochiで相談してみる
+					<svg class="kc-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+				</a>
+			</div>
+		</aside>
+	)
+}
+
+{
+	variant === "foot" && (
+		<aside class="kc-card kc-card--foot" aria-label="Kimochi のご案内">
+			<div class="kc-grid kc-grid--foot">
+				<div class="kc-body">
+					<p class="kc-title kc-title--lg"><span class="kc-mark">その悩み、ひとりで抱えなくて大丈夫です</span></p>
+					<p class="kc-text">Kimochiは、公認心理師にスマホで相談できるオンラインカウンセリングです。顔を出さずに、自分のペースで話せます。</p>
+				</div>
+				<img class="kc-img kc-img--foot" src="/business/images/kimochi/kimochi-cta-man.jpg" width="440" height="406" alt="" loading="lazy" decoding="async" />
+				<a class="kc-btn" href={href} target="_blank" rel="noopener" data-cta-target="toc_kimochi">
+					Kimochiを見てみる
+					<svg class="kc-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+				</a>
+			</div>
+			<p class="kc-tob">
+				<a href={LINKS.diagnosis} target="_blank" rel="noopener">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+					人事・総務の方へ：無料の組織診断はこちら
+				</a>
+			</p>
+		</aside>
+	)
+}
+
+{
+	variant === "rail" && (
+		<div class="kc-rail-wrap">
+			<aside class="kc-card kc-card--rail" aria-label="Kimochi のご案内">
+				<p class="kc-badge">働く人のためのカウンセリング</p>
+				<p class="kc-title"><span class="kc-mark">仕事の悩みを、公認心理師に相談</span></p>
+				<p class="kc-text">職場のストレスや人間関係の悩みを、オンラインで気軽に話せます。</p>
+				<img class="kc-img kc-img--rail" src="/business/images/kimochi/kimochi-cta-woman.jpg" width="600" height="271" alt="" loading="lazy" decoding="async" />
+				<a class="kc-btn" href={href} target="_blank" rel="noopener" data-cta-target="toc_kimochi">
+					Kimochiを見てみる
+					<svg class="kc-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+				</a>
+			</aside>
+		</div>
+	)
+}
+
+<style>
+	.kc-card {
+		container-type: inline-size;
+		margin-block: 2rem;
+		padding: 18px;
+		border: 2px solid var(--color-teal);
+		border-radius: 14px;
+		background: #ffffff;
+		color: var(--color-navy);
+	}
+
+	.kc-card p {
+		margin: 0;
+	}
+
+	.kc-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) clamp(96px, 32%, 220px);
+		grid-template-areas:
+			"body img"
+			"btn btn";
+		gap: 14px 12px;
+		align-items: center;
+	}
+
+	.kc-body {
+		grid-area: body;
+		min-width: 0;
+	}
+
+	/* 本文の途中（A）: スマホは「ラベル＋小さなイラスト」の下に見出しを1行で */
+	.kc-grid--mid {
+		grid-template-columns: minmax(0, 1fr) 96px;
+		grid-template-areas:
+			"badge img"
+			"title title"
+			"btn btn";
+		gap: 10px 12px;
+	}
+
+	.kc-grid--mid .kc-body {
+		display: contents;
+	}
+
+	.kc-grid--mid .kc-badge {
+		grid-area: badge;
+		justify-self: start;
+		align-self: center;
+	}
+
+	.kc-grid--mid .kc-title {
+		grid-area: title;
+		margin-top: 0 !important;
+		/* 21文字を1行に収める（幅に合わせて文字の大きさが変わる、最大22px） */
+		font-size: min(22px, calc(100cqi / 21.4));
+		white-space: nowrap;
+	}
+
+	.kc-badge {
+		display: inline-block;
+		padding: 5px 14px;
+		border-radius: 999px;
+		background: var(--color-teal-pale);
+		font-size: 13px;
+		font-weight: 700;
+		line-height: 1.5;
+		color: var(--color-navy);
+	}
+
+	.kc-title {
+		margin-top: 10px !important;
+		font-size: 19px;
+		font-weight: 700;
+		line-height: 1.5;
+		color: var(--color-navy);
+	}
+
+	.kc-title--lg {
+		margin-top: 0 !important;
+		/* 19文字を1行に収める（最大24px） */
+		font-size: min(24px, calc(100cqi / 19.4));
+		white-space: nowrap;
+	}
+
+	/* 見出しの下に淡いティールの線（デザイン案のマーカー） */
+	.kc-mark {
+		background: linear-gradient(transparent 68%, var(--color-teal-pale) 68%);
+		box-decoration-break: clone;
+		-webkit-box-decoration-break: clone;
+	}
+
+	.kc-text {
+		margin-top: 10px !important;
+		font-size: 15px;
+		line-height: 1.8;
+		color: var(--color-text, #171717);
+	}
+
+	.kc-img {
+		grid-area: img;
+		display: block;
+		width: 100%;
+		height: auto;
+		margin: 0;
+		border-radius: 0;
+	}
+
+	.kc-btn {
+		grid-area: btn;
+		white-space: nowrap;
+		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 52px;
+		padding: 12px 36px;
+		border-radius: 10px;
+		background: var(--color-teal);
+		color: #ffffff !important;
+		font-size: 16px;
+		font-weight: 700;
+		line-height: 1.4;
+		text-align: center;
+		text-decoration: none !important;
+		transition: background-color 0.15s;
+	}
+
+	.kc-btn:hover {
+		background: var(--color-teal-dark);
+	}
+
+	.kc-btn:focus-visible {
+		outline: 3px solid var(--color-navy);
+		outline-offset: 3px;
+	}
+
+	.kc-btn__icon {
+		position: absolute;
+		right: 12px;
+		top: 50%;
+		width: 20px;
+		height: 20px;
+		transform: translateY(-50%);
+	}
+
+
+	/* 記事の終わり（B）: スマホは 見出し → イラスト → ボタン の順に縦に並べる */
+	.kc-grid--foot {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas:
+			"body"
+			"img"
+			"btn";
+	}
+
+	.kc-img--foot {
+		justify-self: center;
+		width: min(100%, 220px);
+		border-radius: 999px 999px 12px 12px;
+		background: var(--color-teal-bg);
+	}
+
+	.kc-tob {
+		margin-top: 14px !important;
+		padding-top: 14px;
+		border-top: 1px solid var(--color-border, #e5e5e5);
+		text-align: center;
+		font-size: 14px;
+		font-weight: 700;
+		line-height: 1.6;
+	}
+
+	.kc-tob a {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		color: var(--color-navy) !important;
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+
+	.kc-tob svg {
+		flex: none;
+		width: 18px;
+		height: 18px;
+	}
+
+	/* 本文の幅が広いとき（タブレット・パソコン） */
+	@container (min-width: 520px) {
+		.kc-card--mid,
+		.kc-card--foot {
+			padding: 24px 28px;
+		}
+
+		.kc-grid--mid {
+			grid-template-columns: minmax(0, 1fr) 200px;
+			grid-template-areas:
+				"badge img"
+				"title img"
+				"btn btn";
+			align-items: center;
+		}
+
+		.kc-grid--mid .kc-badge {
+			align-self: end;
+		}
+
+		.kc-grid--mid .kc-title {
+			align-self: start;
+			font-size: min(22px, calc((100cqi - 212px) / 21.4));
+		}
+
+		.kc-title--lg {
+			font-size: min(24px, calc((100cqi - 222px) / 19.4));
+		}
+
+		.kc-grid--foot {
+			grid-template-columns: minmax(0, 1fr) 210px;
+			grid-template-areas:
+				"body img"
+				"btn btn";
+		}
+
+		.kc-img--foot {
+			width: 100%;
+		}
+
+		.kc-btn {
+			font-size: 17px;
+		}
+	}
+
+	/* パソコンの右の列（C）: 申し込みカードと同じく、読み進めても画面に残る */
+	.kc-rail-wrap {
+		flex: 1;
+	}
+
+	.kc-card--rail {
+		position: sticky;
+		top: var(--spacing-6);
+		margin-block: 0;
+		padding: 20px;
+		text-align: left;
+	}
+
+	.kc-card--rail .kc-title {
+		font-size: 19px;
+	}
+
+	.kc-card--rail .kc-text {
+		font-size: 14px;
+		line-height: 1.75;
+	}
+
+	.kc-img--rail {
+		margin-top: 12px;
+		border-radius: 10px;
+	}
+
+	.kc-card--rail .kc-btn {
+		margin-top: 12px;
+		padding-inline: 28px;
+		/* 右の列が狭いときも1行に収める */
+		font-size: min(15px, calc((100cqi - 56px) / 9.2));
+	}
+</style>

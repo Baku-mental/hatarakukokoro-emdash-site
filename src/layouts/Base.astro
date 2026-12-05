@@ -154,15 +154,17 @@ const year = new Date().getFullYear();
 						// 行き先の種類（cta_target）。toB の申し込みは tob_*、Kimochi は toc_kimochi（2026-12-05 依頼）
 						// ボタンに data-cta-target があればそちらを優先する
 						var TARGETS = { TsIogv9EWwor: "tob_contact", "37kJrBL59zGV": "tob_document", LeMBxTC8QLak: "tob_contact", "9PWI47WQnBGw": "provider_apply" };
-						var CTA_LINKS = 'a[href*="jicoo.com/"], a[href*="kimochi-mental.com"], a[href*="/spot-mentalcare/"], a[data-cta-target]';
-						// Kimochi へのリンクに流入元の目印を付ける（utm_campaign は記事のスラッグ、記事以外はパスの最後、トップは top）
+						var CTA_LINKS = 'a[href*="jicoo.com/"], a[href*="kimochi-mental.com"], a[href*="kimochi-care.net/lp_v2"], a[href*="/spot-mentalcare/"], a[data-cta-target]';
+						// Kimochi へのリンク（はたらくこころ研究所からの案内先は https://kimochi-care.net/lp_v2_work/ 、2026-12-05 Rioto 指定）に流入元の目印を付ける（utm_campaign は記事のスラッグ、記事以外はパスの最後、トップは top）
 						var slug = location.pathname.replace(/\/+$/, "").split("/").pop() || "top";
 						if (slug === "business") slug = "top";
 						function tagKimochi() {
-							document.querySelectorAll('a[href*="kimochi-mental.com"]').forEach(function (a) {
+							document.querySelectorAll('a[href*="kimochi-mental.com"], a[href*="kimochi-care.net/lp_v2"]').forEach(function (a) {
 								try {
 									var u = new URL(a.href);
 									if (u.searchParams.has("utm_source")) return;
+									// Kimochi 側の登録で流入元がわかる目印（yururi の ?ref=yururi と同じ形、2026-12-05 Rioto 指定）
+									if (!u.searchParams.has("ref")) u.searchParams.set("ref", "hataraku");
 									u.searchParams.set("utm_source", "hatarakukokoro");
 									u.searchParams.set("utm_medium", "referral");
 									u.searchParams.set("utm_campaign", slug);
@@ -173,7 +175,7 @@ const year = new Date().getFullYear();
 						if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tagKimochi);
 						else tagKimochi();
 						var PLACES = [
-							[".site-header", "ヘッダー"], [".home-hero", "トップ"], [".k-cta-mid", "記事_文中"],
+							[".site-header", "ヘッダー"], [".home-hero", "トップ"], [".k-cta-mid", "記事_文中"], [".kc-card--mid", "記事_文中"], [".kc-card--foot", "記事_記事末"], [".kc-card--rail", "記事_右追従"],
 							[".k-cta-foot", "記事_記事末"], [".banner--inline", "記事_バナー"], [".banner--rail", "記事_右バナー"], [".rail-cta", "記事_右追従"], [".cta-dock", "記事_下バー"], [".cta-band", "下の帯"],
 							[".kn-modal", "研修ナビ_ポップアップ"], [".kn-provider", "研修ナビ_講師募集"], [".kn-card", "研修ナビ_カード"], [".kn-hero", "研修ナビ_上"], [".site-footer", "フッター"],
 						];
@@ -185,7 +187,7 @@ const year = new Date().getFullYear();
 								var m = a.href.match(/\/[fe]\/([A-Za-z0-9]+)/);
 								form = (m && FORMS[m[1]]) || "その他";
 								target = (m && TARGETS[m[1]]) || "";
-							} else if (a.href.indexOf("kimochi-mental.com") >= 0) {
+							} else if (a.href.indexOf("kimochi-mental.com") >= 0 || a.href.indexOf("kimochi-care.net/lp_v2") >= 0) {
 								form = "Kimochi"; target = "toc_kimochi";
 							} else if (a.href.indexOf("/spot-mentalcare/") >= 0) {
 								form = "スポットメンタルケア"; target = "tob_spot";

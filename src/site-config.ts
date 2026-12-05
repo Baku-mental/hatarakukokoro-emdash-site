@@ -39,6 +39,35 @@ export const SIDE_BANNER = {
 };
 
 /**
+ * Kimochi（個人向けオンラインカウンセリング）の案内（2026-12-05 Rioto 依頼）。
+ * slugs の記事だけ、本文の「資料ダウンロード」枠と最後の申し込み枠・右の列の申し込みカード・スマホの下のバーを
+ * Kimochi の案内に差し替える（会社向けは記事末に小さなリンクで残す）。元に戻すときは slugs から消すだけ。
+ * 記事のタイトル・本文・見出しは変えない（順位を崩さないため）。
+ * リンクには ?ref=hataraku と UTM（utm_campaign は記事のスラッグ）を付ける。GA4 では cta_target=toc_kimochi
+ */
+export const KIMOCHI = {
+	href: "https://kimochi-care.net/lp_v2_work/",
+	/** 第1段（2026-12 から約2週間）: 悩む本人が読んでいる記事6本 */
+	slugs: [
+		"crusher-joshi",
+		"fukihara",
+		"moraharu-shokuba",
+		"buka-kara-harassment",
+		"kyushoku-itsukara",
+		"kyushoku-chu-taishoku",
+	],
+};
+
+export function kimochiUrl(slug: string): string {
+	const u = new URL(KIMOCHI.href);
+	u.searchParams.set("ref", "hataraku");
+	u.searchParams.set("utm_source", "hatarakukokoro");
+	u.searchParams.set("utm_medium", "referral");
+	u.searchParams.set("utm_campaign", slug);
+	return u.toString();
+}
+
+/**
  * 記事ページの「人気記事」（上から1位〜）。EmDash には閲覧数がないので手で選ぶ。
  * 最初は WordPress の人気記事ウィジェット（閲覧数順、2026-11-08 時点）と同じ5本
  */

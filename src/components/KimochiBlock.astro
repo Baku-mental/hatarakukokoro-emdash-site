@@ -1,0 +1,12 @@
+---
+/** 本文の中に差し込む Kimochi の案内（[slug].astro で kGroup の CTA を置き換えたもの）。中身は KimochiCta */
+import KimochiCta from "./KimochiCta.astro";
+
+interface Props {
+	node: { variant: "mid" | "foot"; slug: string };
+}
+
+const { node } = Astro.props;
+---
+
+<KimochiCta variant={node.variant} slug={node.slug} />

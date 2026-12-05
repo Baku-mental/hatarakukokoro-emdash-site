@@ -4,14 +4,30 @@
  * しつこくならないように: 本文を少し読み進めてから出す、本文中の CTA・バナー・フッターが見えている間は隠す、
  * × で閉じたらその回の訪問（タブを閉じるまで）は出さない。パソコン（右の列がある幅）では出さない
  */
-import { LINKS } from "../site-config";
+import { LINKS, kimochiUrl } from "../site-config";
+
+interface Props {
+	/** Kimochi の案内を出す記事のときだけ、そのスラッグ（site-config.ts の KIMOCHI.slugs）。下のバーを Kimochi 向けにする */
+	kimochiSlug?: string;
+}
+
+const { kimochiSlug } = Astro.props;
 ---
 
 <div class="cta-dock" data-cta-dock hidden>
-	<a href={LINKS.diagnosis} class="cta-dock__link" target="_blank" rel="noopener">
-		<span class="cta-dock__label">人事・総務の方へ</span>
-		<span class="cta-dock__title">無料の組織診断ではじめる</span>
-	</a>
+	{
+		kimochiSlug ? (
+			<a href={kimochiUrl(kimochiSlug)} class="cta-dock__link" target="_blank" rel="noopener" data-cta-target="toc_kimochi">
+				<span class="cta-dock__label">ひとりで抱えていませんか</span>
+				<span class="cta-dock__title">公認心理師に相談する（Kimochi）</span>
+			</a>
+		) : (
+			<a href={LINKS.diagnosis} class="cta-dock__link" target="_blank" rel="noopener">
+				<span class="cta-dock__label">人事・総務の方へ</span>
+				<span class="cta-dock__title">無料の組織診断ではじめる</span>
+			</a>
+		)
+	}
 	<button type="button" class="cta-dock__close" data-cta-dock-close aria-label="閉じる">
 		<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
 	</button>
@@ -29,7 +45,7 @@ import { LINKS } from "../site-config";
 		// 本文の最初の見出し（H2）を過ぎたら出す
 		const start = document.querySelector(".post-main h2");
 		// これらが画面に見えている間は隠す（本文中の CTA と重ねない）
-		const blockers = document.querySelectorAll(".k-cta-mid, .k-cta-foot, .banner--inline, .site-footer");
+		const blockers = document.querySelectorAll(".k-cta-mid, .k-cta-foot, .kc-card--mid, .kc-card--foot, .banner--inline, .site-footer");
 		let started = !start;
 		const visible = new Set<Element>();
 
