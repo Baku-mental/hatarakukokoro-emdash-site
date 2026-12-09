@@ -1,0 +1,119 @@
+---
+// 人が見るサイトマップ（/sitemap/）。2026-12-09 作成。
+// 会社サイト・スポットメンタルケア・お知らせ・はたらくこころ研究所（カテゴリ別の全記事・固定ページ）を、公開中のデータから毎回組み立てる。
+// 検索エンジン向けは /sitemap.xml（別物）
+import { getEmDashCollection } from "emdash";
+import Corp from "../../layouts/Corp.astro";
+import { crumbs } from "../../corp-config";
+import { CATEGORIES } from "../../site-config";
+import { INDUSTRIES } from "../../lp/spot-render";
+
+if (!Astro.url.pathname.endsWith("/")) return Astro.redirect("/sitemap/", 301);
+
+let news: any[] = [];
+let posts: any[] = [];
+let pages: any[] = [];
+try {
+	const [n, p, pg] = await Promise.all([
+		getEmDashCollection("news", { orderBy: { published_at: "desc" }, limit: 200 }),
+		getEmDashCollection("posts", { orderBy: { published_at: "desc" }, limit: 1000 }),
+		getEmDashCollection("pages", { limit: 200 }),
+	]);
+	news = n.entries;
+	posts = p.entries;
+	pages = pg.entries;
+} catch {
+	// 取れなかった区分は空のまま出す
+}
+
+// 記事をカテゴリごとに分ける（最初のカテゴリで1回だけ）。どこにも入らない記事は「その他」
+const byCat = new Map<string, any[]>();
+const others: any[] = [];
+for (const p of posts) {
+	const slug = p.data.terms?.category?.[0]?.slug;
+	if (slug && CATEGORIES.some((c) => c.slug === slug)) {
+		if (!byCat.has(slug)) byCat.set(slug, []);
+		byCat.get(slug)!.push(p);
+	} else others.push(p);
+}
+
+// 固定ページ（WordPress のトップ「top」と、フッターなどで別に並べるものは重ねない）
+const listed = new Set(["top", "kenshu"]);
+const fixedPages = pages.filter((p) => !listed.has(p.id));
+
+const title = (e: any) => e.data.title || e.id;
+---
+
+<Corp title="サイトマップ" description="株式会社rementalのウェブサイトと、はたらくこころ研究所の全ページの一覧です。" type="website" jsonld={[crumbs([["ホーム", "/"], ["サイトマップ", "/sitemap/"]])]}>
+	<section class="cp-head"><div class="wrap"><p class="cp-label">SITEMAP</p><h1>サイトマップ</h1></div></section>
+	<main class="cp-main">
+		<div class="wrap"><div class="cp-box">
+			<p class="cp-crumb"><a href="/">ホーム</a> / サイトマップ</p>
+			<div class="cp-body sm">
+				<h2>株式会社remental</h2>
+				<ul>
+					<li><a href="/">トップ</a>
+						<ul>
+							<li><a href="/#mission">ミッション</a></li>
+							<li><a href="/#service">事業内容</a></li>
+							<li><a href="/#message">代表メッセージ</a></li>
+							<li><a href="/#company">会社概要</a></li>
+						</ul>
+					</li>
+					<li><a href="/contact/">お問い合わせ</a></li>
+					<li><a href="/privacy/">プライバシーポリシー</a></li>
+					<li><a href="/site-policy/">サイトポリシー</a></li>
+				</ul>
+
+				<h2>スポットメンタルケア</h2>
+				<ul>
+					<li><a href="/spot-mentalcare/">スポットメンタルケア（1名から使える法人向けカウンセリング）</a>
+						<ul>
+							{INDUSTRIES.map((i) => <li><a href={`/spot-mentalcare/${i.slug}/`}>{i.label}の方へ</a></li>)}
+						</ul>
+					</li>
+					<li><a href="/spot-mentalcare/apply/">利用申し込み</a></li>
+				</ul>
+
+				<h2>お知らせ</h2>
+				<ul>
+					<li><a href="/news/">お知らせ一覧</a>
+						{news.length > 0 && (
+							<ul>{news.map((n) => <li><a href={`/news/${encodeURIComponent(n.id)}/`}>{title(n)}</a></li>)}</ul>
+						)}
+					</li>
+				</ul>
+
+				<h2>はたらくこころ研究所</h2>
+				<ul>
+					<li><a href="/business/">トップ</a></li>
+					<li><a href="/business/posts/">記事一覧</a></li>
+					<li><a href="/business/kenshu/">こころ研修ナビ</a></li>
+					{fixedPages.map((p) => <li><a href={`/business/${encodeURIComponent(p.id)}/`}>{title(p)}</a></li>)}
+				</ul>
+
+				{CATEGORIES.map((c) => (
+					<>
+						<h3><a href={`/business/category/${c.slug}/`}>{c.label}</a>（{(byCat.get(c.slug) ?? []).length}本）</h3>
+						<ul>
+							{(byCat.get(c.slug) ?? []).map((p) => <li><a href={`/business/${encodeURIComponent(p.id)}/`}>{title(p)}</a></li>)}
+						</ul>
+					</>
+				))}
+				{others.length > 0 && (
+					<>
+						<h3>その他の記事</h3>
+						<ul>{others.map((p) => <li><a href={`/business/${encodeURIComponent(p.id)}/`}>{title(p)}</a></li>)}</ul>
+					</>
+				)}
+			</div>
+		</div></div>
+	</main>
+</Corp>
+
+<style>
+	.sm ul { margin-bottom: 12px; }
+	.sm li { line-height: 1.8; margin: 4px 0; }
+	.sm ul ul { margin: 4px 0 8px; }
+	.sm h3 a { color: inherit; }
+</style>

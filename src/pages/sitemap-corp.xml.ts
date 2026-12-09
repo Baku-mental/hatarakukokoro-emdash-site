@@ -17,6 +17,7 @@ export const GET: APIRoute = async () => {
 		{ loc: `${CORP.origin}/contact/`, lastmod: null },
 		{ loc: `${CORP.origin}/privacy/`, lastmod: null },
 		{ loc: `${CORP.origin}/site-policy/`, lastmod: null },
+		{ loc: `${CORP.origin}/sitemap/`, lastmod: null },
 		{ loc: `${CORP.origin}/spot-mentalcare/`, lastmod: null },
 		...["talent", "kaigo", "startup"].map((s) => ({ loc: `${CORP.origin}/spot-mentalcare/${s}/`, lastmod: null })),
 		...news.map((n) => ({ loc: `${CORP.origin}/news/${encodeURIComponent(n.id)}/`, lastmod: iso(n.data.updatedAt) })),

@@ -220,5 +220,6 @@ export const FOOTER_LINKS: Array<{ label: string; href: string; external?: boole
 	{ label: "スポットメンタルケア（1名から）", href: "/spot-mentalcare/" },
 	{ label: "メディア方針", href: "/business/media-policy/" },
 	{ label: "プライバシーポリシー", href: "/business/privacy-policy/" },
+	{ label: "サイトマップ", href: "/sitemap/" },
 	{ label: "運営会社", href: "https://remental.co.jp/", external: true },
 ];
