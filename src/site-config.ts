@@ -23,6 +23,15 @@ export const LINKS = {
  * 資料請求ページ（/business/shiryo/、2026-12-10 Rioto のデザインをもとに作成）。
  * 送信先は Google Apps Script（hatarakukokoro/tools/shiryo-request-gas.js）。gasUrl が空のあいだはボタンを「準備中」にする
  */
+/**
+ * 無料相談の予約ページ（/business/soudan/、2026-12-10 Rioto のデザインをもとに作成）。
+ * 予約は Jicoo のイベント「Kimochi｜無料相談」（60分）をページ内に埋め込む
+ */
+export const SOUDAN = {
+	path: "/business/soudan/",
+	jicooUrl: "https://www.jicoo.com/t/remental/e/business",
+};
+
 export const SHIRYO = {
 	path: "/business/shiryo/",
 	gasUrl: "https://script.google.com/macros/s/AKfycbyn-ZJgzxk_2QJU2Qzu7a8kxeDQckW4TMlikyQ8F9HavKACUDvhwFQw5asnlAXUjSqG/exec",

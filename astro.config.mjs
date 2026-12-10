@@ -40,6 +40,7 @@ export default defineConfig({
 		"/business/posts": { maxAge: 3600, swr: 86400 },
 		"/business/kenshu": { maxAge: 3600, swr: 86400 },
 		"/business/shiryo": { maxAge: 3600, swr: 86400 },
+		"/business/soudan": { maxAge: 3600, swr: 86400 },
 		"/business/sitemap.xml": { maxAge: 3600, swr: 86400 },
 		"/business/rss.xml": { maxAge: 3600, swr: 86400 },
 		"/sitemap": { maxAge: 3600, swr: 86400 },
