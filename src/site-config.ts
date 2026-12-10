@@ -36,6 +36,22 @@ export const SOUDAN = {
 	jicooUrl: "https://www.jicoo.com/t/remental/e/business",
 };
 
+/**
+ * 記事本文の組織診断の紹介を外す（utils/wp-groups.ts の cleanDiagnosis、2026-12-10 Rioto「案内しない」）のを、まだしない記事。
+ * Kimochi 案内の第1段の試験記事と比べる記事は、判定（2026-12-19 ごろ）まで本文を変えないため。判定が済んだら空にする
+ */
+export const DIAGNOSIS_TEXT_HOLD: string[] = [
+	"crusher-joshi",
+	"fukihara",
+	"moraharu-shokuba",
+	"buka-kara-harassment",
+	"kyushoku-itsukara",
+	"kyushoku-chu-taishoku",
+	"mental-fucho-ido",
+	"sekuhara-jirei",
+	"iukoto-kikanai-buka",
+];
+
 export const SHIRYO = {
 	path: "/business/shiryo/",
 	gasUrl: "https://script.google.com/macros/s/AKfycbyn-ZJgzxk_2QJU2Qzu7a8kxeDQckW4TMlikyQ8F9HavKACUDvhwFQw5asnlAXUjSqG/exec",

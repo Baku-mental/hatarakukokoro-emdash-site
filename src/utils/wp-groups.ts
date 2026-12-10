@@ -117,14 +117,15 @@ function cleanDiagnosis(b: Block): Block | null {
 	return withText(b, kept.join(""));
 }
 
-export function groupWpBlocks(content: unknown): Block[] {
+export function groupWpBlocks(content: unknown, opts: { keepDiagnosisText?: boolean } = {}): Block[] {
 	return groupBlocks(content).flatMap((b) => {
 		if (b._type === "kGroup") {
 			const g = b as unknown as WpGroupNode;
 			const content = g.variant === "cta-foot" ? swapCtaFoot(g.content) : g.content.map(swapButtons);
 			return [{ ...g, content } as unknown as Block];
 		}
-		const cleaned = cleanDiagnosis(swapButtons(b));
+		const swapped = swapButtons(b);
+		const cleaned = opts.keepDiagnosisText ? swapped : cleanDiagnosis(swapped);
 		return cleaned ? [cleaned] : [];
 	});
 }

@@ -20,7 +20,7 @@ import RailCta from "../../components/RailCta.astro";
 import CtaDock from "../../components/CtaDock.astro";
 import PostBlock from "../../components/PostBlock.astro";
 import PopularPosts from "../../components/PopularPosts.astro";
-import { KIMOCHI, POPULAR_SLUGS } from "../../site-config";
+import { DIAGNOSIS_TEXT_HOLD, KIMOCHI, POPULAR_SLUGS } from "../../site-config";
 import KimochiCta from "../../components/KimochiCta.astro";
 import KimochiBlock from "../../components/KimochiBlock.astro";
 import { groupWpBlocks } from "../../utils/wp-groups";
@@ -166,7 +166,9 @@ const popularPosts = POPULAR_SLUGS.map((s) => popularPool.find((p) => p.id === s
 
 // 本文: WordPress の枠（わかること・CTA）を囲み直す。管理画面の編集モードではそのまま渡す
 const isEditing = !!getEditMeta(post.data.content);
-const grouped = isEditing ? post.data.content : groupWpBlocks(post.data.content);
+const grouped = isEditing
+	? post.data.content
+	: groupWpBlocks(post.data.content, { keepDiagnosisText: DIAGNOSIS_TEXT_HOLD.includes(slug) });
 // Kimochi の案内を出す記事（site-config.ts の KIMOCHI.slugs）: 「資料ダウンロード」枠と最後の申し込み枠を Kimochi に差し替える。
 // 途中の申し込み枠（会社向け）はそのまま残す。CMS の中身は変えない
 const isKimochi = !isEditing && KIMOCHI.slugs.includes(slug);
