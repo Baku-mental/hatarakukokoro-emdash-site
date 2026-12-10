@@ -10,6 +10,8 @@
  * 2026-12-10 から資料請求・無料相談は自前のページ。本文に残っている Jicoo のボタン（組織診断・資料請求）は
  * 表示のときだけ行き先を差し替え、組織診断のボタンと、それを説明する段落（「診断」「設問に答える」を含むもの）は
  * 無料相談の文言に置き換える。CMS の中身は変えない
+ *
+ * 組織診断はもう案内しない（2026-12-10 Rioto）。本文の地の文・箇条書きにある組織診断の紹介も、表示のときに外す（cleanDiagnosis）
  */
 
 const OLD_FORMS: Record<string, { url: string; text?: string }> = {
@@ -78,14 +80,52 @@ function swapCtaFoot(blocks: Block[]): Block[] {
 	return [withText(title, CONSULT_TITLE), withText(text, CONSULT_TEXT), swapButtons(buttons)];
 }
 
+const MENTIONS_DIAGNOSIS = /組織診断|設問に答える/;
+const MEASURE_TEXT = "ストレスチェックで、組織の状態と部署ごとの傾向を確かめられます";
+
+/**
+ * 組織診断の紹介を外す。
+ * - 箇条書き（「組織の状態を測る：設問に答えるだけで…組織診断を無料で…」）は、測る＝ストレスチェックの説明に置き換える
+ * - 段落は、組織診断に触れた文を外す。その直後の文が組織診断の続き（「また」で始まらず、相談の話でもない）なら一緒に外す。
+ *   「また、」で始まる文の前が外れたら「また、」を取る。全部外れたら段落ごと出さない（null）
+ */
+function cleanDiagnosis(b: Block): Block | null {
+	if (b._type !== "block" || !MENTIONS_DIAGNOSIS.test(textOf(b))) return b;
+	const children = (b.children as Array<Record<string, unknown>> | undefined) ?? [];
+	if (b.listItem) {
+		if (children.length === 2) return { ...b, children: [children[0], { ...children[1], text: `：${MEASURE_TEXT}` }] };
+		const label = textOf(b).startsWith("組織の状態を測る") ? "組織の状態を測る：" : "";
+		return withText(b, label + MEASURE_TEXT);
+	}
+	if (children.length !== 1) return b;
+	const sentences = textOf(b).match(/[^。]+。?/g) ?? [];
+	const kept: string[] = [];
+	let dropped = false;
+	for (const raw of sentences) {
+		let t = raw;
+		if (MENTIONS_DIAGNOSIS.test(t)) {
+			dropped = true;
+			continue;
+		}
+		if (dropped && !t.startsWith("また") && !t.includes("相談")) continue;
+		if (dropped && kept.length === 0) t = t.replace(/^また、/, "");
+		else if (dropped) t = t.replace(/^また、/, "");
+		dropped = false;
+		kept.push(t);
+	}
+	if (kept.length === 0) return null;
+	return withText(b, kept.join(""));
+}
+
 export function groupWpBlocks(content: unknown): Block[] {
-	return groupBlocks(content).map((b) => {
+	return groupBlocks(content).flatMap((b) => {
 		if (b._type === "kGroup") {
 			const g = b as unknown as WpGroupNode;
 			const content = g.variant === "cta-foot" ? swapCtaFoot(g.content) : g.content.map(swapButtons);
-			return { ...g, content } as unknown as Block;
+			return [{ ...g, content } as unknown as Block];
 		}
-		return swapButtons(b);
+		const cleaned = cleanDiagnosis(swapButtons(b));
+		return cleaned ? [cleaned] : [];
 	});
 }
 
