@@ -13,10 +13,14 @@ export const SITE = {
 	tagline: "ストレスチェックから休職・復職まで。企業のメンタルヘルス実務メディア",
 };
 
-/** 申し込み・資料請求（Jicoo）。どちらも新しいタブで開く */
+/**
+ * 申し込み・資料請求のボタンの行き先。2026-12-10 から自前のページ（同じタブで開く）。
+ * 以前は Jicoo のフォーム（diagnosis: 組織診断 TsIogv9EWwor、download: 資料請求 37kJrBL59zGV）を新しいタブで開いていた。
+ * 記事本文に残っている Jicoo のボタンは utils/wp-groups.ts の OLD_FORMS で表示のときに差し替える
+ */
 export const LINKS = {
-	diagnosis: "https://www.jicoo.com/t/remental/f/TsIogv9EWwor",
-	download: "https://www.jicoo.com/t/remental/f/37kJrBL59zGV",
+	diagnosis: "/business/soudan/",
+	download: "/business/shiryo/",
 };
 
 /**

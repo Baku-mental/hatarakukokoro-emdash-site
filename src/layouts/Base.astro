@@ -154,7 +154,7 @@ const year = new Date().getFullYear();
 						// 行き先の種類（cta_target）。toB の申し込みは tob_*、Kimochi は toc_kimochi（2026-12-05 依頼）
 						// ボタンに data-cta-target があればそちらを優先する
 						var TARGETS = { TsIogv9EWwor: "tob_contact", "37kJrBL59zGV": "tob_document", LeMBxTC8QLak: "tob_contact", "9PWI47WQnBGw": "provider_apply" };
-						var CTA_LINKS = 'a[href*="jicoo.com/"], a[href*="kimochi-mental.com"], a[href*="kimochi-care.net/lp_v2"], a[href*="/spot-mentalcare/"], a[data-cta-target]';
+						var CTA_LINKS = 'a[href*="jicoo.com/"], a[href*="/business/shiryo/"], a[href*="/business/soudan/"], a[href*="kimochi-mental.com"], a[href*="kimochi-care.net/lp_v2"], a[href*="/spot-mentalcare/"], a[data-cta-target]';
 						// Kimochi へのリンク（はたらくこころ研究所からの案内先は https://kimochi-care.net/lp_v2_work/ 、2026-12-05 Rioto 指定）に流入元の目印を付ける（utm_campaign は記事のスラッグ、記事以外はパスの最後、トップは top）
 						var slug = location.pathname.replace(/\/+$/, "").split("/").pop() || "top";
 						if (slug === "business") slug = "top";
@@ -189,6 +189,11 @@ const year = new Date().getFullYear();
 								target = (m && TARGETS[m[1]]) || "";
 							} else if (a.href.indexOf("kimochi-mental.com") >= 0 || a.href.indexOf("kimochi-care.net/lp_v2") >= 0) {
 								form = "Kimochi"; target = "toc_kimochi";
+							} else if (a.href.indexOf("/business/shiryo/") >= 0) {
+								// 2026-12-10 から資料請求・無料相談は自前のページ
+								form = "資料請求"; target = "tob_document";
+							} else if (a.href.indexOf("/business/soudan/") >= 0) {
+								form = "無料相談"; target = "tob_contact";
 							} else if (a.href.indexOf("/spot-mentalcare/") >= 0) {
 								form = "スポットメンタルケア"; target = "tob_spot";
 							}
@@ -242,8 +247,8 @@ const year = new Date().getFullYear();
 						)
 					}
 				</a>
-				<a href={LINKS.diagnosis} class="header-cta" target="_blank" rel="noopener">
-					無料の組織診断
+				<a href={LINKS.diagnosis} class="header-cta">
+					無料相談を予約
 					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
 				</a>
 			</div>

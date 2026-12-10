@@ -6,7 +6,19 @@
  * - summary: 「この記事でわかること」の段落 + 続く箇条書き
  * - cta-mid: 「資料ダウンロード」の段落 + 見出しの段落 + ボタン
  * - cta-foot: 段落 + 段落 + Jicoo へのボタン2つ（組織診断・資料）
+ *
+ * 2026-12-10 から資料請求・無料相談は自前のページ。本文に残っている Jicoo のボタン（組織診断・資料請求）は
+ * 表示のときだけ行き先を差し替え、組織診断のボタンと、それを説明する段落（「診断」「設問に答える」を含むもの）は
+ * 無料相談の文言に置き換える。CMS の中身は変えない
  */
+
+const OLD_FORMS: Record<string, { url: string; text?: string }> = {
+	TsIogv9EWwor: { url: "/business/soudan/", text: "無料相談を予約する" },
+	"37kJrBL59zGV": { url: "/business/shiryo/" },
+};
+const CONSULT_TITLE = "まずは無料相談で、今の状況を整理しませんか";
+const CONSULT_TEXT =
+	"導入を決めていない段階でも大丈夫です。今の体制と困っていることをうかがい、何から手をつければいいかをご案内します（オンライン・60分）。";
 
 type Block = Record<string, unknown> & { _type?: string; _key?: string };
 
@@ -32,7 +44,52 @@ function isJicooButtons(b: Block | undefined, count: number): boolean {
 	return buttons.length === count && buttons.every((x) => (x.url ?? "").includes("jicoo.com"));
 }
 
+function oldFormId(url: string | undefined): string | null {
+	const m = (url ?? "").match(/jicoo\.com\/t\/remental\/f\/([A-Za-z0-9]+)/);
+	return m && OLD_FORMS[m[1]] ? m[1] : null;
+}
+
+/** Jicoo の古いフォームへのボタンを、自前のページへのボタンにする */
+function swapButtons(b: Block): Block {
+	if (b._type !== "buttons") return b;
+	const buttons = (b.buttons as Array<Record<string, unknown>> | undefined) ?? [];
+	if (!buttons.some((x) => oldFormId(x.url as string))) return b;
+	return {
+		...b,
+		buttons: buttons.map((x) => {
+			const id = oldFormId(x.url as string);
+			if (!id) return x;
+			const to = OLD_FORMS[id];
+			return { ...x, url: to.url, ...(to.text ? { text: to.text } : {}) };
+		}),
+	};
+}
+
+function withText(b: Block, text: string): Block {
+	const first = ((b.children as Array<Record<string, unknown>> | undefined) ?? [])[0] ?? {};
+	return { ...b, markDefs: [], children: [{ _type: "span", _key: (first._key as string) ?? `${b._key}-t`, text, marks: [] }] };
+}
+
+/** 組織診断を案内していた記事末の枠（段落・段落・ボタン）を、無料相談の文言にする */
+function swapCtaFoot(blocks: Block[]): Block[] {
+	const [title, text, buttons] = blocks;
+	const talksDiagnosis = (x: Block) => /診断|設問に答える/.test(textOf(x));
+	if (!talksDiagnosis(title) && !talksDiagnosis(text)) return blocks.map(swapButtons);
+	return [withText(title, CONSULT_TITLE), withText(text, CONSULT_TEXT), swapButtons(buttons)];
+}
+
 export function groupWpBlocks(content: unknown): Block[] {
+	return groupBlocks(content).map((b) => {
+		if (b._type === "kGroup") {
+			const g = b as unknown as WpGroupNode;
+			const content = g.variant === "cta-foot" ? swapCtaFoot(g.content) : g.content.map(swapButtons);
+			return { ...g, content } as unknown as Block;
+		}
+		return swapButtons(b);
+	});
+}
+
+function groupBlocks(content: unknown): Block[] {
 	const src = (Array.isArray(content) ? content : []) as Block[];
 	const out: Array<Block | WpGroupNode> = [];
 	let i = 0;
