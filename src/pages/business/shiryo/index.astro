@@ -111,6 +111,10 @@ const INTERESTS = ["ストレスチェック", "社員の相談窓口", "休職�
 					<span>会社のメールアドレス<em>必須</em></span>
 					<input type="email" name="email" placeholder="hanako@example.co.jp" autocomplete="email" required />
 				</label>
+				<label class="sr-field">
+					<span>電話番号<em>必須</em></span>
+					<input type="tel" name="phone" placeholder="03-1234-5678" autocomplete="tel" inputmode="tel" required />
+				</label>
 				<div class="sr-two">
 					<label class="sr-field">
 						<span>従業員数</span>
@@ -147,7 +151,6 @@ const INTERESTS = ["ストレスチェック", "社員の相談窓口", "休職�
 				<input class="sr-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
 				<p class="sr-error" id="sr-error" role="alert" hidden></p>
 				<button type="submit" class="sr-submit" disabled={!ready}>{ready ? "資料をダウンロードする" : "準備中です"}</button>
-				<p class="sr-note">入力内容は資料の送付とご案内にのみ使用します</p>
 			</form>
 		</aside>
 	</main>
@@ -167,11 +170,13 @@ const INTERESTS = ["ストレスチェック", "社員の相談窓口", "休職�
 		if (!gas) return;
 		const fd = new FormData(form);
 		const v = (k: string) => String(fd.get(k) || "").trim();
-		if (!v("company") || !v("name") || !v("email")) return showError("会社名・お名前・メールアドレスを入力してください。");
+		if (!v("company") || !v("name") || !v("email") || !v("phone")) return showError("会社名・お名前・メールアドレス・電話番号を入力してください。");
 		if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("email"))) return showError("メールアドレスの形をご確認ください。");
+		const digits = v("phone").replace(/[^0-9０-９]/g, "");
+		if (digits.length < 10 || digits.length > 13) return showError("電話番号の桁数をご確認ください。");
 		if (!fd.get("agree")) return showError("プライバシーポリシーへの同意にチェックを入れてください。");
 		const data: Record<string, string> = {};
-		for (const k of ["company", "name", "email", "employees", "role", "agree", "website"]) data[k] = v(k);
+		for (const k of ["company", "name", "email", "phone", "employees", "role", "agree", "website"]) data[k] = v(k);
 		data.interests = fd.getAll("interests").join("、");
 		data.utm = location.search;
 		data.referrer = document.referrer;
@@ -457,6 +462,9 @@ const INTERESTS = ["ストレスチェック", "社員の相談窓口", "休職�
 		flex: none;
 	}
 	.sr-agree {
+		margin-top: 6px;
+		padding-top: 18px;
+		border-top: 1px solid #dceff0;
 		display: flex;
 		gap: 10px;
 		align-items: flex-start;
@@ -501,12 +509,6 @@ const INTERESTS = ["ストレスチェック", "社員の相談窓口", "休職�
 	.sr-submit:disabled {
 		background: #8fa9ad;
 		cursor: default;
-	}
-	.sr-note {
-		margin: 0;
-		font-size: 11.5px;
-		color: #5b6b78;
-		text-align: center;
 	}
 	.sr-done {
 		display: flex;
