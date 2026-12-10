@@ -58,6 +58,7 @@ export const KIMOCHI = {
 		// 本人向けの新規記事は公開のときから（1日1本、2026-12-06〜）。つなぎの文は本文に書いてある
 		"idou-kibou-taicho",
 		"kyushoku-tsutaekata",
+		"kasuhara-denwa",
 	],
 	/**
 	 * 案内の前に置く「つなぎ」の段落（2026-12-05 Rioto「CTA の前に自然に Kimochi への流れを」）。
