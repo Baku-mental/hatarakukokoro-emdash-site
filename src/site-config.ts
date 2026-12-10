@@ -19,6 +19,15 @@ export const LINKS = {
 	download: "https://www.jicoo.com/t/remental/f/37kJrBL59zGV",
 };
 
+/**
+ * 資料請求ページ（/business/shiryo/、2026-12-10 Rioto のデザインをもとに作成）。
+ * 送信先は Google Apps Script（hatarakukokoro/tools/shiryo-request-gas.js）。gasUrl が空のあいだはボタンを「準備中」にする
+ */
+export const SHIRYO = {
+	path: "/business/shiryo/",
+	gasUrl: "",
+};
+
 /** 記事の下の「この記事を書いた人」（WordPress の著者欄と同じ内容） */
 export const EDITORIAL = {
 	name: "はたらくこころ研究所 編集部",

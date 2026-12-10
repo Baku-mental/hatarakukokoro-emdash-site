@@ -1,0 +1,547 @@
+---
+/**
+ * 資料請求ページ（/business/shiryo/）。2026-12-10 Rioto のデザイン案（資料請求ページ business document）をもとに作成。
+ * 送信先は Google Apps Script（site-config.ts の SHIRYO.gasUrl、受け口は hatarakukokoro/tools/shiryo-request-gas.js）。
+ * 送信できたら GA4 に shiryo_submit を送る。gasUrl が空のあいだはボタンを「準備中」にして送らない。
+ */
+import Base from "../../../layouts/Base.astro";
+import Breadcrumbs from "../../../components/Breadcrumbs.astro";
+import { LINKS, SHIRYO } from "../../../site-config";
+
+if (!Astro.url.pathname.endsWith("/")) return Astro.redirect(SHIRYO.path, 301);
+
+const ready = SHIRYO.gasUrl !== "";
+const LEARN = [
+	["<b>測る・支える・高める</b>の3つで整理した、会社のメンタルヘルス対策の全体像"],
+	["2028年4月の<b>50人未満ストレスチェック義務化</b>までに準備すること"],
+	["公認心理師による<b>社員の相談窓口</b>の仕組みと、使われる窓口にするための工夫"],
+	["プランの選び方と<b>費用の目安</b>、導入までの流れ"],
+];
+const EMPLOYEES = ["〜29名", "30〜49名", "50〜99名", "100〜299名", "300名以上"];
+const ROLES = ["経営者・役員", "人事・総務", "管理職", "社労士・専門家", "その他"];
+const INTERESTS = ["ストレスチェック", "社員の相談窓口", "休職・復職の対応", "管理職向け研修"];
+---
+
+<Base
+	title="サービス資料ダウンロード"
+	description="職場のメンタルヘルス対策を何から始めればいいかが分かる資料です。ストレスチェックの義務化対応、社員の相談窓口づくり、休職・復職の手順、費用の目安までまとめています。無料・1分で入力。"
+>
+	<div class="sr-wrap sr-crumbs">
+		<Breadcrumbs items={[{ label: "サービス資料ダウンロード" }]} />
+	</div>
+
+	<main class="sr-wrap sr-main">
+		<section class="sr-left">
+			<div class="sr-intro">
+				<span class="sr-pill">無料・1分で入力</span>
+				<h1>職場のメンタルヘルス対策、<br />何から始めればいいかが分かる資料です</h1>
+				<p class="sr-lead">
+					ストレスチェックの義務化対応から、社員が相談できる窓口づくり、休職・復職の手順まで。人事・総務の担当者が社内で説明するときに、そのまま使える形でまとめています。
+				</p>
+			</div>
+
+			<div class="sr-box">
+				<h2>資料でわかること</h2>
+				<ul class="sr-learn">
+					{
+						LEARN.map(([html]) => (
+							<li>
+								<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20">
+									<circle cx="10" cy="10" r="10" fill="#DCEFF0" />
+									<path d="M6 10.5l2.5 2.5L14 7.5" fill="none" stroke="#1F6B71" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+								</svg>
+								<span set:html={html} />
+							</li>
+						))
+					}
+				</ul>
+			</div>
+
+			<div class="sr-stats">
+				<div class="sr-stat">
+					<div class="sr-stat__label">在籍する心理師</div>
+					<div class="sr-stat__big">130名以上</div>
+					<div class="sr-stat__note">全員が公認心理師</div>
+				</div>
+				<div class="sr-stat">
+					<div class="sr-stat__label">受賞</div>
+					<div class="sr-stat__mid">日本サブスクリプション<br />ビジネス大賞2025</div>
+					<div class="sr-stat__note">ブロンズ（Kimochi）</div>
+				</div>
+				<div class="sr-stat">
+					<div class="sr-stat__label">メディア掲載</div>
+					<div class="sr-stat__mid">TBS系<br />「THE TIME,」</div>
+					<div class="sr-stat__note">2026年7月放送</div>
+				</div>
+			</div>
+
+			<div class="sr-consult">
+				<div class="sr-consult__text">
+					<b>まず話を聞いてみたい方は</b><br /><span>現状をうかがったうえで、進め方をご案内します。</span>
+				</div>
+				<a class="sr-btn-outline" href={LINKS.diagnosis} target="_blank" rel="noopener">無料相談を予約する</a>
+			</div>
+		</section>
+
+		<aside class="sr-card" id="form">
+			<div class="sr-done" id="sr-done" hidden>
+				<svg aria-hidden="true" width="48" height="48" viewBox="0 0 48 48">
+					<circle cx="24" cy="24" r="24" fill="#DCEFF0" />
+					<path d="M15 25l6 6 12-13" fill="none" stroke="#1F6B71" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+				</svg>
+				<h2>資料をお送りしました</h2>
+				<p>入力いただいたメールアドレスに、ダウンロード用のリンクをお送りしました。届かない場合は迷惑メールフォルダもご確認ください。</p>
+				<a class="sr-btn-solid" href={LINKS.diagnosis} target="_blank" rel="noopener">続けて無料相談を予約する</a>
+			</div>
+
+			<form class="sr-form" id="sr-form" data-gas={SHIRYO.gasUrl} novalidate>
+				<div>
+					<h2>資料をダウンロード</h2>
+					<p class="sr-sub">送信後、メールでダウンロードリンクをお送りします</p>
+				</div>
+				<label class="sr-field">
+					<span>会社名<em>必須</em></span>
+					<input type="text" name="company" placeholder="株式会社〇〇" autocomplete="organization" required />
+				</label>
+				<label class="sr-field">
+					<span>お名前<em>必須</em></span>
+					<input type="text" name="name" placeholder="山田 花子" autocomplete="name" required />
+				</label>
+				<label class="sr-field">
+					<span>会社のメールアドレス<em>必須</em></span>
+					<input type="email" name="email" placeholder="hanako@example.co.jp" autocomplete="email" required />
+				</label>
+				<div class="sr-two">
+					<label class="sr-field">
+						<span>従業員数</span>
+						<select name="employees">
+							<option value="">選択してください</option>
+							{EMPLOYEES.map((v) => <option>{v}</option>)}
+						</select>
+					</label>
+					<label class="sr-field">
+						<span>お立場</span>
+						<select name="role">
+							<option value="">選択してください</option>
+							{ROLES.map((v) => <option>{v}</option>)}
+						</select>
+					</label>
+				</div>
+				<fieldset class="sr-interests">
+					<legend>関心のあること（任意・複数可）</legend>
+					<div class="sr-two">
+						{
+							INTERESTS.map((v) => (
+								<label class="sr-check">
+									<input type="checkbox" name="interests" value={v} />
+									{v}
+								</label>
+							))
+						}
+					</div>
+				</fieldset>
+				<label class="sr-agree">
+					<input type="checkbox" name="agree" value="同意" required />
+					<span><a href="/business/privacy-policy/" target="_blank" rel="noopener">プライバシーポリシー</a>に同意する</span>
+				</label>
+				<input class="sr-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+				<p class="sr-error" id="sr-error" role="alert" hidden></p>
+				<button type="submit" class="sr-submit" disabled={!ready}>{ready ? "資料をダウンロードする" : "準備中です"}</button>
+				<p class="sr-note">入力内容は資料の送付とご案内にのみ使用します</p>
+			</form>
+		</aside>
+	</main>
+</Base>
+
+<script>
+	const form = document.getElementById("sr-form") as HTMLFormElement | null;
+	const gas = form?.dataset.gas || "";
+	const errBox = document.getElementById("sr-error") as HTMLElement;
+	const showError = (msg: string) => {
+		errBox.textContent = msg;
+		errBox.hidden = false;
+	};
+	form?.addEventListener("submit", async (e) => {
+		e.preventDefault();
+		errBox.hidden = true;
+		if (!gas) return;
+		const fd = new FormData(form);
+		const v = (k: string) => String(fd.get(k) || "").trim();
+		if (!v("company") || !v("name") || !v("email")) return showError("会社名・お名前・メールアドレスを入力してください。");
+		if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("email"))) return showError("メールアドレスの形をご確認ください。");
+		if (!fd.get("agree")) return showError("プライバシーポリシーへの同意にチェックを入れてください。");
+		const data: Record<string, string> = {};
+		for (const k of ["company", "name", "email", "employees", "role", "agree", "website"]) data[k] = v(k);
+		data.interests = fd.getAll("interests").join("、");
+		data.utm = location.search;
+		data.referrer = document.referrer;
+		data.pageUrl = location.href;
+		data.userAgent = navigator.userAgent;
+		const btn = form.querySelector(".sr-submit") as HTMLButtonElement;
+		btn.disabled = true;
+		btn.textContent = "送信中…";
+		try {
+			// text/plain で送る（GAS で CORS の事前確認を起こさないため）
+			const res = await fetch(gas, { method: "POST", body: JSON.stringify(data) });
+			const json = await res.json();
+			if (!json.ok) throw new Error(json.error || "送信に失敗しました");
+			form.hidden = true;
+			(document.getElementById("sr-done") as HTMLElement).hidden = false;
+			document.getElementById("form")?.scrollIntoView({ behavior: "smooth", block: "start" });
+			const g = (window as any).gtag;
+			if (typeof g === "function") {
+				g("event", "shiryo_submit", { employees: data.employees, role: data.role, interests: data.interests });
+			}
+		} catch {
+			showError("送信できませんでした。時間をおいて再度お試しいただくか、無料相談の予約ページからご連絡ください。");
+			btn.disabled = false;
+			btn.textContent = "資料をダウンロードする";
+		}
+	});
+</script>
+
+<style>
+	.sr-wrap {
+		max-width: 1120px;
+		margin: 0 auto;
+		padding-left: 24px;
+		padding-right: 24px;
+		box-sizing: border-box;
+	}
+	.sr-crumbs {
+		padding-top: 16px;
+		font-size: 12px;
+	}
+	.sr-main {
+		padding-top: 24px;
+		padding-bottom: 64px;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 40px;
+		align-items: flex-start;
+		color: #002f57;
+		line-height: 1.8;
+	}
+	.sr-left {
+		flex: 999 1 520px;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 28px;
+	}
+	.sr-intro {
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+	}
+	.sr-pill {
+		align-self: flex-start;
+		background: #ecf6f7;
+		color: #1f6b71;
+		font-size: 12px;
+		font-weight: 700;
+		border-radius: 999px;
+		padding: 4px 14px;
+	}
+	.sr-intro h1 {
+		margin: 0;
+		font-size: 32px;
+		line-height: 1.45;
+		font-weight: 700;
+		color: #002f57;
+	}
+	.sr-lead {
+		margin: 0;
+		font-size: 15px;
+		color: #2d4a63;
+	}
+	.sr-box {
+		background: #fff;
+		border: 1px solid #dceff0;
+		border-radius: 14px;
+		padding: 24px 26px;
+	}
+	.sr-box h2 {
+		margin: 0 0 14px;
+		font-size: 17px;
+		color: #002f57;
+	}
+	.sr-learn {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		font-size: 14.5px;
+	}
+	.sr-learn li {
+		display: flex;
+		gap: 12px;
+		align-items: flex-start;
+	}
+	.sr-learn svg {
+		flex: none;
+		margin-top: 4px;
+	}
+	.sr-stats {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 12px;
+	}
+	.sr-stat {
+		background: #fff;
+		border: 1px solid #dceff0;
+		border-radius: 12px;
+		padding: 16px;
+		text-align: center;
+	}
+	.sr-stat__label {
+		font-size: 12px;
+		color: #5b6b78;
+	}
+	.sr-stat__big {
+		font-size: 22px;
+		font-weight: 700;
+		line-height: 1.4;
+	}
+	.sr-stat__mid {
+		font-size: 15px;
+		font-weight: 700;
+		line-height: 1.5;
+	}
+	.sr-stat__note {
+		font-size: 11.5px;
+		color: #5b6b78;
+		line-height: 1.6;
+	}
+	.sr-consult {
+		background: #ecf6f7;
+		border-radius: 12px;
+		padding: 18px 22px;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 12px 20px;
+	}
+	.sr-consult__text {
+		flex: 1 1 280px;
+		font-size: 14px;
+	}
+	.sr-consult__text span {
+		color: #2d4a63;
+	}
+	.sr-btn-outline,
+	.sr-btn-solid {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 44px;
+		padding: 0 22px;
+		border-radius: 8px;
+		font-size: 14px;
+		text-decoration: none;
+	}
+	.sr-btn-outline {
+		border: 1.5px solid #002f57;
+		background: #fff;
+		color: #002f57;
+		font-weight: 500;
+	}
+	.sr-btn-solid {
+		align-self: center;
+		background: #1f6b71;
+		color: #fff;
+		font-weight: 700;
+	}
+	.sr-btn-outline:hover {
+		background: #f2f8f9;
+	}
+	.sr-btn-solid:hover {
+		background: #185a5f;
+		color: #fff;
+	}
+	.sr-card {
+		flex: 1 1 380px;
+		min-width: 0;
+		background: #fff;
+		border: 1px solid #dceff0;
+		border-radius: 16px;
+		padding: 28px 26px;
+		box-shadow: 0 8px 28px rgba(0, 47, 87, 0.06);
+		box-sizing: border-box;
+		scroll-margin-top: 80px;
+	}
+	.sr-form {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		margin: 0;
+	}
+	.sr-form h2,
+	.sr-done h2 {
+		margin: 0;
+		font-size: 19px;
+		color: #002f57;
+	}
+	.sr-sub {
+		margin: 4px 0 0;
+		font-size: 12.5px;
+		color: #5b6b78;
+	}
+	.sr-field {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		font-size: 13px;
+		font-weight: 500;
+	}
+	.sr-field em {
+		font-style: normal;
+		color: #b4232a;
+		font-size: 11px;
+		margin-left: 8px;
+	}
+	.sr-field input,
+	.sr-field select {
+		font-family: inherit;
+		font-size: 15px;
+		padding: 11px 13px;
+		border: 1px solid #b8c4cc;
+		border-radius: 8px;
+		color: #002f57;
+		background: #fff;
+		width: 100%;
+		box-sizing: border-box;
+	}
+	.sr-field select {
+		font-size: 14px;
+		padding: 11px 10px;
+	}
+	.sr-field input:focus,
+	.sr-field select:focus {
+		outline: 2px solid #1f6b71;
+		outline-offset: 1px;
+	}
+	.sr-two {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 12px;
+	}
+	.sr-interests {
+		border: none;
+		margin: 0;
+		padding: 0;
+	}
+	.sr-interests legend {
+		font-size: 13px;
+		font-weight: 500;
+		margin-bottom: 8px;
+		padding: 0;
+	}
+	.sr-interests .sr-two {
+		gap: 6px 12px;
+	}
+	.sr-check {
+		display: flex;
+		gap: 8px;
+		align-items: center;
+		min-height: 32px;
+		font-size: 13.5px;
+	}
+	.sr-check input,
+	.sr-agree input {
+		accent-color: #1f6b71;
+		width: 16px;
+		height: 16px;
+		flex: none;
+	}
+	.sr-agree {
+		display: flex;
+		gap: 10px;
+		align-items: flex-start;
+		font-size: 13px;
+		color: #2d4a63;
+	}
+	.sr-agree input {
+		margin-top: 4px;
+	}
+	.sr-agree a {
+		color: #1f6b71;
+	}
+	.sr-hp {
+		position: absolute;
+		left: -9999px;
+		width: 1px;
+		height: 1px;
+		opacity: 0;
+	}
+	.sr-error {
+		margin: 0;
+		padding: 10px 12px;
+		border-radius: 8px;
+		background: #fdecec;
+		color: #b4232a;
+		font-size: 13px;
+	}
+	.sr-submit {
+		min-height: 52px;
+		border: none;
+		border-radius: 8px;
+		background: #1f6b71;
+		color: #fff;
+		font-family: inherit;
+		font-size: 16px;
+		font-weight: 700;
+		cursor: pointer;
+	}
+	.sr-submit:hover:not(:disabled) {
+		background: #185a5f;
+	}
+	.sr-submit:disabled {
+		background: #8fa9ad;
+		cursor: default;
+	}
+	.sr-note {
+		margin: 0;
+		font-size: 11.5px;
+		color: #5b6b78;
+		text-align: center;
+	}
+	.sr-done {
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+		text-align: center;
+		padding: 24px 0;
+	}
+	.sr-done[hidden] {
+		display: none;
+	}
+	.sr-done svg {
+		align-self: center;
+	}
+	.sr-done p {
+		margin: 0;
+		font-size: 14px;
+		color: #2d4a63;
+	}
+	@media (max-width: 640px) {
+		.sr-wrap {
+			padding-left: 16px;
+			padding-right: 16px;
+		}
+		.sr-intro h1 {
+			font-size: 24px;
+		}
+		.sr-intro h1 br {
+			display: none;
+		}
+		.sr-stats {
+			grid-template-columns: 1fr;
+		}
+		.sr-card {
+			padding: 24px 18px;
+		}
+	}
+</style>
