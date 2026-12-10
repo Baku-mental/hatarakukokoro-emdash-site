@@ -19,6 +19,7 @@ const LEARN = [
 ];
 const EMPLOYEES = ["〜29名", "30〜49名", "50〜99名", "100〜299名", "300名以上"];
 const ROLES = ["経営者・役員", "人事・総務", "管理職", "社労士・専門家", "その他"];
+const BUDGETS = ["未定・情報収集中", "月5万円未満", "月5〜10万円", "月10〜30万円", "月30万円以上"];
 const INTERESTS = ["ストレスチェック", "社員の相談窓口", "休職・復職の対応", "管理職向け研修"];
 ---
 
@@ -131,6 +132,13 @@ const INTERESTS = ["ストレスチェック", "社員の相談窓口", "休職�
 						</select>
 					</label>
 				</div>
+				<label class="sr-field">
+					<span>予算感</span>
+					<select name="budget">
+						<option value="">選択してください</option>
+						{BUDGETS.map((v) => <option>{v}</option>)}
+					</select>
+				</label>
 				<fieldset class="sr-interests">
 					<legend>関心のあること（任意・複数可）</legend>
 					<div class="sr-two">
@@ -176,7 +184,7 @@ const INTERESTS = ["ストレスチェック", "社員の相談窓口", "休職�
 		if (digits.length < 10 || digits.length > 13) return showError("電話番号の桁数をご確認ください。");
 		if (!fd.get("agree")) return showError("プライバシーポリシーへの同意にチェックを入れてください。");
 		const data: Record<string, string> = {};
-		for (const k of ["company", "name", "email", "phone", "employees", "role", "agree", "website"]) data[k] = v(k);
+		for (const k of ["company", "name", "email", "phone", "employees", "role", "budget", "agree", "website"]) data[k] = v(k);
 		data.interests = fd.getAll("interests").join("、");
 		data.utm = location.search;
 		data.referrer = document.referrer;
