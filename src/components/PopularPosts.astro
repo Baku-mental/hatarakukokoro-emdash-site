@@ -25,7 +25,7 @@ const { posts, class: className, title = "人気記事", ranked = true } = Astro
 							<a href={`/business/${p.id}/`} class="popular__link">
 								<span class="popular__thumb">
 									{p.data.featured_image && (
-										<Image image={p.data.featured_image} sizes="(min-width: 1100px) 300px, 92vw" />
+										<Image image={p.data.featured_image} sizes="(min-width: 1100px) 300px, 92vw" placeholder={false} />
 									)}
 									{ranked && (
 										<span class:list={["popular__rank", `popular__rank--${i + 1}`]}>{i + 1}</span>
