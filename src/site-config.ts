@@ -25,7 +25,7 @@ export const LINKS = {
  */
 export const SHIRYO = {
 	path: "/business/shiryo/",
-	gasUrl: "",
+	gasUrl: "https://script.google.com/macros/s/AKfycbyn-ZJgzxk_2QJU2Qzu7a8kxeDQckW4TMlikyQ8F9HavKACUDvhwFQw5asnlAXUjSqG/exec",
 };
 
 /** 記事の下の「この記事を書いた人」（WordPress の著者欄と同じ内容） */
