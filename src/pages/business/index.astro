@@ -144,7 +144,7 @@ function imageAlt(image: unknown): string {
 													height="630"
 												/>
 											) : image ? (
-												<Image image={image} sizes="(min-width: 1080px) 280px, (min-width: 640px) 45vw, 100vw" placeholder={false} />
+												<Image image={image} sizes="(min-width: 1080px) 280px, (min-width: 640px) 45vw, 100vw" />
 											) : (
 												<span class="home-card__placeholder" aria-hidden="true" />
 											)}
