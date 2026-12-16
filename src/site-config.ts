@@ -98,6 +98,7 @@ export const KIMOCHI = {
 		"kyushoku-tsutaekata",
 		"kasuhara-denwa",
 		"kasuhara-mental",
+		"kyushoku-chu-renraku",
 	],
 	/**
 	 * 案内の前に置く「つなぎ」の段落（2026-12-05 Rioto「CTA の前に自然に Kimochi への流れを」）。
