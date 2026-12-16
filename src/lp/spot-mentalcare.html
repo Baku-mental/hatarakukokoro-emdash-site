@@ -68,6 +68,7 @@ h1,h2,h3,p{margin:0}
 .brand span{color:var(--teal)}
 .brand--white{color:#fff;font-size:20px}
 .brand--white span{color:var(--teal-pale)}
+.logo__img{display:block;height:40px;width:auto}
 .logo__type{font-family:Inter,sans-serif;font-weight:700;font-size:26px;letter-spacing:-.02em;line-height:1}
 .nav{display:flex;align-items:center;gap:32px}
 .nav a{color:var(--navy);text-decoration:none;font-size:14px;font-weight:500}
@@ -438,6 +439,7 @@ br.sp{display:none}
   .section{padding:64px 0}
   .header__inner{height:60px}
   .brand{font-size:18px}
+  .logo__img{height:32px}
   .header .btn{display:none}
   .hero__cta .btn{width:100%;min-width:0}
   .stat{flex-direction:column;text-align:center;gap:6px;padding:20px 8px}
@@ -473,7 +475,7 @@ br.sp{display:none}
 <header class="header">
   <div class="header__inner">
     <a href="#" class="logo" aria-label="スポットメンタルケア">
-      <span class="brand">スポット<span>メンタルケア</span></span>
+      <img class="logo__img" src="/spot-mentalcare/images/logo.png" alt="スポットメンタルケア" width="720" height="121">
     </a>
     <nav class="nav" aria-label="ページ内ナビゲーション">
       <a href="#feature">特徴</a>
