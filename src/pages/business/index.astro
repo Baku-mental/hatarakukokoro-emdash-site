@@ -34,9 +34,9 @@ const ROLES = [
 ];
 const REASONS = [
 	["国家資格をもつ心の専門家だけが対応", "全員が国家資格「公認心理師」。"],
-	["相性で選べて、大人数にも対応", "150名以上から、話しやすい人を選べる。"],
+	["相性で選べて大人数にも対応", "150名以上から、話しやすい人を選べる。"],
 	["個人の相談内容は会社に届かない", "だから社員が気兼ねなく使える。"],
-	["相談から組織づくりまで、まとめて任せられる", "相談から研修、組織の課題まで一つの窓口で。"],
+	["相談から組織づくりまでまとめて任せられる", "相談から研修、組織の課題まで一つの窓口で。"],
 ];
 const LAYERS = [
 	{ name: "組織", sub: "仕組みを整える", items: ["組織コンサルティング", "復職支援プログラム", "全社員の定期面談"] },
@@ -45,7 +45,7 @@ const LAYERS = [
 ];
 const SERVICES = [
 	{
-		label: "相談する", title: ["社員が、心の専門家に", "相談できる"], lead: "抱え込む前に、話せる場所を。",
+		label: "相談する", title: ["社員が心の専門家に", "相談できる"], lead: "抱え込む前に、話せる場所を。",
 		img: "service-talk", pos: "85% 50%", alt: "社内の個室ブースで、イヤホンをつけた社員がノートパソコンのビデオ通話でカウンセリングを受けている様子",
 		items: [
 			["カウンセリング", "全社員がオンラインで相談"],
@@ -54,7 +54,7 @@ const SERVICES = [
 		],
 	},
 	{
-		label: "学ぶ", title: ["現場が、心のケアを", "身につける"], lead: "気づく力と、守る力を現場に。",
+		label: "学ぶ", title: ["現場が心のケアを", "身につける"], lead: "気づく力と、守る力を現場に。",
 		img: "service-learn", pos: "", alt: "会議室でメンタルヘルス研修を受ける社員たちと、前に立って話す講師",
 		items: [
 			["ラインケア研修", "部下の不調に気づき、つなぐ"],
@@ -63,7 +63,7 @@ const SERVICES = [
 		],
 	},
 	{
-		label: "整える", title: ["組織として、", "心の課題に手を打つ"], lead: "休職や離職に、組織として向き合う。",
+		label: "整える", title: ["組織として", "心の課題に手を打つ"], lead: "休職や離職に、組織として向き合う。",
 		img: "service-org", pos: "", alt: "ノートパソコンを置いた机を囲み、働きやすい職場づくりについて笑顔で話し合う4人",
 		items: [
 			["復職支援プログラム", "休職中から復職後まで支える"],
@@ -78,16 +78,16 @@ const INDUSTRIES = [
 	["スタートアップ", "M4 20l1.2-4.6L16 4.6a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.600 18.800 4 20ZM14 6.600l3.400 3.400"],
 ];
 const CASES = [
-	{ title: "まずは、社員の相談先をつくりたい", tag: "最初の一歩におすすめ", items: ["カウンセリング", "セルフケア研修"] },
-	{ title: "管理職が、部下の不調に気づけるようにしたい", tag: "", items: ["ラインケア研修", "コーチング", "カウンセリング"] },
-	{ title: "休職者が出た。復帰までを支えたい", tag: "", items: ["復職支援プログラム", "ラインケア研修", "全社員の定期面談"] },
-	{ title: "離職が続いている。原因から手を打ちたい", tag: "", items: ["組織コンサルティング", "全社員の定期面談", "ラインケア研修"] },
+	{ title: "まずは社員の相談先をつくりたい", tag: "最初の一歩におすすめ", items: ["カウンセリング", "セルフケア研修"] },
+	{ title: "管理職が部下の不調に気づけるようにしたい", tag: "", items: ["ラインケア研修", "コーチング", "カウンセリング"] },
+	{ title: "休職者が復帰するまでを支えたい", tag: "", items: ["復職支援プログラム", "ラインケア研修", "全社員の定期面談"] },
+	{ title: "離職が続く原因に手を打ちたい", tag: "", items: ["組織コンサルティング", "全社員の定期面談", "ラインケア研修"] },
 ];
 const FAQ = [
 	["誰が相談したかは会社にわかりますか？", "個人の相談内容や、誰が相談したかを、本人の同意なく会社にお伝えすることはありません。"],
 	["どんなことを相談できますか？", "仕事、人間関係、家庭、自分の心のことなど、テーマを問わず相談できます。"],
 	["何名から導入できますか？", "少人数の会社からご利用いただけます。人数に合わせてご提案します。"],
-	["研修だけ、コンサルティングだけの依頼もできますか？", "はい。必要なサービスだけをご利用いただけます。"],
+	["研修だけやコンサルティングだけの依頼もできますか？", "はい。必要なサービスだけをご利用いただけます。"],
 	["医療機関の代わりになりますか？", "カウンセリングサービスであり、医療行為・診断・診療は行いません。"],
 ];
 
@@ -157,8 +157,8 @@ const CHECK = "M5 12.500l4.500 4.500L19 7.500";
 		<section class="kt-hero">
 			<div class="kt-wrap kt-hero__in">
 				<div>
-					<p class="kt-hero__lead">社員は心の専門家に相談でき、<br />会社は働きやすい職場づくりを学べるから</p>
-					<h1><span>社員の感情が整い、</span><span><mark>成果が上がる組織</mark>へ</span></h1>
+					<p class="kt-hero__lead">社員は心の専門家に相談でき<br />会社は働きやすい職場づくりを学べるから</p>
+					<h1><span>社員の感情が整い</span> <span><mark>成果が上がる組織</mark>へ</span></h1>
 					<div class="kt-btns">
 						<a href={LINKS.diagnosis} class="kt-btn" data-cta-target="tob_contact">無料相談を予約する</a>
 						<a href={LINKS.download} class="kt-btn kt-btn--line" data-cta-target="tob_document">資料をダウンロード</a>
@@ -198,7 +198,7 @@ const CHECK = "M5 12.500l4.500 4.500L19 7.500";
 
 		<section class="kt-sec kt-sec--pale">
 			<div class="kt-wrap">
-				<h2 class="kt-h2">立場ごとに、<em>言葉にしにくい悩み</em>があります</h2>
+				<h2 class="kt-h2">立場ごとに<wbr /><em>言葉にしにくい悩み</em><wbr />があります</h2>
 				<ul class="kt-roles">
 					{ROLES.map((r) => (
 						<li>
@@ -214,7 +214,7 @@ const CHECK = "M5 12.500l4.500 4.500L19 7.500";
 		<section class="kt-sec kt-sec--navy" id="reason">
 			<div class="kt-wrap">
 				<p class="kt-en" lang="en">REASON</p>
-				<h2 class="kt-h2">そのお悩み、<wbr />Kimochi for Businessが<wbr />解決します</h2>
+				<h2 class="kt-h2">そのお悩みを<wbr />Kimochi for Businessが<wbr />解決します</h2>
 				<ol class="kt-reasons">
 					{REASONS.map(([t, d], i) => (
 						<li><span class="kt-num">0{i + 1}</span><h3>{t}</h3><p>{d}</p></li>
@@ -226,7 +226,7 @@ const CHECK = "M5 12.500l4.500 4.500L19 7.500";
 		<section class="kt-sec">
 			<div class="kt-wrap">
 				<p class="kt-en" lang="en">OVERVIEW</p>
-				<h2 class="kt-h2">ひと、チーム、組織の3つの層から<br /><em>感情と成果を高める土台</em>をつくる</h2>
+				<h2 class="kt-h2">ひと・チーム・組織の<wbr />3つの層から<br /><em>感情と成果を高める土台</em>をつくる</h2>
 				<div class="kt-map">
 					<div class="kt-map__layers">
 						{LAYERS.map((l, i) => (
@@ -280,7 +280,7 @@ const CHECK = "M5 12.500l4.500 4.500L19 7.500";
 		<section class="kt-sec kt-price" id="price">
 			<div class="kt-wrap">
 				<p class="kt-en" lang="en">PRICE</p>
-				<h2 class="kt-h2">必要なサービスだけを選べる、<wbr /><em>シンプルな料金設計</em></h2>
+				<h2 class="kt-h2">必要なサービスだけを選べる<wbr /><em>シンプルな料金設計</em></h2>
 				<p class="kt-sub">従業員数と、お選びいただくサービスに合わせてお見積もりします。</p>
 				<div class="kt-plan">
 					<div class="kt-plan__base">
@@ -305,7 +305,7 @@ const CHECK = "M5 12.500l4.500 4.500L19 7.500";
 					))}
 				</ul>
 				<div class="kt-trust">
-					<p class="kt-trust__head">個人向けサービス「Kimochi」でも、<wbr />多くの方に選ばれています</p>
+					<p class="kt-trust__head">個人向けサービス「Kimochi」でも<wbr />多くの方に選ばれています</p>
 					<ul>
 						<li><p><b>15,000</b>名以上</p><small>登録者数</small></li>
 						<li><p><b>150</b>名以上</p><small>在籍する心の専門家</small></li>
