@@ -48,26 +48,26 @@ const SERVICES = [
 		label: "相談する", title: ["社員が、心の専門家に", "相談できる"], lead: "抱え込む前に、話せる場所を。",
 		img: "service-talk", pos: "85% 50%", alt: "社内の個室ブースで、イヤホンをつけた社員がノートパソコンのビデオ通話でカウンセリングを受けている様子",
 		items: [
-			["カウンセリング", "全社員がオンラインで相談", "定番"],
-			["コーチング（メンタルフィットネス）", "管理職・リーダーの定期セッション", ""],
-			["全社員の定期面談", "会社から全員に面談の機会を", ""],
+			["カウンセリング", "全社員がオンラインで相談"],
+			["コーチング（メンタルフィットネス）", "管理職・リーダーの定期セッション"],
+			["全社員の定期面談", "会社から全員に面談の機会を"],
 		],
 	},
 	{
 		label: "学ぶ", title: ["現場が、心のケアを", "身につける"], lead: "気づく力と、守る力を現場に。",
 		img: "service-learn", pos: "", alt: "会議室でメンタルヘルス研修を受ける社員たちと、前に立って話す講師",
 		items: [
-			["ラインケア研修", "部下の不調に気づき、つなぐ", "おすすめ"],
-			["セルフケア研修", "自分のストレスと付き合う", ""],
-			["カスハラ対応研修", "受けたときの対応と心の守り方", ""],
+			["ラインケア研修", "部下の不調に気づき、つなぐ"],
+			["セルフケア研修", "自分のストレスと付き合う"],
+			["カスハラ対応研修", "受けたときの対応と心の守り方"],
 		],
 	},
 	{
 		label: "整える", title: ["組織として、", "心の課題に手を打つ"], lead: "休職や離職に、組織として向き合う。",
 		img: "service-org", pos: "", alt: "ノートパソコンを置いた机を囲み、働きやすい職場づくりについて笑顔で話し合う4人",
 		items: [
-			["復職支援プログラム", "休職中から復職後まで支える", ""],
-			["組織コンサルティング", "原因を整理し、打ち手を設計", ""],
+			["復職支援プログラム", "休職中から復職後まで支える"],
+			["組織コンサルティング", "原因を整理し、打ち手を設計"],
 		],
 	},
 ];
@@ -91,11 +91,14 @@ const FAQ = [
 	["医療機関の代わりになりますか？", "カウンセリングサービスであり、医療行為・診断・診療は行いません。"],
 ];
 
-// コラムは、デザイン案の3つのテーマに合う公開中の記事を出す
+// コラムは、よく読まれている記事の上位6本（GA4 2026-11-21〜12-18 のユーザー数順）。入れ替えるときはここを直す
 const COLUMNS = [
-	["line-care", "ラインケア"],
-	["kasuhara-taisaku-gimuka", "カスハラ対策"],
-	["fukushoku-shien-program", "休職・復職"],
+	["fukki-kakeru-kotoba", "復職"],
+	["fukushoku-aisatsu", "復職"],
+	["kasuhara-poster", "カスハラ対策"],
+	["anzen-eisei-iinkai-neta", "安全衛生委員会"],
+	["harassment-poster", "ハラスメント対策"],
+	["shobyo-teatekin-kaisha", "休職"],
 ];
 const results = await Promise.all(COLUMNS.map(([slug]) => getEmDashEntry("posts", slug)));
 const columns = results.flatMap(({ entry }, i) =>
@@ -170,7 +173,7 @@ const CHECK = "M5 12.500l4.500 4.500L19 7.500";
 				<ul class="kt-proof__list">
 					{[
 						{ top: ["在籍する公認心理師"], big: "150", unit: "名以上", n: "※1" },
-						{ top: ["個人向けKimochi 登録者数"], big: "1.5", unit: "万名以上", n: "※2" },
+						{ top: ["個人向けKimochi 登録者数"], big: "15,000", unit: "名以上", n: "※2" },
 						{ top: ["日本サブスクリプション", "ビジネス大賞2025"], big: "ブロンズ", unit: "受賞", n: "※3" },
 					].map((p) => (
 						<li>
@@ -241,7 +244,7 @@ const CHECK = "M5 12.500l4.500 4.500L19 7.500";
 						<p class="kt-tag">すべての土台</p>
 						<p><b>150</b>名以上<small>在籍する心の専門家</small></p>
 						<p><b>100</b>%<small>全員が国家資格「公認心理師」</small></p>
-						<p><b>1.5</b>万名以上<small>個人向けKimochiの登録者</small></p>
+						<p><b>15,000</b>名以上<small>個人向けKimochiの登録者</small></p>
 					</div>
 				</div>
 			</div>
@@ -259,8 +262,8 @@ const CHECK = "M5 12.500l4.500 4.500L19 7.500";
 							<h3>{s.title[0]}<br />{s.title[1]}</h3>
 							<p>{s.lead}</p>
 							<ul>
-								{s.items.map(([name, desc, tag]) => (
-									<li><b>{name}{tag && <span class="kt-tag">{tag}</span>}</b><span>{desc}</span></li>
+								{s.items.map(([name, desc]) => (
+									<li><b>{name}</b><span>{desc}</span></li>
 								))}
 							</ul>
 						</div>
@@ -304,7 +307,7 @@ const CHECK = "M5 12.500l4.500 4.500L19 7.500";
 				<div class="kt-trust">
 					<p class="kt-trust__head">個人向けサービス「Kimochi」でも、<wbr />多くの方に選ばれています</p>
 					<ul>
-						<li><p><b>1.5</b>万名以上</p><small>登録者数</small></li>
+						<li><p><b>15,000</b>名以上</p><small>登録者数</small></li>
 						<li><p><b>150</b>名以上</p><small>在籍する心の専門家</small></li>
 						<li><strong>日本サブスクリプション<br />ビジネス大賞2025 ブロンズ</strong></li>
 						<li><strong>TBS系「THE TIME,」で紹介</strong><small>2026年7月放送</small></li>
@@ -377,7 +380,7 @@ const CHECK = "M5 12.500l4.500 4.500L19 7.500";
 					{columns.map((c) => (
 						<li>
 							<a href={`/business/${c.slug}/`}>
-								<span class="kt-cols__img">{c.image && <Image image={c.image} sizes="(min-width: 800px) 340px, 92vw" />}</span>
+								<span class="kt-cols__img">{c.image && <Image image={c.image} sizes="(min-width: 800px) 340px, 46vw" />}</span>
 								<small>{c.label}</small>
 								<b>{c.title}</b>
 							</a>
@@ -577,7 +580,7 @@ const CHECK = "M5 12.500l4.500 4.500L19 7.500";
 	.kt-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 24px; }
 	.kt-head :is(.kt-en, .kt-h2) { text-align: left; }
 	.kt-head > a { color: #2f8389; font-size: 15px; }
-	.kt-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+	.kt-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 20px; }
 	.kt-cols a:not(.kt-btn) { display: block; color: #002f57; text-decoration: none; }
 	.kt-cols a:not(.kt-btn):hover b { text-decoration: underline; }
 	.kt-cols__img { display: block; overflow: hidden; border-radius: 12px; background: #ecf6f7; aspect-ratio: 1200 / 630; }
@@ -639,7 +642,10 @@ const CHECK = "M5 12.500l4.500 4.500L19 7.500";
 		.kt-btns { gap: 16px; }
 		.kt-svc > img { order: -1; }
 		.kt-mid { margin-top: 38px; gap: 12px; }
-		.kt-cases, .kt-cols { grid-template-columns: minmax(0, 1fr); }
+		.kt-cases { grid-template-columns: minmax(0, 1fr); }
+		.kt-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+		.kt-cols b { font-size: 14px; }
+		.kt-trust li b { font-size: 25px; }
 		.kt-ind, .kt-trust ul { grid-template-columns: 1fr 1fr; gap: 12px; }
 		.kt-ind li { font-size: 15px; }
 		.kt-trust strong { font-size: 13px; }
