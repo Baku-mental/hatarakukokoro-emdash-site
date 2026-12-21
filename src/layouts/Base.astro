@@ -233,8 +233,7 @@ const year = new Date().getFullYear();
 		<header class="site-header">
 			<div class="frame site-header__inner">
 				<a href="/business/" class="k4b">
-					<img src="/business/images/top/kimochi-logo.svg" alt="Kimochi" width="740" height="180" />
-					<span>for Business</span>
+					<img src="/business/images/top/kimochi-for-business.png" alt="Kimochi for Business" width="1017" height="115" />
 				</a>
 				<a href={COLUMN.path} class="brand">
 					{
@@ -902,27 +901,15 @@ const year = new Date().getFullYear();
 			}
 
 			.k4b {
-				display: inline-flex;
 				flex: none;
-				align-items: center;
-				gap: 8px;
-				padding-inline-end: 18px;
+				padding: 8px 18px 8px 0;
 				border-inline-end: 1px solid var(--color-border);
-				color: var(--color-navy);
-				font-size: 0.875rem;
-				font-weight: 700;
-				line-height: 1.2;
-				white-space: nowrap;
-				text-decoration: none;
 			}
 
 			.k4b img {
-				width: 104px;
+				display: block;
+				width: 200px;
 				height: auto;
-			}
-
-			.k4b:hover {
-				color: var(--color-teal-dark);
 			}
 
 			.brand__text {
@@ -1269,17 +1256,12 @@ const year = new Date().getFullYear();
 					gap: 8px;
 				}
 
-				/* スマホはロゴの下に for Business を置いて幅を詰める */
 				.k4b {
-					flex-direction: column;
-					align-items: flex-start;
-					gap: 3px;
 					padding-inline-end: 12px;
-					font-size: 0.6875rem;
 				}
 
 				.k4b img {
-					width: 76px;
+					width: 130px;
 				}
 
 				.brand__name {
