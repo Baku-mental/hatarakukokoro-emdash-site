@@ -39,7 +39,7 @@ export const ORG = {
 		{ "@type": "Brand", name: "Kimochi for Business", url: "https://kimochi-mental.com/business/" },
 		{ "@type": "Brand", name: "スポットメンタルケア", url: "https://remental.co.jp/spot-mentalcare/" },
 		{ "@type": "Brand", name: "ココシェ", url: "https://kimochi-care.net/kokoshe/" },
-		{ "@type": "Brand", name: "はたらくこころ研究所", url: "https://remental.co.jp/business/" },
+		{ "@type": "Brand", name: "はたらくこころ研究所", url: "https://remental.co.jp/business/column/" },
 		{ "@type": "Brand", name: "かぞくる", url: "https://kazokuru.com/" },
 	],
 	sameAs: ["https://x.com/kimochi_care", "https://www.instagram.com/kimochi_care/", "https://www.facebook.com/Kimochicare"],

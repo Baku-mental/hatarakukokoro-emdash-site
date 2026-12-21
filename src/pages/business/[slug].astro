@@ -20,7 +20,7 @@ import RailCta from "../../components/RailCta.astro";
 import CtaDock from "../../components/CtaDock.astro";
 import PostBlock from "../../components/PostBlock.astro";
 import PopularPosts from "../../components/PopularPosts.astro";
-import { DIAGNOSIS_TEXT_HOLD, KIMOCHI, POPULAR_SLUGS } from "../../site-config";
+import { COLUMN, DIAGNOSIS_TEXT_HOLD, KIMOCHI, POPULAR_SLUGS } from "../../site-config";
 import KimochiCta from "../../components/KimochiCta.astro";
 import KimochiBlock from "../../components/KimochiBlock.astro";
 import { groupWpBlocks } from "../../utils/wp-groups";
@@ -38,11 +38,11 @@ if (!slug) {
 }
 
 // 取り込んだ WordPress のトップ（固定ページ top）は新しいトップへ
-if (slug === "top") return Astro.redirect("/business/", 301);
+if (slug === "top") return Astro.redirect(COLUMN.path, 301);
 
 // WordPress の古い住所: /business/index.php?p=… や /business/feed/ など
 if (slug === "index.php") {
-	return Astro.redirect(legacyWpPath(Astro.url.searchParams) ?? "/business/", 301);
+	return Astro.redirect(legacyWpPath(Astro.url.searchParams) ?? COLUMN.path, 301);
 }
 if (slug === "feed" || slug === "comments") return Astro.redirect("/business/rss.xml", 301);
 if (slug === "wp-sitemap.xml") return Astro.redirect("/business/sitemap.xml", 301);
@@ -258,7 +258,7 @@ const updateDate = showUpdated ? formatDate(updatedAt, "long") : null;
 >
 	<div class="crumb-band">
 		<div class="frame">
-			<Breadcrumbs items={[parentCrumb, { label: post.data.title || "無題" }]} hideCurrent />
+			<Breadcrumbs items={[{ label: COLUMN.label, href: COLUMN.path }, parentCrumb, { label: post.data.title || "無題" }]} hideCurrent />
 		</div>
 	</div>
 

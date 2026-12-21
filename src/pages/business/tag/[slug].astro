@@ -4,6 +4,7 @@ import {
 	getEmDashCollection,
 	decodeSlug,
 } from "emdash";
+import { COLUMN } from "../../../site-config";
 import Base from "../../../layouts/Base.astro";
 import PostCard from "../../../components/PostCard.astro";
 import Pagination from "../../../components/Pagination.astro";
@@ -50,7 +51,7 @@ const filteredPosts = posts.map((post) => ({
 	<header class="band intro">
 		<div class="frame archive-intro">
 			<div class="archive-intro__text">
-				<Breadcrumbs items={[{ label: "記事一覧", href: "/business/posts/" }, { label: `タグ：${term.label}` }]} />
+				<Breadcrumbs items={[{ label: COLUMN.label, href: COLUMN.path }, { label: "記事一覧", href: "/business/posts/" }, { label: `タグ：${term.label}` }]} />
 				<p class="eyebrow">タグ</p>
 				<h1 class="intro__title">{term.label}</h1>
 				<p class="intro__lead">

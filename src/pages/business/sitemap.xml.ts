@@ -28,7 +28,8 @@ export const GET: APIRoute = async () => {
 
 	const urls: Array<{ loc: string; lastmod: string | null }> = [];
 	const latest = toIso(posts[0]?.data.updatedAt);
-	urls.push({ loc: `${SITE.origin}/business/`, lastmod: latest });
+	urls.push({ loc: `${SITE.origin}/business/`, lastmod: null });
+	urls.push({ loc: `${SITE.origin}/business/column/`, lastmod: latest });
 	urls.push({ loc: `${SITE.origin}/business/posts/`, lastmod: latest });
 	urls.push({ loc: `${SITE.origin}/business/kenshu/`, lastmod: null });
 	urls.push({ loc: `${SITE.origin}/business/shiryo/`, lastmod: null });

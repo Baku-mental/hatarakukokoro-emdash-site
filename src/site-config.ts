@@ -57,12 +57,15 @@ export const SHIRYO = {
 	gasUrl: "https://script.google.com/macros/s/AKfycbyn-ZJgzxk_2QJU2Qzu7a8kxeDQckW4TMlikyQ8F9HavKACUDvhwFQw5asnlAXUjSqG/exec",
 };
 
+/** コラム（はたらくこころ研究所）のトップ。/business/ はサービスの LP（2026-12-19〜） */
+export const COLUMN = { path: "/business/column/", label: "はたらくこころ研究所" };
+
 /** 記事の下の「この記事を書いた人」（WordPress の著者欄と同じ内容） */
 export const EDITORIAL = {
 	name: "はたらくこころ研究所 編集部",
 	position: "運営：株式会社remental",
 	avatar: "/business/images/hataraku-editorial-avatar-300x300.png",
-	url: "/business/",
+	url: "/business/column/",
 	description: [
 		"はたらくこころ研究所は、株式会社remental が運営する、職場のメンタルヘルスの情報メディアです。編集部では、産業医や保健師などの産業保健の担当者がいない会社で人事・総務・経営を担う方に向けて、ストレスチェック、休職・復職、ハラスメント対策、管理職のラインケアなどの実務をまとめています。",
 		"法令や制度に関する記事は、厚生労働省など公的機関が公表している情報をもとに作成し、制度の改正にあわせて見直しています。",
@@ -256,6 +259,8 @@ export const KENSHU = {
 };
 
 export const FOOTER_LINKS: Array<{ label: string; href: string; external?: boolean }> = [
+	{ label: "法人向けサービス（Kimochi for Business）", href: "/business/" },
+	{ label: "はたらくこころ研究所（コラム）", href: "/business/column/" },
 	{ label: "こころ研修ナビ", href: "/business/kenshu/" },
 	{ label: "無料チェックツール", href: "/business/tools/" },
 	{ label: "スポットメンタルケア（1名から）", href: "/spot-mentalcare/" },

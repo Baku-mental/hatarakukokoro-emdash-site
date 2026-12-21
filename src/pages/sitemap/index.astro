@@ -84,9 +84,16 @@ const title = (e: any) => e.data.title || e.id;
 					</li>
 				</ul>
 
+				<h2>Kimochi for Business</h2>
+				<ul>
+					<li><a href="/business/">法人向けカウンセリング・メンタルヘルス研修</a></li>
+					<li><a href="/business/soudan/">無料相談の予約</a></li>
+					<li><a href="/business/shiryo/">サービス資料ダウンロード</a></li>
+				</ul>
+
 				<h2>はたらくこころ研究所</h2>
 				<ul>
-					<li><a href="/business/">トップ</a></li>
+					<li><a href="/business/column/">はたらくこころ研究所 トップ</a></li>
 					<li><a href="/business/posts/">記事一覧</a></li>
 					<li><a href="/business/kenshu/">こころ研修ナビ</a></li>
 					{fixedPages.map((p) => <li><a href={`/business/${encodeURIComponent(p.id)}/`}>{title(p)}</a></li>)}

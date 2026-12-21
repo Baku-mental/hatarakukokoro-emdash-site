@@ -9,7 +9,7 @@ import PostCard from "../../../components/PostCard.astro";
 import Pagination from "../../../components/Pagination.astro";
 import CtaBand from "../../../components/CtaBand.astro";
 import Breadcrumbs from "../../../components/Breadcrumbs.astro";
-import { CATEGORIES } from "../../../site-config";
+import { COLUMN, CATEGORIES } from "../../../site-config";
 
 const slug = decodeSlug(Astro.params.slug);
 const termsResult = await getTaxonomyTermsWithCacheHint("category", {
@@ -55,7 +55,7 @@ const description =
 	<header class="band intro">
 		<div class="frame archive-intro">
 			<div class="archive-intro__text">
-				<Breadcrumbs items={[{ label: term.label }]} />
+				<Breadcrumbs items={[{ label: COLUMN.label, href: COLUMN.path }, { label: term.label }]} />
 				<p class="eyebrow">カテゴリ</p>
 				<h1 class="intro__title">{term.label}</h1>
 				<p class="intro__lead">

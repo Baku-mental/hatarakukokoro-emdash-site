@@ -35,6 +35,7 @@ export default defineConfig({
 	cache: { provider: cacheCloudflare() },
 	routeRules: {
 		"/business": { maxAge: 3600, swr: 86400 },
+		"/business/column": { maxAge: 3600, swr: 86400 },
 		"/business/[slug]": { maxAge: 3600, swr: 604800 },
 		"/business/category/[slug]": { maxAge: 3600, swr: 86400 },
 		"/business/posts": { maxAge: 3600, swr: 86400 },

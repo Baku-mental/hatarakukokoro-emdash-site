@@ -10,6 +10,7 @@ import { Font } from "astro:assets";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
 import {
 	CATEGORIES,
+	COLUMN,
 	FOOTER_LINKS,
 	KENSHU,
 	LINKS,
@@ -32,6 +33,8 @@ interface Props {
 	author?: string | null;
 	/** Pass content reference for plugin page contributions on content pages */
 	content?: { collection: string; id: string; slug?: string | null };
+	/** 共通のヘッダーと main を出さない（ページ側で自前のものを置く。サービスの LP /business/）。フッターは共通のまま */
+	bare?: boolean;
 }
 
 const {
@@ -46,6 +49,7 @@ const {
 	modifiedTime,
 	author,
 	content,
+	bare = false,
 } = Astro.props;
 
 // The header and footer links are hardcoded in src/site-config.ts, so only
@@ -75,7 +79,8 @@ function buildTitle(raw: string): string {
 	}
 	return `${raw}｜${siteTitle}`;
 }
-const fullTitle = buildTitle(title);
+// LP（bare）はサービス名を自分で付けるので、サイト名を足さない
+const fullTitle = bare ? title : buildTitle(title);
 
 // 本番（remental.co.jp）以外（試験用の workers.dev）は検索エンジンに載せない。
 // canonical は常に本番の住所で書く
@@ -105,7 +110,7 @@ const pageCtx = createPublicPageContext({
 	content,
 	seo: { ogImage: image, robots: robotsMeta },
 	articleMeta: { publishedTime, modifiedTime, author },
-	siteName: siteTitle,
+	siteName: bare ? "Kimochi for Business" : siteTitle,
 });
 
 
@@ -175,6 +180,7 @@ const year = new Date().getFullYear();
 						if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tagKimochi);
 						else tagKimochi();
 						var PLACES = [
+							[".kt-header", "ヘッダー"], [".kt-hero", "トップ"], [".kt-band", "下の帯"], [".kt-docs", "トップ_資料"], [".kt-mid", "トップ_中段"], [".kt-price", "トップ_料金"],
 							[".site-header", "ヘッダー"], [".home-hero", "トップ"], [".k-cta-mid", "記事_文中"], [".kc-card--mid", "記事_文中"], [".kc-card--foot", "記事_記事末"], [".kc-card--rail", "記事_右追従"],
 							[".k-cta-foot", "記事_記事末"], [".banner--inline", "記事_バナー"], [".banner--rail", "記事_右バナー"], [".rail-cta", "記事_右追従"], [".cta-dock", "記事_下バー"], [".cta-band", "下の帯"],
 							[".kn-modal", "研修ナビ_ポップアップ"], [".kn-provider", "研修ナビ_講師募集"], [".kn-card", "研修ナビ_カード"], [".kn-hero", "研修ナビ_上"], [".site-footer", "フッター"],
@@ -224,9 +230,10 @@ const year = new Date().getFullYear();
 	<body>
 		<EmDashBodyStart page={pageCtx} />
 		<a href="#main" class="skip-link">本文へ移動</a>
+		{!bare && (
 		<header class="site-header">
 			<div class="frame site-header__inner">
-				<a href="/business/" class="brand">
+				<a href={COLUMN.path} class="brand">
 					{
 						siteLogo ? (
 							<img
@@ -278,15 +285,18 @@ const year = new Date().getFullYear();
 				</div>
 			</nav>
 		</header>
+		)}
 
+		{bare ? <slot /> : (
 		<main id="main" tabindex="-1">
 			<slot />
 		</main>
+		)}
 
 		<footer class="site-footer">
 			<div class="frame site-footer__grid">
 				<div class="site-footer__brand">
-					<a href="/business/" class="brand">
+					<a href={COLUMN.path} class="brand">
 						<span class="brand__name">{siteTitle}</span>
 					</a>
 					<p class="site-footer__tagline">{SITE.tagline}</p>

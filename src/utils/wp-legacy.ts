@@ -130,12 +130,12 @@ export function legacyWpPath(params: URLSearchParams): string | null {
 	if (params.has("feed")) return "/business/rss.xml";
 	const id = params.get("p") ?? params.get("page_id");
 	// WordPress のトップ（固定ページ top）は新しいトップへ
-	if (id && WP_POSTS[id]) return WP_POSTS[id] === "top" ? "/business/" : `/business/${WP_POSTS[id]}/`;
+	if (id && WP_POSTS[id]) return WP_POSTS[id] === "top" ? "/business/column/" : `/business/${WP_POSTS[id]}/`;
 	const cat = params.get("cat");
 	if (cat && WP_CATEGORIES[cat]) return `/business/category/${WP_CATEGORIES[cat]}/`;
 	// 検索・著者・タグ・月別・添付ファイルなど、移していないページはトップへ
 	for (const key of ["s", "author", "tag", "m", "attachment_id", "paged", "p", "page_id", "cat"]) {
-		if (params.has(key)) return "/business/";
+		if (params.has(key)) return "/business/column/";
 	}
 	return null;
 }
