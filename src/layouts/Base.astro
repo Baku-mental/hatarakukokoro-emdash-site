@@ -13,7 +13,6 @@ import {
 	COLUMN,
 	FOOTER_LINKS,
 	KENSHU,
-	LINKS,
 	NAV_CATEGORIES,
 	SITE,
 } from "../site-config";
@@ -233,6 +232,10 @@ const year = new Date().getFullYear();
 		{!bare && (
 		<header class="site-header">
 			<div class="frame site-header__inner">
+				<a href="/business/" class="k4b">
+					<img src="/business/images/top/kimochi-logo.svg" alt="Kimochi" width="740" height="180" />
+					<span>for Business</span>
+				</a>
 				<a href={COLUMN.path} class="brand">
 					{
 						siteLogo ? (
@@ -243,9 +246,6 @@ const year = new Date().getFullYear();
 							/>
 						) : (
 							<>
-								<span class="brand__mark" aria-hidden="true">
-									<svg viewBox="0 0 24 24"><path d="M12 20.2s-7.6-4.5-7.6-10.1A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.6 2.5c0 5.6-7.6 10.1-7.6 10.1Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" /><path d="M15.6 3.6l.9-1.6M18.4 5.2l1.6-.9M13.6 3.2l-.1-1.8" stroke="#efb03d" stroke-width="1.8" stroke-linecap="round" /></svg>
-								</span>
 								<span class="brand__text">
 									<span class="brand__name">{siteTitle}</span>
 									<span class="brand__tagline">企業のメンタルヘルス実務メディア</span>
@@ -253,10 +253,6 @@ const year = new Date().getFullYear();
 							</>
 						)
 					}
-				</a>
-				<a href={LINKS.diagnosis} class="header-cta">
-					無料相談を予約
-					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
 				</a>
 			</div>
 			<nav class="site-nav" aria-label="サイト内のメニュー">
@@ -880,7 +876,7 @@ const year = new Date().getFullYear();
 		</style>
 
 		<style>
-			/* ヘッダー: 1段目にロゴと申し込みボタン（1つだけ）、2段目にメニュー */
+			/* ヘッダー: 1段目に Kimochi for Business のロゴ（LP へ）とメディア名、2段目にメニュー */
 			.site-header {
 				position: relative;
 				z-index: 50;
@@ -891,8 +887,7 @@ const year = new Date().getFullYear();
 			.site-header__inner {
 				display: flex;
 				align-items: center;
-				justify-content: space-between;
-				gap: var(--spacing-4);
+				gap: 18px;
 				min-height: 68px;
 				padding-block: 10px;
 			}
@@ -906,20 +901,28 @@ const year = new Date().getFullYear();
 				text-decoration: none;
 			}
 
-			.brand__mark {
-				display: grid;
+			.k4b {
+				display: inline-flex;
 				flex: none;
-				place-items: center;
-				width: 38px;
-				height: 38px;
-				border-radius: 11px;
-				background: var(--color-teal-bg);
-				color: var(--color-teal);
+				align-items: center;
+				gap: 8px;
+				padding-inline-end: 18px;
+				border-inline-end: 1px solid var(--color-border);
+				color: var(--color-navy);
+				font-size: 0.875rem;
+				font-weight: 700;
+				line-height: 1.2;
+				white-space: nowrap;
+				text-decoration: none;
 			}
 
-			.brand__mark svg {
-				width: 24px;
-				height: 24px;
+			.k4b img {
+				width: 104px;
+				height: auto;
+			}
+
+			.k4b:hover {
+				color: var(--color-teal-dark);
 			}
 
 			.brand__text {
@@ -954,40 +957,6 @@ const year = new Date().getFullYear();
 				width: auto;
 				max-width: 220px;
 				object-fit: contain;
-			}
-
-			.header-cta {
-				display: inline-flex;
-				flex: none;
-				align-items: center;
-				gap: 6px;
-				padding: 10px 18px;
-				border-radius: 999px;
-				background: var(--color-teal);
-				color: #fff;
-				font-size: 0.875rem;
-				font-weight: 700;
-				line-height: 1.2;
-				text-decoration: none;
-				box-shadow: 0 4px 12px -6px rgb(47 131 137 / 0.7);
-				transition:
-					background-color var(--transition-fast),
-					transform var(--transition-fast);
-			}
-
-			.header-cta svg {
-				width: 16px;
-				height: 16px;
-				transition: transform var(--transition-fast);
-			}
-
-			.header-cta:hover {
-				background: var(--color-teal-dark);
-				color: #fff;
-			}
-
-			.header-cta:hover svg {
-				transform: translateX(2px);
 			}
 
 			/* メニュー: タブ型（下線で現在地）。研修ナビは区切り線のあとに並べる */
@@ -1291,7 +1260,7 @@ const year = new Date().getFullYear();
 			/* Phones: smaller brand and button so the first row fits */
 			@media (max-width: 640px) {
 				.site-header__inner {
-					gap: var(--spacing-2);
+					gap: 12px;
 					min-height: 58px;
 					padding-block: 8px;
 				}
@@ -1300,15 +1269,17 @@ const year = new Date().getFullYear();
 					gap: 8px;
 				}
 
-				.brand__mark {
-					width: 32px;
-					height: 32px;
-					border-radius: 9px;
+				/* スマホはロゴの下に for Business を置いて幅を詰める */
+				.k4b {
+					flex-direction: column;
+					align-items: flex-start;
+					gap: 3px;
+					padding-inline-end: 12px;
+					font-size: 0.6875rem;
 				}
 
-				.brand__mark svg {
-					width: 20px;
-					height: 20px;
+				.k4b img {
+					width: 76px;
 				}
 
 				.brand__name {
@@ -1317,15 +1288,6 @@ const year = new Date().getFullYear();
 				}
 
 				.brand__tagline {
-					display: none;
-				}
-
-				.header-cta {
-					padding: 8px 12px;
-					font-size: 0.75rem;
-				}
-
-				.header-cta svg {
 					display: none;
 				}
 
