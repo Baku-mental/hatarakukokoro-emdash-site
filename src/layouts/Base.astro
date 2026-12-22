@@ -34,6 +34,8 @@ interface Props {
 	content?: { collection: string; id: string; slug?: string | null };
 	/** 共通のヘッダーと main を出さない（ページ側で自前のものを置く。サービスの LP /business/）。フッターは共通のまま */
 	bare?: boolean;
+	/** ヘッダーにはたらくこころ研究所の名前を出さない（資料請求・無料相談のページ） */
+	hideMediaBrand?: boolean;
 }
 
 const {
@@ -49,6 +51,7 @@ const {
 	author,
 	content,
 	bare = false,
+	hideMediaBrand = false,
 } = Astro.props;
 
 // The header and footer links are hardcoded in src/site-config.ts, so only
@@ -235,6 +238,7 @@ const year = new Date().getFullYear();
 				<a href="/business/" class="k4b">
 					<img src="/business/images/top/kimochi-for-business.png" alt="Kimochi for Business" width="1017" height="115" />
 				</a>
+				{!hideMediaBrand && (
 				<a href={COLUMN.path} class="brand">
 					{
 						siteLogo ? (
@@ -253,6 +257,7 @@ const year = new Date().getFullYear();
 						)
 					}
 				</a>
+				)}
 			</div>
 			<nav class="site-nav" aria-label="サイト内のメニュー">
 				<div class="frame">
