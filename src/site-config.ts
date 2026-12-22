@@ -102,6 +102,15 @@ export const KIMOCHI = {
 		"kasuhara-denwa",
 		"kasuhara-mental",
 		"kyushoku-chu-renraku",
+		// 2026-12-22〜29 に1日1本公開（予約）
+		"influenza-yasumiake-aisatsu",
+		"kyushoku-chu-taishoku-tsutaekata",
+		"fukihara-taisho",
+		"buka-taishoku-shock",
+		"shindansho-dase",
+		"kyushoku-aisatsu",
+		"kyushoku-2kaime",
+		"shokuba-fukki-okashi",
 	],
 	/**
 	 * 案内の前に置く「つなぎ」の段落（2026-12-05 Rioto「CTA の前に自然に Kimochi への流れを」）。
