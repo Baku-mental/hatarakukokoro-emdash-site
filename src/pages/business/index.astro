@@ -162,7 +162,7 @@ const SERVICE_PAGES: Record<string, string> = { "カウンセリング": "/busin
 	<header class="kt-header">
 		<div class="kt-wrap kt-header__in">
 			<a href="#main" class="kt-logo">
-				<img src={`${IMG}/kimochi-for-business.png`} alt="Kimochi for Biz" width="1017" height="115" />
+				<img src={`${IMG}/kimochi-for-biz.png`} alt="Kimochi for Biz" width="770" height="115" />
 			</a>
 			<nav class="kt-nav" aria-label="ページ内のメニュー">
 				{NAV.map(([label, href]) => <a href={href}>{label}</a>)}
@@ -189,7 +189,7 @@ const SERVICE_PAGES: Record<string, string> = { "カウンセリング": "/busin
 						<span>社員のメンタルヘルスを整え</span>
 						<span><mark>成果が上がる組織</mark>に</span>
 						<span class="kt-hero__cat">法人向けメンタルヘルスケアプラットフォーム</span>
-						<span class="kt-hero__name"><img src={`${IMG}/kimochi-for-business.png`} alt="Kimochi for Biz" width="1017" height="115" /></span>
+						<span class="kt-hero__name"><img src={`${IMG}/kimochi-for-biz.png`} alt="Kimochi for Biz" width="770" height="115" /></span>
 					</h1>
 					<ul class="kt-hero__menu">
 						{["心理カウンセリング", "コーチング", "メンタルヘルス研修"].map((x) => <li>{x}</li>)}
@@ -478,7 +478,7 @@ const SERVICE_PAGES: Record<string, string> = { "カウンセリング": "/busin
 	.kt-header { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid #e3eef0; }
 	.kt-header__in { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
 	.kt-logo { flex: none; }
-	.kt-logo img { display: block; width: 210px; height: auto; }
+	.kt-logo img { display: block; width: 159px; height: auto; }
 	.kt-nav { display: flex; gap: 22px; }
 	.kt-nav a { color: #002f57; font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap; }
 	.kt-nav a:hover { color: #2f8389; }
@@ -493,7 +493,7 @@ const SERVICE_PAGES: Record<string, string> = { "カウンセリング": "/busin
 	.kt-hero h1 span { display: block; white-space: nowrap; }
 	.kt-hero h1 .kt-hero__cat { margin-top: 20px; color: #2f8389; font-size: 0.62em; }
 	.kt-hero h1 .kt-hero__name { margin-top: 12px; }
-	.kt-hero__name img { width: 11em; height: auto; }
+	.kt-hero__name img { width: 8.3em; height: auto; }
 	.kt-hero mark { color: inherit; background: linear-gradient(transparent 66%, #efb03d 66%, #efb03d 94%, transparent 94%); }
 	.kt-hero .kt-hero__btn { width: min(100%, 420px); min-height: 80px; font-size: 21px; }
 	.kt-hero__btn small { font-size: 13px; }
@@ -661,7 +661,7 @@ const SERVICE_PAGES: Record<string, string> = { "カウンセリング": "/busin
 	@media (max-width: 800px) {
 		.kt-header__doc { display: none; }
 		.kt-header__in { min-height: 60px; gap: 8px; }
-		.kt-logo img { width: 156px; }
+		.kt-logo img { width: 118px; }
 		.kt-header .kt-btn--s { padding-inline: 11px; font-size: 13px; }
 		.kt-hero { padding-block: 32px 38px; }
 		.kt-hero__in, .kt-svc { grid-template-columns: minmax(0, 1fr); gap: 28px; }
