@@ -471,7 +471,19 @@ const FAQ = [
 	.kimochiBusiness__wrapper .kb-more a { color: #18a2ac; text-decoration: underline; }
 	.kimochiBusiness__wrapper .kb-disclaimer { margin-top: 12px; color: #5b6f82; font-size: 12px; }
 	.kimochiBusiness__wrapper .features-box__icon { object-fit: contain; }
-	/* カードが4枚なので 2×2 に並べる（340px×2＋余白30px） */
-	.kimochiBusiness__wrapper .features__section-grid { max-width: 710px; margin-left: auto; margin-right: auto; }
+	/* 特徴カード: 広い画面は4枚横並び、中くらいは2×2、スマホは1列（元のCSSのまま） */
+	@media (min-width: 1100px) {
+		.kimochiBusiness__wrapper .features__section-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; max-width: 1240px; padding: 0 20px; box-sizing: border-box; }
+		.kimochiBusiness__wrapper .features-box { width: auto; height: auto; min-height: 484px; justify-content: flex-start; padding: 30px 20px; box-sizing: border-box; }
+		.kimochiBusiness__wrapper .features-box h3 { font-size: 18px; }
+		.kimochiBusiness__wrapper .features-box__description { font-size: 15px; }
+	}
+	@media (min-width: 561px) and (max-width: 1099px) {
+		.kimochiBusiness__wrapper .features__section-grid { max-width: 710px; margin-left: auto; margin-right: auto; }
+	}
+	/* 数値の円: 数字が途中で折り返さないようにし、少し小さくする */
+	.kimochiBusiness__wrapper .data-chart__value { white-space: nowrap; font-family: Montserrat, sans-serif; }
+	.kimochiBusiness__wrapper .data-chart__value-number { font-size: 60px; }
+	@media (max-width: 560px) { .kimochiBusiness__wrapper .data-chart__value-number { font-size: 36px; } }
 	.kimochiBusiness__wrapper .reason__section-layout .card .icon { aspect-ratio: 900 / 410; object-fit: cover; }
 </style>
