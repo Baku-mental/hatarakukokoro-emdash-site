@@ -119,11 +119,11 @@ const year = new Date().getFullYear();
 </footer>
 <script is:inline>
 (function(){
-  // スクロールで出現
+  // スクロールで出現（縦長の要素はスマホで15%も画面に入らないので、少しでも入ったら出す）
   var els=document.querySelectorAll('.rm-reveal, .vm');
   if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('is-in')});}
   else{
-    var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}});},{threshold:0.15,rootMargin:'0px 0px -60px 0px'});
+    var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px -60px 0px'});
     els.forEach(function(e){io.observe(e)});
   }
 
