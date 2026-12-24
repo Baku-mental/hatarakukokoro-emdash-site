@@ -12,7 +12,7 @@ export const CORP = {
 	spotApplyGas: "https://script.google.com/macros/s/AKfycbztuHO9NFNcvZCs44LbLgai679XMUOvB_jUOcSOdyWNSB5btzqwYl3XurL-CLLnJVo_/exec",
 	links: {
 		kimochi: "https://kimochi-mental.com/",
-		k4b: "https://kimochi-mental.com/business/", // 旧サイトと同じ（2026-11-14 Rioto OK）
+		k4b: "/business/", // 旧 kimochi-mental.com/business/ は /business/ へ転送済み（2026-12-24）
 		kokoshe: "https://kimochi-care.net/kokoshe/", // ココシェのページ（2026-11-14 Rioto 指定）
 		recruit: "https://meety.net/matches/rtEeUtEmzvKt", // カジュアル面談（旧サイトと同じ）
 		kazokuru: "https://kazokuru.com/", // フッター（2026-11-14 Rioto 依頼）
@@ -36,7 +36,7 @@ export const ORG = {
 	contactPoint: { "@type": "ContactPoint", contactType: "customer support", url: "https://remental.co.jp/contact/", availableLanguage: "ja" },
 	brand: [
 		{ "@type": "Brand", name: "Kimochi", url: "https://kimochi-mental.com/" },
-		{ "@type": "Brand", name: "Kimochi for Business", url: "https://kimochi-mental.com/business/" },
+		{ "@type": "Brand", name: "Kimochi for Business", url: "https://remental.co.jp/business/" },
 		{ "@type": "Brand", name: "スポットメンタルケア", url: "https://remental.co.jp/spot-mentalcare/" },
 		{ "@type": "Brand", name: "ココシェ", url: "https://kimochi-care.net/kokoshe/" },
 		{ "@type": "Brand", name: "はたらくこころ研究所", url: "https://remental.co.jp/business/column/" },

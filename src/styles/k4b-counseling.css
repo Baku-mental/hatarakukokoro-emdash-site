@@ -15,8 +15,8 @@
 @media screen and (width<=767px){.kimochiBusiness__wrapper{font-size:14px}}
 .kimochiBusiness__wrapper .contact__section,.kimochiBusiness__wrapper .faq__section,.kimochiBusiness__wrapper .price__section,.kimochiBusiness__wrapper .flow__section,.kimochiBusiness__wrapper .support__section,.kimochiBusiness__wrapper .service__section2,.kimochiBusiness__wrapper .effect__section,.kimochiBusiness__wrapper .features__section{text-align:center;flex-direction:column;justify-content:center;align-items:center;gap:15px;padding-top:100px;padding-bottom:80px;display:flex}
 @media screen and (width<=560px){.kimochiBusiness__wrapper .contact__section,.kimochiBusiness__wrapper .faq__section,.kimochiBusiness__wrapper .price__section,.kimochiBusiness__wrapper .flow__section,.kimochiBusiness__wrapper .support__section,.kimochiBusiness__wrapper .service__section2,.kimochiBusiness__wrapper .effect__section,.kimochiBusiness__wrapper .features__section{padding:60px 5% 50px}}
-.kimochiBusiness__wrapper .contact__section h4,.kimochiBusiness__wrapper .faq__section h4,.kimochiBusiness__wrapper .price__section h4,.kimochiBusiness__wrapper .flow__section h4,.kimochiBusiness__wrapper .support__section h4,.kimochiBusiness__wrapper .service__section2 h4,.kimochiBusiness__wrapper .effect__section h4,.kimochiBusiness__wrapper .features__section h4,.kimochiBusiness__wrapper .service__section h4{color:#84b7ce;letter-spacing:5%;font-family:Montserrat,sans-serif;font-size:28px;font-weight:700}
-@media screen and (width<=560px){.kimochiBusiness__wrapper .contact__section h4,.kimochiBusiness__wrapper .faq__section h4,.kimochiBusiness__wrapper .price__section h4,.kimochiBusiness__wrapper .flow__section h4,.kimochiBusiness__wrapper .support__section h4,.kimochiBusiness__wrapper .service__section2 h4,.kimochiBusiness__wrapper .effect__section h4,.kimochiBusiness__wrapper .features__section h4,.kimochiBusiness__wrapper .service__section h4{font-size:20px}}
+.kimochiBusiness__wrapper .contact__section :is(h4,.kb-en),.kimochiBusiness__wrapper .faq__section :is(h4,.kb-en),.kimochiBusiness__wrapper .price__section :is(h4,.kb-en),.kimochiBusiness__wrapper .flow__section :is(h4,.kb-en),.kimochiBusiness__wrapper .support__section :is(h4,.kb-en),.kimochiBusiness__wrapper .service__section2 :is(h4,.kb-en),.kimochiBusiness__wrapper .effect__section :is(h4,.kb-en),.kimochiBusiness__wrapper .features__section :is(h4,.kb-en),.kimochiBusiness__wrapper .service__section :is(h4,.kb-en){color:#84b7ce;letter-spacing:5%;font-family:Montserrat,sans-serif;font-size:28px;font-weight:700}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .contact__section :is(h4,.kb-en),.kimochiBusiness__wrapper .faq__section :is(h4,.kb-en),.kimochiBusiness__wrapper .price__section :is(h4,.kb-en),.kimochiBusiness__wrapper .flow__section :is(h4,.kb-en),.kimochiBusiness__wrapper .support__section :is(h4,.kb-en),.kimochiBusiness__wrapper .service__section2 :is(h4,.kb-en),.kimochiBusiness__wrapper .effect__section :is(h4,.kb-en),.kimochiBusiness__wrapper .features__section :is(h4,.kb-en),.kimochiBusiness__wrapper .service__section :is(h4,.kb-en){font-size:20px}}
 .kimochiBusiness__wrapper .contact__section h2,.kimochiBusiness__wrapper .faq__section h2,.kimochiBusiness__wrapper .price__section h2,.kimochiBusiness__wrapper .flow__section h2,.kimochiBusiness__wrapper .support__section h2,.kimochiBusiness__wrapper .service__section2 h2,.kimochiBusiness__wrapper .effect__section h2,.kimochiBusiness__wrapper .features__section h2,.kimochiBusiness__wrapper .service__section h2{color:#002f57;letter-spacing:5%;font-family:Zen Kaku Gothic New,sans-serif;font-size:40px;font-weight:700}
 @media screen and (width<=560px){.kimochiBusiness__wrapper .contact__section h2,.kimochiBusiness__wrapper .faq__section h2,.kimochiBusiness__wrapper .price__section h2,.kimochiBusiness__wrapper .flow__section h2,.kimochiBusiness__wrapper .support__section h2,.kimochiBusiness__wrapper .service__section2 h2,.kimochiBusiness__wrapper .effect__section h2,.kimochiBusiness__wrapper .features__section h2,.kimochiBusiness__wrapper .service__section h2{font-size:24px}}
 .kimochiBusiness__wrapper .price__section span,.kimochiBusiness__wrapper .effect__section span,.kimochiBusiness__wrapper .features__section span{color:#18a2ac}
@@ -173,9 +173,9 @@
 .kimochiBusiness__wrapper .section__provide-title{flex-direction:column;justify-content:center;align-items:center;display:flex}
 @media screen and (width<=767px){.kimochiBusiness__wrapper .section__provide-title{text-align:center;width:100%}}
 @media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .section__provide-title{text-align:center;width:100%}}
-.kimochiBusiness__wrapper .section__provide-title h2{letter-spacing:5%;margin-bottom:5px;font-family:Zen Kaku Gothic New,sans-serif;font-size:36px}
-@media screen and (width<=560px){.kimochiBusiness__wrapper .section__provide-title h2{font-size:22px}}
-.kimochiBusiness__wrapper .section__provide-title h2 span{display:inline-block}
+.kimochiBusiness__wrapper .section__provide-title :is(h2,.kb-provide-ttl){letter-spacing:5%;margin-bottom:5px;font-family:Zen Kaku Gothic New,sans-serif;font-size:36px}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .section__provide-title :is(h2,.kb-provide-ttl){font-size:22px}}
+.kimochiBusiness__wrapper .section__provide-title :is(h2,.kb-provide-ttl) span{display:inline-block}
 .kimochiBusiness__wrapper .section__provide-buttonLayout{flex-direction:row;gap:20px;width:100%;max-width:960px;padding:0 10px;display:flex}
 @media screen and (width<=767px){.kimochiBusiness__wrapper .section__provide-buttonLayout{flex-direction:column;align-items:center}}
 @media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .section__provide-buttonLayout{flex-direction:column;align-items:center}}
@@ -226,7 +226,7 @@
 @media screen and (width<=1024px){.kimochiBusiness__wrapper .service__section2{padding-left:20px;padding-right:20px}}
 .kimochiBusiness__wrapper .service__section2:before{content:"";pointer-events:none;background-color:#0000;border:20px solid #fff3;border-radius:50%;width:350px;height:350px;position:absolute;top:-120px;right:-120px}
 .kimochiBusiness__wrapper .service__section2:after{content:"";pointer-events:none;background-color:#0000;border:20px solid #fff3;border-radius:50%;width:280px;height:280px;position:absolute;bottom:-120px;right:-80px}
-.kimochiBusiness__wrapper .service__section2 h4{color:#8ad0d5}
+.kimochiBusiness__wrapper .service__section2 :is(h4,.kb-en){color:#8ad0d5}
 .kimochiBusiness__wrapper .service__section2 h5{color:#fff;letter-spacing:5%;padding-top:90px;font-family:Zen Kaku Gothic New,sans-serif;font-size:32px;font-weight:700}
 @media screen and (width<=560px){.kimochiBusiness__wrapper .service__section2 h5{padding-top:50px;font-size:22px}}
 .kimochiBusiness__wrapper .service__section2 h2{color:#fff}
@@ -272,7 +272,7 @@
 @media screen and (width<=560px){.kimochiBusiness__wrapper .service__section2-textLayout-lower p{font-size:14px}}
 .kimochiBusiness__wrapper .reason__section{text-align:center;background-color:#fff;flex-direction:column;justify-content:center;align-items:center;gap:15px;padding:40px 80px;display:flex}
 @media screen and (width<=560px){.kimochiBusiness__wrapper .reason__section{padding:40px 5%}}
-.kimochiBusiness__wrapper .reason__section h4{color:#84b7ce;font-family:Montserrat,sans-serif;font-size:28px;font-weight:700}
+.kimochiBusiness__wrapper .reason__section :is(h4,.kb-en){color:#84b7ce;font-family:Montserrat,sans-serif;font-size:28px;font-weight:700}
 .kimochiBusiness__wrapper .reason__section h2{color:#002f57;padding-bottom:50px;font-family:Zen Kaku Gothic New,sans-serif;font-size:40px;font-weight:700}
 @media screen and (width<=560px){.kimochiBusiness__wrapper .reason__section h2{font-size:24px}}
 .kimochiBusiness__wrapper .reason__section-layout{flex-direction:row;justify-content:center;gap:30px;width:100%;max-width:1200px;display:flex}
@@ -325,7 +325,7 @@
 .kimochiBusiness__wrapper .contact__section{background-color:#46b5bd;position:relative;overflow:hidden}
 .kimochiBusiness__wrapper .contact__section:before{content:"";pointer-events:none;background-color:#0000;border:20px solid #fff3;border-radius:50%;width:350px;height:350px;position:absolute;top:-120px;right:-120px}
 .kimochiBusiness__wrapper .contact__section:after{content:"";pointer-events:none;background-color:#0000;border:20px solid #fff3;border-radius:50%;width:280px;height:280px;position:absolute;bottom:-120px;right:-80px}
-.kimochiBusiness__wrapper .contact__section h4{color:#8ad0d5}
+.kimochiBusiness__wrapper .contact__section :is(h4,.kb-en){color:#8ad0d5}
 .kimochiBusiness__wrapper .contact__section h2{color:#fff;padding-bottom:50px}
 .kimochiBusiness__wrapper .contact__section p{color:#fff;margin-bottom:50px;font-size:16px}
 .kimochiBusiness__wrapper .contact__section .contactLayout{background-color:#fff;border-radius:15px;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:20px;width:100%;max-width:1040px;height:auto;padding:60px 80px;display:flex}
@@ -358,7 +358,7 @@
 .kimochiBusiness__wrapper .u-line{background-color:#e0e0e0;width:100%;height:1px;margin-top:100px}
 .kimochiBusiness__wrapper .copyright{flex-direction:row;justify-content:space-between;align-items:center;padding:20px;display:flex}
 .kimochiBusiness__wrapper .copyright-left{flex-direction:row;gap:30px;display:flex}
-.kimochiBusiness__wrapper .copyright-left h4,.kimochiBusiness__wrapper .copyright-left h5{color:#fff;cursor:pointer;margin:0;font-size:14px;font-weight:400}
+.kimochiBusiness__wrapper .copyright-left :is(h4,.kb-en),.kimochiBusiness__wrapper .copyright-left h5{color:#fff;cursor:pointer;margin:0;font-size:14px;font-weight:400}
 .kimochiBusiness__wrapper .copyright-right{flex-direction:row;display:flex}
 .kimochiBusiness__wrapper .copyright-right p{color:#fff;margin:0;font-size:14px}
 .kimochiBusiness__wrapper .features-box{background-color:#fff;border-radius:16px;flex-direction:column;justify-content:center;align-items:center;width:340px;height:484px;margin-bottom:20px;padding:30px;transition:all .3s;display:flex}
@@ -404,3 +404,7 @@
 .kimochiBusiness__wrapper .text-self{background-color:#18a2ac;border-radius:16px 4px 16px 16px;margin-left:auto;padding:15px;box-shadow:0 4px 12px #00000026}
 @media screen and (width<=560px){.kimochiBusiness__wrapper .text-self{padding:10px}}
 .kimochiBusiness__wrapper .text-self p{color:#fff}
+/* SEO の見出し整理（2026-12-24）: 英語ラベルと CTA 帯の見出しを h4/h2 から div に変えた分。見た目は元のまま */
+.kimochiBusiness__wrapper .kb-en,.kimochiBusiness__wrapper .kb-provide-ttl{font-weight:700}
+.kimochiBusiness__wrapper .kimochiBusiness__mainHeader h1 .kb-h1-kicker{display:block;margin-bottom:14px;font-size:18px;letter-spacing:.08em;color:#18a2ac}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .kimochiBusiness__mainHeader h1 .kb-h1-kicker{font-size:14px;margin-bottom:10px}}

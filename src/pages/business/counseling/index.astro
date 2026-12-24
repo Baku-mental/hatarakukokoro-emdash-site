@@ -16,6 +16,24 @@ import "../../../styles/k4b-counseling.css";
 if (!Astro.url.pathname.endsWith("/")) return Astro.redirect("/business/counseling/", 301);
 
 const IMG = "/business/images/counseling";
+const PAGE_URL = `${SITE.origin}/business/counseling/`;
+const DESCRIPTION =
+	"社員が国家資格「公認心理師」にオンラインで相談できる、法人向けカウンセリング（社外相談窓口・EAP）です。PC・スマホから24時間予約でき、相談内容は本人の同意なく会社に伝わりません。導入サポートや利用レポートで、使われる相談窓口をつくれます。";
+// 構造化データ: 提供サービスと、運営会社（会社トップの Organization と同じ @id）
+const JSONLD = {
+	"@context": "https://schema.org",
+	"@type": "Service",
+	"@id": `${PAGE_URL}#service`,
+	name: "Kimochi for Business 法人向けカウンセリング",
+	alternateName: ["法人向けオンラインカウンセリング", "社外相談窓口", "EAP（従業員支援プログラム）"],
+	description: DESCRIPTION,
+	url: PAGE_URL,
+	serviceType: "法人向けオンラインカウンセリング（社外相談窓口・EAP）",
+	areaServed: { "@type": "Country", name: "JP" },
+	audience: { "@type": "BusinessAudience", name: "企業・法人の人事・総務担当者" },
+	isRelatedTo: { "@id": `${SITE.origin}/business/#service` },
+	provider: { "@type": "Organization", "@id": `${SITE.origin}/#organization`, name: "株式会社remental", url: `${SITE.origin}/` },
+};
 
 const FEATURES = [
 	{ img: "feature_1.png", w: 440, h: 420, alt: "Kimochiに在籍するカウンセラーたちの顔写真", title: ["国家資格「公認心理師」が", "100%対応"], text: "厳しい基準をクリアした公認心理師だけが在籍。国家資格だから守秘義務も徹底。安心して本音を話せます。" },
@@ -63,11 +81,12 @@ const FAQ = [
 ---
 
 <Base
-	title="法人向けオンラインカウンセリング｜Kimochi for Business"
-	description="社員が国家資格「公認心理師」にオンラインで相談できる、法人向けのカウンセリングサービスです。PC・スマホから24時間予約でき、相談内容は本人の同意なく会社に伝わりません。導入サポートや利用レポートで、使われる相談窓口をつくれます。"
+	title="法人向けカウンセリング｜社外相談窓口・EAP｜Kimochi for Business"
+	description={DESCRIPTION}
 	image={`${SITE.origin}/business/images/top/og.jpg`}
 	bare
 >
+	<script type="application/ld+json" set:html={JSON.stringify(JSONLD)} />
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" />
@@ -106,6 +125,7 @@ const FAQ = [
 		<main id="main" tabindex="-1">
 			<section class="kimochiBusiness__mainHeader" id="home">
 				<h1>
+					<span class="kb-h1-kicker">法人向けオンラインカウンセリング</span>
 					組織で働く人の<br />
 					<span class="kimochiBusiness__mainHeader-accent">感情と成果</span>を<br />
 					仕組みで高める
@@ -168,7 +188,7 @@ const FAQ = [
 			</section>
 
 			<section class="service__section" id="service">
-				<h4 lang="en">Service</h4>
+				<div class="kb-en" lang="en">Service</div>
 				<h2>Kimochi for Businessを導入するとこう変わる</h2>
 				<div class="service__section contentLayout">
 					<img src={`${IMG}/lp_3.jpg`} alt="窓辺でスマートフォンを見ながら笑顔を見せる女性" class="service__section-contentLayout-image" width="900" height="642" loading="lazy" />
@@ -198,7 +218,7 @@ const FAQ = [
 
 			<section class="section__provide">
 				<div class="section__provide-title">
-					<h2><span>社員のメンタルヘルスケア、</span><span>今すぐ始めませんか？</span></h2>
+					<div class="kb-provide-ttl"><span>社員のメンタルヘルスケア、</span><span>今すぐ始めませんか？</span></div>
 					<p>すぐに始められる、企業向けメンタルヘルスケア<br />無料相談で最適なプランをご提案します</p>
 				</div>
 				<div class="section__provide-buttonLayout">
@@ -214,7 +234,7 @@ const FAQ = [
 			</section>
 
 			<section class="features__section" id="features">
-				<h4 lang="en">Features</h4>
+				<div class="kb-en" lang="en">Features</div>
 				<h2>Kimochi for Businessの<br /><span>特徴</span></h2>
 				<p>「導入したけど使われない」をなくす。<br />利用される設計と、手間のかからない運用を両立しました。</p>
 				<div class="features__section-grid">
@@ -255,7 +275,7 @@ const FAQ = [
 			</section>
 
 			<section class="effect__section">
-				<h4 lang="en">Effect</h4>
+				<div class="kb-en" lang="en">Effect</div>
 				<h2>Kimochi for Businessの<span>導入効果</span></h2>
 				<div class="effect__section-grid">
 					{EFFECTS.map((e) => (
@@ -271,7 +291,7 @@ const FAQ = [
 
 			<section class="section__provide">
 				<div class="section__provide-title">
-					<h2><span>社員のメンタルヘルスケア、</span><span>今すぐ始めませんか？</span></h2>
+					<div class="kb-provide-ttl"><span>社員のメンタルヘルスケア、</span><span>今すぐ始めませんか？</span></div>
 					<p>すぐに始められる、企業向けメンタルヘルスケア<br />無料相談で最適なプランをご提案します</p>
 				</div>
 				<div class="section__provide-buttonLayout">
@@ -287,8 +307,8 @@ const FAQ = [
 			</section>
 
 			<section class="service__section2">
-				<h4 lang="en">Service</h4>
-				<h2>サービス内容</h2>
+				<div class="kb-en" lang="en">Service</div>
+				<h2>社外相談窓口のサービス内容</h2>
 				<div class="service__section2-mainCard">
 					<div class="rowLayout">
 						<img src={`${IMG}/lp_2.png`} alt="スマートフォンのビデオ通話でカウンセリングを受ける画面と、人事向け管理画面の画面例" width="1483" height="790" loading="lazy" />
@@ -316,8 +336,8 @@ const FAQ = [
 			</section>
 
 			<section class="reason__section">
-				<h4 lang="en">Reason</h4>
-				<h2>選ばれる理由</h2>
+				<div class="kb-en" lang="en">Reason</div>
+				<h2>EAP・社外相談窓口として選ばれる理由</h2>
 				<div class="reason__section-layout">
 					{REASONS.map((r, i) => (
 						<div class="card">
@@ -331,7 +351,7 @@ const FAQ = [
 			</section>
 
 			<section class="support__section">
-				<h4 lang="en">Support</h4>
+				<div class="kb-en" lang="en">Support</div>
 				<h2>導入サポート</h2>
 				<div class="support__section-grid">
 					{SUPPORT.map(([icon, t, d]) => (
@@ -346,7 +366,7 @@ const FAQ = [
 			</section>
 
 			<section class="flow__section" id="flow">
-				<h4 lang="en">Flow</h4>
+				<div class="kb-en" lang="en">Flow</div>
 				<h2>導入までの流れ</h2>
 				<p>最短5日でご利用を開始いただけます。</p>
 				<div class="flow__layout">
@@ -368,7 +388,7 @@ const FAQ = [
 
 			<section class="section__provide">
 				<div class="section__provide-title">
-					<h2><span>社員のメンタルヘルスケア、</span><span>今すぐ始めませんか？</span></h2>
+					<div class="kb-provide-ttl"><span>社員のメンタルヘルスケア、</span><span>今すぐ始めませんか？</span></div>
 					<p>すぐに始められる、企業向けメンタルヘルスケア<br />無料相談で最適なプランをご提案します</p>
 				</div>
 				<div class="section__provide-buttonLayout">
@@ -384,7 +404,7 @@ const FAQ = [
 			</section>
 
 			<section class="price__section" id="pricing">
-				<h4 lang="en">Price</h4>
+				<div class="kb-en" lang="en">Price</div>
 				<h2>料金・プラン</h2>
 				<h3>従業員数に応じた<span>月額制</span></h3>
 				<img src={`${IMG}/campaign.png`} alt="今ならキャンペーン実施中。初期導入費用・サポート費用が、通常100,000円のところ0円。キャンペーン期間は2027年3月31日まで" class="kb-campaign-img" width="1200" height="542" loading="lazy" />
@@ -432,7 +452,7 @@ const FAQ = [
 			</section>
 
 			<section class="faq__section" id="faq">
-				<h4 lang="en">FAQ</h4>
+				<div class="kb-en" lang="en">FAQ</div>
 				<h2>よくある質問</h2>
 				<div class="faq__section-content">
 					{FAQ.map(([q, a]) => (

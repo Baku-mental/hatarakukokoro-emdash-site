@@ -17,6 +17,31 @@ if (Astro.url.search) {
 if (!Astro.url.pathname.endsWith("/")) return Astro.redirect("/business/", 301);
 
 const IMG = "/business/images/top";
+const DESCRIPTION =
+	"企業のメンタルヘルス対策を一つの窓口で支える法人向けサービスです。社員は国家資格「公認心理師」をもつ心の専門家に相談でき、会社はラインケア研修、復職支援、組織コンサルティングで働きやすい職場づくりを進められます。";
+// 構造化データ: パッケージとしてのサービスと、その中の個別サービス。運営会社は会社トップの Organization と同じ @id
+const JSONLD = {
+	"@context": "https://schema.org",
+	"@type": "Service",
+	"@id": `${SITE.origin}/business/#service`,
+	name: "Kimochi for Business",
+	description: DESCRIPTION,
+	url: `${SITE.origin}/business/`,
+	serviceType: "法人向けメンタルヘルス対策サービス",
+	areaServed: { "@type": "Country", name: "JP" },
+	audience: { "@type": "BusinessAudience", name: "企業・法人・自治体" },
+	provider: { "@type": "Organization", "@id": `${SITE.origin}/#organization`, name: "株式会社remental", url: `${SITE.origin}/` },
+	hasOfferCatalog: {
+		"@type": "OfferCatalog",
+		name: "Kimochi for Business のサービス",
+		itemListElement: [
+			{ "@type": "Offer", itemOffered: { "@type": "Service", name: "法人向けカウンセリング（社外相談窓口・EAP）", url: `${SITE.origin}/business/counseling/` } },
+			{ "@type": "Offer", itemOffered: { "@type": "Service", name: "メンタルヘルス研修（セルフケア・ラインケア）", url: `${SITE.origin}/business/kenshu/` } },
+			{ "@type": "Offer", itemOffered: { "@type": "Service", name: "復職支援プログラム" } },
+			{ "@type": "Offer", itemOffered: { "@type": "Service", name: "組織コンサルティング" } },
+		],
+	},
+};
 
 const NAV = [
 	["サービス", "#service"],
@@ -128,11 +153,12 @@ const SERVICE_PAGES: Record<string, string> = { "カウンセリング": "/busin
 ---
 
 <Base
-	title="法人向けカウンセリング・メンタルヘルス研修｜Kimochi for Business"
-	description="社員は国家資格「公認心理師」をもつ心の専門家に相談でき、会社は働きやすい職場づくりを学べる法人向けサービスです。カウンセリング、ラインケア研修、復職支援、組織コンサルティングまで一つの窓口で支えます。"
+	title="法人向けメンタルヘルス対策サービス｜研修・復職支援までまとめて｜Kimochi for Business"
+	description={DESCRIPTION}
 	image={`${SITE.origin}${IMG}/og.jpg`}
 	bare
 >
+	<script type="application/ld+json" set:html={JSON.stringify(JSONLD)} />
 	<header class="kt-header">
 		<div class="kt-wrap kt-header__in">
 			<a href="#main" class="kt-logo">
