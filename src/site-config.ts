@@ -268,7 +268,7 @@ export const KENSHU = {
 };
 
 export const FOOTER_LINKS: Array<{ label: string; href: string; external?: boolean }> = [
-	{ label: "法人向けサービス（Kimochi for Business）", href: "/business/" },
+	{ label: "法人向けサービス（Kimochi for Biz）", href: "/business/" },
 	{ label: "はたらくこころ研究所（コラム）", href: "/business/column/" },
 	{ label: "こころ研修ナビ", href: "/business/kenshu/" },
 	{ label: "無料チェックツール", href: "/business/tools/" },

@@ -1,6 +1,6 @@
 ---
 /**
- * サービスのトップ（/business/、Kimochi for Business の LP）。2026-12-19 Rioto のデザイン案（Kimochi for Business トップページ.pdf）をもとに作成。
+ * サービスのトップ（/business/、Kimochi for Biz の LP）。2026-12-19 Rioto のデザイン案（Kimochi for Biz トップページ.pdf）をもとに作成。
  * それまでここにあったメディアのトップは /business/column/ に移した。
  */
 import { getEmDashEntry } from "emdash";
@@ -24,7 +24,7 @@ const JSONLD = {
 	"@context": "https://schema.org",
 	"@type": "Service",
 	"@id": `${SITE.origin}/business/#service`,
-	name: "Kimochi for Business",
+	name: "Kimochi for Biz",
 	description: DESCRIPTION,
 	url: `${SITE.origin}/business/`,
 	serviceType: "法人向けメンタルヘルス対策サービス",
@@ -33,7 +33,7 @@ const JSONLD = {
 	provider: { "@type": "Organization", "@id": `${SITE.origin}/#organization`, name: "株式会社remental", url: `${SITE.origin}/` },
 	hasOfferCatalog: {
 		"@type": "OfferCatalog",
-		name: "Kimochi for Business のサービス",
+		name: "Kimochi for Biz のサービス",
 		itemListElement: [
 			{ "@type": "Offer", itemOffered: { "@type": "Service", name: "法人向けカウンセリング（社外相談窓口・EAP）", url: `${SITE.origin}/business/counseling/` } },
 			{ "@type": "Offer", itemOffered: { "@type": "Service", name: "メンタルヘルス研修（セルフケア・ラインケア）", url: `${SITE.origin}/business/kenshu/` } },
@@ -153,7 +153,7 @@ const SERVICE_PAGES: Record<string, string> = { "カウンセリング": "/busin
 ---
 
 <Base
-	title="法人向けメンタルヘルス対策サービス｜研修・復職支援までまとめて｜Kimochi for Business"
+	title="法人向けメンタルヘルス対策サービス｜研修・復職支援までまとめて｜Kimochi for Biz"
 	description={DESCRIPTION}
 	image={`${SITE.origin}${IMG}/og.jpg`}
 	bare
@@ -162,7 +162,7 @@ const SERVICE_PAGES: Record<string, string> = { "カウンセリング": "/busin
 	<header class="kt-header">
 		<div class="kt-wrap kt-header__in">
 			<a href="#main" class="kt-logo">
-				<img src={`${IMG}/kimochi-for-business.png`} alt="Kimochi for Business" width="1017" height="115" />
+				<img src={`${IMG}/kimochi-for-business.png`} alt="Kimochi for Biz" width="1017" height="115" />
 			</a>
 			<nav class="kt-nav" aria-label="ページ内のメニュー">
 				{NAV.map(([label, href]) => <a href={href}>{label}</a>)}
@@ -189,12 +189,12 @@ const SERVICE_PAGES: Record<string, string> = { "カウンセリング": "/busin
 						<span>社員のメンタルヘルスを整え</span>
 						<span><mark>成果が上がる組織</mark>に</span>
 						<span class="kt-hero__cat">法人向けメンタルヘルスケアプラットフォーム</span>
-						<span class="kt-hero__name"><img src={`${IMG}/kimochi-for-business.png`} alt="Kimochi for Business" width="1017" height="115" /></span>
+						<span class="kt-hero__name"><img src={`${IMG}/kimochi-for-business.png`} alt="Kimochi for Biz" width="1017" height="115" /></span>
 					</h1>
 					<ul class="kt-hero__menu">
 						{["心理カウンセリング", "コーチング", "メンタルヘルス研修"].map((x) => <li>{x}</li>)}
 					</ul>
-					<a href={LINKS.download} class="kt-btn kt-hero__btn" data-cta-target="tob_document"><small>3分でわかるKimochi for Business</small>資料をダウンロード</a>
+					<a href={LINKS.download} class="kt-btn kt-hero__btn" data-cta-target="tob_document"><small>3分でわかるKimochi for Biz</small>資料をダウンロード</a>
 				</div>
 				<img class="kt-hero__img" src={`${IMG}/hero-team.jpg`} alt="窓から光が入る明るいオフィスで、ノートパソコンや資料を置いた机に並び、笑顔で同じ方向を見て話を聞く社員3人" width="1400" height="933" fetchpriority="high" />
 			</div>
@@ -248,7 +248,7 @@ const SERVICE_PAGES: Record<string, string> = { "カウンセリング": "/busin
 		<section class="kt-sec kt-sec--navy" id="reason">
 			<div class="kt-wrap">
 				<p class="kt-en" lang="en">REASON</p>
-				<h2 class="kt-h2">Kimochi for Businessが<wbr />選ばれる理由</h2>
+				<h2 class="kt-h2">Kimochi for Bizが<wbr />選ばれる理由</h2>
 				<ol class="kt-reasons">
 					{REASONS.map(([t, d], i) => (
 						<li><span class="kt-num">0{i + 1}</span><h3>{t}</h3><p>{d}</p></li>
@@ -287,7 +287,7 @@ const SERVICE_PAGES: Record<string, string> = { "カウンセリング": "/busin
 		<section class="kt-sec kt-sec--tight" id="service">
 			<div class="kt-wrap">
 				<p class="kt-en" lang="en">SERVICE</p>
-				<h2 class="kt-h2">Kimochi for Businessが<wbr />やっていること</h2>
+				<h2 class="kt-h2">Kimochi for Bizが<wbr />やっていること</h2>
 				<p class="kt-sub">「相談する」「学ぶ」「整える」の3つで支えます。</p>
 				{SERVICES.map((s, i) => (
 					<div class="kt-svc">
@@ -305,7 +305,7 @@ const SERVICE_PAGES: Record<string, string> = { "カウンセリング": "/busin
 					</div>
 				))}
 				<div class="kt-mid">
-					<a href={LINKS.download} class="kt-btn kt-btn--l" data-cta-target="tob_document"><small>3分でわかるKimochi for Business</small>サービス資料を見る</a>
+					<a href={LINKS.download} class="kt-btn kt-btn--l" data-cta-target="tob_document"><small>3分でわかるKimochi for Biz</small>サービス資料を見る</a>
 					<a href={LINKS.diagnosis} class="kt-btn kt-btn--l kt-btn--line" data-cta-target="tob_contact"><small>まずは話を聞いてみたい</small>無料相談を予約する</a>
 				</div>
 			</div>
