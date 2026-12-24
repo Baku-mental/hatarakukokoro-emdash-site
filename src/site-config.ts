@@ -111,6 +111,14 @@ export const KIMOCHI = {
 		"kyushoku-aisatsu",
 		"kyushoku-2kaime",
 		"shokuba-fukki-okashi",
+		// 年末年始（12/30・1/1・1/2 公開）
+		"shigoto-hajime-aisatsu",
+		"yasumiake-ikitakunai",
+		"toshiake-taishoku",
+		"shigoto-osame-aisatsu", // 12/25 公開
+		"taishoku-saishubi-aisatsu", // 12/26 公開
+		"shinnenkai-ikitakunai", // 1/4 公開
+		"tokiutsu-shigoto", // 1/5 公開
 	],
 	/**
 	 * 案内の前に置く「つなぎ」の段落（2026-12-05 Rioto「CTA の前に自然に Kimochi への流れを」）。
