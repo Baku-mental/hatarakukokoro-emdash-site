@@ -123,6 +123,8 @@ const leaves = [
 const [stemEnd, stemTop] = [onStem(238), onStem(134)];
 const STEM = `M${stemEnd.x.toFixed(1)} ${stemEnd.y.toFixed(1)}A50 50 0 0 1 ${stemTop.x.toFixed(1)} ${stemTop.y.toFixed(1)}`;
 const CHECK = "M5 12.500l4.500 4.500L19 7.500";
+// 詳しいページがあるサービス（名前 → URL）
+const SERVICE_PAGES: Record<string, string> = { "カウンセリング": "/business/counseling/" };
 ---
 
 <Base
@@ -269,7 +271,7 @@ const CHECK = "M5 12.500l4.500 4.500L19 7.500";
 							<p>{s.lead}</p>
 							<ul>
 								{s.items.map(([name, desc]) => (
-									<li><b>{name}</b><span>{desc}</span></li>
+									<li>{SERVICE_PAGES[name] ? <a href={SERVICE_PAGES[name]}><b>{name}</b><span>{desc}</span></a> : <Fragment><b>{name}</b><span>{desc}</span></Fragment>}</li>
 								))}
 							</ul>
 						</div>
@@ -538,7 +540,11 @@ const CHECK = "M5 12.500l4.500 4.500L19 7.500";
 	.kt-svc li { padding: 13px 18px; }
 	.kt-svc li + li { border-top: 1px solid #dceff0; }
 	.kt-svc li > b { display: block; font-size: 16px; }
-	.kt-svc li > span { font-size: 13.5px; }
+	.kt-svc li span { display: block; font-size: 13.5px; }
+	.kt-svc li a { display: block; color: inherit; text-decoration: none; }
+	.kt-svc li a b { display: block; font-size: 16px; color: #2f8389; text-decoration: underline; }
+	.kt-svc li a b::after { content: " ›"; }
+	.kt-svc li a:hover b { color: #002f57; }
 	.kt-mid { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 52px; }
 
 	.kt-price { padding-top: 12px; }

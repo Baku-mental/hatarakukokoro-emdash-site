@@ -31,6 +31,7 @@ export const GET: APIRoute = async () => {
 	urls.push({ loc: `${SITE.origin}/business/`, lastmod: null });
 	urls.push({ loc: `${SITE.origin}/business/column/`, lastmod: latest });
 	urls.push({ loc: `${SITE.origin}/business/posts/`, lastmod: latest });
+	urls.push({ loc: `${SITE.origin}/business/counseling/`, lastmod: null });
 	urls.push({ loc: `${SITE.origin}/business/kenshu/`, lastmod: null });
 	urls.push({ loc: `${SITE.origin}/business/shiryo/`, lastmod: null });
 	urls.push({ loc: `${SITE.origin}/business/soudan/`, lastmod: null });

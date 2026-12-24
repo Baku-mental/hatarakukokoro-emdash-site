@@ -1,0 +1,406 @@
+/*
+ * /business/counseling/ 専用の見た目。kimochi-mental.com/business の CSS（style-BTRwyt2j.css）から、
+ * このページで使うクラスのルールだけを抜き出したもの（2026-12-23）。
+ * 元サイトは 1rem=10px なので px に直してある。すべて .kimochiBusiness__wrapper の中だけに効く。
+ */
+.kimochiBusiness__wrapper{color:#002f57;font-size:18px;line-height:1.6;font-family:"Zen Kaku Gothic New",sans-serif}
+.kimochiBusiness__wrapper :where(a,b,dd,details,div,dl,dt,em,h1,h2,h3,h4,h5,h6,header,img,li,nav,ol,p,section,small,span,strong,summary,ul,button){box-sizing:border-box;margin:0;padding:0;font-size:inherit}
+.kimochiBusiness__wrapper :where(ol,ul){list-style:none}
+.kimochiBusiness__wrapper :where(img){vertical-align:bottom;border-style:none;max-width:100%}
+.kimochiBusiness__wrapper :where(a){color:#002f57;text-decoration:none;transition:all .5s}
+.kimochiBusiness__wrapper :where(a):hover{opacity:.8}
+.kimochiBusiness__wrapper :where(button){font:inherit;cursor:pointer;background:none;border:none}
+.kimochiBusiness__wrapper [id]{scroll-margin-top:90px}
+@media screen and (width<=860px){.kimochiBusiness__wrapper{font-size:16px}}
+@media screen and (width<=767px){.kimochiBusiness__wrapper{font-size:14px}}
+.kimochiBusiness__wrapper .contact__section,.kimochiBusiness__wrapper .faq__section,.kimochiBusiness__wrapper .price__section,.kimochiBusiness__wrapper .flow__section,.kimochiBusiness__wrapper .support__section,.kimochiBusiness__wrapper .service__section2,.kimochiBusiness__wrapper .effect__section,.kimochiBusiness__wrapper .features__section{text-align:center;flex-direction:column;justify-content:center;align-items:center;gap:15px;padding-top:100px;padding-bottom:80px;display:flex}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .contact__section,.kimochiBusiness__wrapper .faq__section,.kimochiBusiness__wrapper .price__section,.kimochiBusiness__wrapper .flow__section,.kimochiBusiness__wrapper .support__section,.kimochiBusiness__wrapper .service__section2,.kimochiBusiness__wrapper .effect__section,.kimochiBusiness__wrapper .features__section{padding:60px 5% 50px}}
+.kimochiBusiness__wrapper .contact__section h4,.kimochiBusiness__wrapper .faq__section h4,.kimochiBusiness__wrapper .price__section h4,.kimochiBusiness__wrapper .flow__section h4,.kimochiBusiness__wrapper .support__section h4,.kimochiBusiness__wrapper .service__section2 h4,.kimochiBusiness__wrapper .effect__section h4,.kimochiBusiness__wrapper .features__section h4,.kimochiBusiness__wrapper .service__section h4{color:#84b7ce;letter-spacing:5%;font-family:Montserrat,sans-serif;font-size:28px;font-weight:700}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .contact__section h4,.kimochiBusiness__wrapper .faq__section h4,.kimochiBusiness__wrapper .price__section h4,.kimochiBusiness__wrapper .flow__section h4,.kimochiBusiness__wrapper .support__section h4,.kimochiBusiness__wrapper .service__section2 h4,.kimochiBusiness__wrapper .effect__section h4,.kimochiBusiness__wrapper .features__section h4,.kimochiBusiness__wrapper .service__section h4{font-size:20px}}
+.kimochiBusiness__wrapper .contact__section h2,.kimochiBusiness__wrapper .faq__section h2,.kimochiBusiness__wrapper .price__section h2,.kimochiBusiness__wrapper .flow__section h2,.kimochiBusiness__wrapper .support__section h2,.kimochiBusiness__wrapper .service__section2 h2,.kimochiBusiness__wrapper .effect__section h2,.kimochiBusiness__wrapper .features__section h2,.kimochiBusiness__wrapper .service__section h2{color:#002f57;letter-spacing:5%;font-family:Zen Kaku Gothic New,sans-serif;font-size:40px;font-weight:700}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .contact__section h2,.kimochiBusiness__wrapper .faq__section h2,.kimochiBusiness__wrapper .price__section h2,.kimochiBusiness__wrapper .flow__section h2,.kimochiBusiness__wrapper .support__section h2,.kimochiBusiness__wrapper .service__section2 h2,.kimochiBusiness__wrapper .effect__section h2,.kimochiBusiness__wrapper .features__section h2,.kimochiBusiness__wrapper .service__section h2{font-size:24px}}
+.kimochiBusiness__wrapper .price__section span,.kimochiBusiness__wrapper .effect__section span,.kimochiBusiness__wrapper .features__section span{color:#18a2ac}
+.kimochiBusiness__wrapper .service__section.contentLayout-reverse .point-box,.kimochiBusiness__wrapper .service__section.contentLayout .point-box{background-color:#18a2ac;border-radius:6px;justify-content:center;align-items:center;width:120px;height:40px;display:flex}
+.kimochiBusiness__wrapper .service__section.contentLayout-reverse .point-box p,.kimochiBusiness__wrapper .service__section.contentLayout .point-box p{color:#fff;letter-spacing:10%;font-family:Montserrat,sans-serif;font-size:20px}
+.kimochiBusiness__wrapper{width:100%;font-family:Zen Kaku Gothic New,sans-serif;overflow-x:hidden}
+.kimochiBusiness__wrapper .kimochiBusiness__header{z-index:10;flex-direction:row;justify-content:space-between;align-items:center;width:100%;min-height:77px;margin-bottom:20px;padding:15px;display:flex;position:relative;box-shadow:0 2px 8px #0000001a}
+.kimochiBusiness__wrapper .kimochiBusiness__header p{color:#002f57;margin:0;font-family:Zen Kaku Gothic New,sans-serif;font-size:16px}
+.kimochiBusiness__wrapper .kimochiBusiness__header-image{flex-shrink:0;width:250px;height:auto;max-height:77px}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .kimochiBusiness__header-image{width:180px;max-height:50px}}
+@media screen and (width<=480px){.kimochiBusiness__wrapper .kimochiBusiness__header-image{width:100px;max-height:40px}}
+.kimochiBusiness__wrapper .kimochiBusiness__header-nav{align-items:center;gap:30px;margin-left:auto;display:flex}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .kimochiBusiness__header-nav{gap:20px}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .kimochiBusiness__header-nav{gap:20px}}
+@media screen and (width<=1024px){.kimochiBusiness__wrapper .kimochiBusiness__header-nav{gap:15px}}
+.kimochiBusiness__wrapper .kimochiBusiness__header-menu{align-items:center;gap:30px;display:flex}
+@media screen and (width<=1024px){.kimochiBusiness__wrapper .kimochiBusiness__header-menu{opacity:0;visibility:hidden;z-index:9;background:#fff;border-radius:8px;flex-direction:column;gap:15px;width:250px;padding:20px;transition:all .3s;position:absolute;top:100%;right:0;transform:translateY(-10px);box-shadow:0 4px 12px #00000026}.kimochiBusiness__wrapper .kimochiBusiness__header-menu.active{opacity:1;visibility:visible;transform:translateY(0)}}
+.kimochiBusiness__wrapper .kimochiBusiness__header-hamburger{cursor:pointer;z-index:10;background:0 0;border:none;flex-direction:column;order:3;justify-content:flex-start;align-items:center;gap:4px;width:35px;height:auto;padding:0;display:none}
+@media screen and (width<=1024px){.kimochiBusiness__wrapper .kimochiBusiness__header-hamburger{display:flex}}
+.kimochiBusiness__wrapper .kimochiBusiness__header-hamburger-line{background-color:#002f57;border-radius:10px;width:100%;height:3px;transition:all .3s}
+.kimochiBusiness__wrapper .kimochiBusiness__header-hamburger.active .kimochiBusiness__header-hamburger-line:first-child{transform:rotate(45deg)translate(6px,8px)}
+.kimochiBusiness__wrapper .kimochiBusiness__header-hamburger.active .kimochiBusiness__header-hamburger-line:nth-child(2){opacity:0}
+.kimochiBusiness__wrapper .kimochiBusiness__header-hamburger.active .kimochiBusiness__header-hamburger-line:nth-child(3){transform:rotate(-45deg)translate(2px,-5px)}
+.kimochiBusiness__wrapper .kimochiBusiness__header-hamburger.active .kimochiBusiness__wrapper .kimochiBusiness__header-hamburger-text{margin-top:4px}
+.kimochiBusiness__wrapper .kimochiBusiness__header-hamburger-text{color:#002f57;letter-spacing:.05em;margin-top:1px;font-family:Zen Kaku Gothic New,sans-serif;font-size:10px;font-weight:500;transition:margin-top .3s}
+.kimochiBusiness__wrapper .kimochiBusiness__header-link{color:#002f57;white-space:nowrap;font-family:Zen Kaku Gothic New,sans-serif;font-size:16px;font-weight:500;text-decoration:none;transition:color .3s}
+.kimochiBusiness__wrapper .kimochiBusiness__header-link:hover{color:#18a2ac}
+@media screen and (width<=1024px){.kimochiBusiness__wrapper .kimochiBusiness__header-link{width:100%;padding:5px 0}}
+.kimochiBusiness__wrapper .kimochiBusiness__header-contactBox{color:#fff;cursor:pointer;background:#18a2ac;border-radius:10px;flex-shrink:0;order:2;justify-content:center;align-items:center;gap:5px;width:145px;height:47px;text-decoration:none;transition:background .3s;display:flex}
+.kimochiBusiness__wrapper .kimochiBusiness__header-contactBox:hover{background:#12787f}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .kimochiBusiness__header-contactBox{width:110px;height:36px}}
+.kimochiBusiness__wrapper .kimochiBusiness__header-contactBox p{color:#fff;font-size:13px}
+.kimochiBusiness__wrapper .kimochiBusiness__header-contactIcon-desktop{flex-shrink:0;width:20px;height:20px;position:relative;top:-2px;left:2px}
+@media screen and (width<=1024px){.kimochiBusiness__wrapper .kimochiBusiness__header-contactIcon-desktop{display:none}}
+.kimochiBusiness__wrapper .kimochiBusiness__header-contactIcon-mobile{flex-shrink:0;width:20px;height:20px;display:none;position:relative;top:-2px;left:2px}
+@media screen and (width<=1024px){.kimochiBusiness__wrapper .kimochiBusiness__header-contactIcon-mobile{display:block}}
+.kimochiBusiness__wrapper .kimochiBusiness__header-contactBox-text-desktop{color:#fff;font-size:16px}
+@media screen and (width<=1024px){.kimochiBusiness__wrapper .kimochiBusiness__header-contactBox-text-desktop{display:none}}
+.kimochiBusiness__wrapper .kimochiBusiness__header-contactBox-text-mobile{color:#fff;font-size:16px;display:none}
+@media screen and (width<=1024px){.kimochiBusiness__wrapper .kimochiBusiness__header-contactBox-text-mobile{font-size:14px;display:block}}
+.kimochiBusiness__wrapper .kimochiBusiness__header-informationBox{cursor:pointer;border:2px solid #002f57;border-radius:10px;justify-content:center;align-items:center;width:145px;height:47px;text-decoration:none;transition:all .3s;display:flex}
+.kimochiBusiness__wrapper .kimochiBusiness__header-informationBox:hover{background:#002f57}
+.kimochiBusiness__wrapper .kimochiBusiness__header-informationBox:hover p{color:#fff}
+@media screen and (width<=1024px){.kimochiBusiness__wrapper .kimochiBusiness__header-informationBox{width:100%}}
+.kimochiBusiness__wrapper .kimochiBusiness__mainHeader{max-width:100%;margin-top:0;margin-left:150px;position:relative}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .kimochiBusiness__mainHeader{flex-direction:column;margin-left:0;display:flex}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .kimochiBusiness__mainHeader{flex-direction:column;margin-left:0;display:flex}}
+.kimochiBusiness__wrapper .kimochiBusiness__mainHeader-image{z-index:1;width:45%;height:auto;position:absolute;top:0;right:0}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .kimochiBusiness__mainHeader-image{display:none}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .kimochiBusiness__mainHeader-image{display:none}}
+.kimochiBusiness__wrapper .kimochiBusiness__mainHeader-image-mobile{display:none}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .kimochiBusiness__mainHeader-image-mobile{order:-1;width:100%;margin-top:-20px;display:block;position:static}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .kimochiBusiness__mainHeader-image-mobile{order:-1;width:100%;margin-top:-20px;display:block;position:static}}
+.kimochiBusiness__wrapper .kimochiBusiness__mainHeader h1{color:#002f57;z-index:2;letter-spacing:5%;padding:0 20px;font-size:48px;font-weight:700;position:relative}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .kimochiBusiness__mainHeader h1{font-size:30px}}
+.kimochiBusiness__wrapper .kimochiBusiness__mainHeader span{color:#18a2ac}
+.kimochiBusiness__wrapper .kimochiBusiness__mainHeader .kimochiBusiness__mainHeader-lead{z-index:2;letter-spacing:5%;margin-top:20px;margin-bottom:20px;padding:0 20px;font-size:32px;font-weight:500;position:relative}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .kimochiBusiness__mainHeader .kimochiBusiness__mainHeader-lead{font-size:16px}}
+.kimochiBusiness__wrapper .kimochiBusiness__mainHeader-buttonLayout{z-index:5;flex-direction:row;gap:20px;padding:10px 20px;display:flex;position:relative}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .kimochiBusiness__mainHeader-buttonLayout{flex-direction:column;align-items:center;width:100%}}
+.kimochiBusiness__wrapper .kimochiBusiness__mainHeader-buttonLayout-button{opacity:1;border-radius:6px;flex-direction:row;justify-content:center;align-items:center;gap:10px;width:250px;height:62px;padding:18px 20px;text-decoration:none;display:flex}
+.kimochiBusiness__wrapper .kimochiBusiness__mainHeader-buttonLayout-button img{flex-shrink:0;width:20px;height:20px}
+.kimochiBusiness__wrapper .kimochiBusiness__mainHeader-buttonLayout-button-contact{color:#fff;background-color:#18a2ac}
+.kimochiBusiness__wrapper .kimochiBusiness__mainHeader-buttonLayout-button-contact img{position:relative;top:-2px;left:2px}
+.kimochiBusiness__wrapper .kimochiBusiness__mainHeader-buttonLayout-button-information{background-color:#0000;border:2px solid #002f57}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .kimochiBusiness__mainHeader-buttonLayout-button{width:90%}}
+.kimochiBusiness__wrapper .kimochiBusiness__mainHeader-footer{z-index:3;background-color:#e3f3f7;width:100%;height:190px;margin-top:70px;position:relative;overflow:visible}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .kimochiBusiness__mainHeader-footer{height:auto;padding:20px 0 30px}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .kimochiBusiness__mainHeader-footer{height:auto;padding:20px 0 30px}}
+.kimochiBusiness__wrapper .kimochiBusiness__mainHeader-footer-layout{flex-direction:row;gap:30px;width:100%;height:100%;margin-left:340px;display:flex}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .kimochiBusiness__mainHeader-footer-layout{flex-direction:column;margin-left:0;padding:0 20px}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .kimochiBusiness__mainHeader-footer-layout{flex-direction:column;margin-left:0;padding:0 20px}}
+@media screen and (width<=1024px){.kimochiBusiness__wrapper .kimochiBusiness__mainHeader-footer-layout{justify-content:flex-start;margin-left:0;padding:0 20px}}
+.kimochiBusiness__wrapper .kimochiBusiness__mainHeader-footer-image{align-self:flex-end;width:380px;height:auto;margin-bottom:10px;position:relative}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .kimochiBusiness__mainHeader-footer-image{align-self:center;width:100%;max-width:380px;margin-bottom:0}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .kimochiBusiness__mainHeader-footer-image{align-self:center;width:100%;max-width:380px;margin-bottom:0}}
+.kimochiBusiness__wrapper .kimochiBusiness__mainHeader-footer-buttonTextPair{flex-direction:row;justify-content:flex-start;align-items:center;gap:5px;padding:0;font-size:18px;display:flex}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .kimochiBusiness__mainHeader-footer-buttonTextPair{margin-left:0}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .kimochiBusiness__mainHeader-footer-buttonTextPair{margin-left:0}}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .kimochiBusiness__mainHeader-footer-buttonTextPair{margin-left:0}}
+.kimochiBusiness__wrapper .kimochiBusiness__mainHeader-footer-buttonTextPair-button{color:#fff;opacity:1;white-space:nowrap;background-color:#18a2ac;border-radius:6px;gap:5px;width:auto;max-height:31px;padding:0 10px}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .kimochiBusiness__mainHeader-footer-buttonTextPair-button{font-size:14px;font-weight:500}}
+.kimochiBusiness__wrapper .kimochiBusiness__mainHeader-footer-buttonTextPair-text{color:#002f57}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .kimochiBusiness__mainHeader-footer-buttonTextPair-text{font-size:14px;font-weight:500}}
+.kimochiBusiness__wrapper .problem__section{z-index:4;color:#fff;background:linear-gradient(#fff,#eaf6f6);gap:30px;margin-top:50px;font-family:Zen Kaku Gothic New,sans-serif;display:flex;position:relative}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .problem__section{flex-direction:column;align-items:center;gap:0}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .problem__section{flex-direction:column;align-items:center;gap:0}}
+.kimochiBusiness__wrapper .problem__section h2{letter-spacing:5%;margin-top:100px;font-size:40px}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .problem__section h2{margin-top:60px}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .problem__section h2{margin-top:60px}}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .problem__section h2{margin-top:40px;font-size:26px}}
+.kimochiBusiness__wrapper .problem__section p{margin-top:20px;font-size:16px}
+.kimochiBusiness__wrapper .problem__section-headerBox{background:linear-gradient(135deg,#31a8bd,#71c2d0);border-radius:15px 15px 0 0;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:0;width:520px;height:639px;padding:50px 50px 60px;display:flex}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .problem__section-headerBox{border-radius:0 30px 30px 0;align-items:flex-start;width:100%;max-width:100%;height:auto;margin-left:0;padding:40px 20px 60px}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .problem__section-headerBox{border-radius:0 30px 30px 0;align-items:flex-start;width:100%;max-width:100%;height:auto;margin-left:0;padding:40px 20px 60px}}
+.kimochiBusiness__wrapper .problem__section-english{text-align:left;font-family:Promt,sans-serif;font-size:20px;translate:0 80px}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .problem__section-english{translate:0 60px}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .problem__section-english{translate:0 60px}}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .problem__section-english{translate:0 40px}}
+.kimochiBusiness__wrapper .problem__section-point{background-color:#fffc;border-radius:50%;width:11px;height:11px;translate:0 80px}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .problem__section-point{translate:0 60px}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .problem__section-point{translate:0 60px}}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .problem__section-point{translate:0 40px}}
+.kimochiBusiness__wrapper .problem__section-englishContainer{flex-direction:row;align-items:center;gap:10px;margin-bottom:0;margin-left:0;display:flex}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .problem__section-englishContainer{margin-left:0}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .problem__section-englishContainer{margin-left:0}}
+.kimochiBusiness__wrapper .problem__section-content{flex-direction:column;justify-content:center;align-items:flex-start;gap:10px;width:60%;height:auto;padding:50px;display:flex}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .problem__section-content{z-index:1;width:100%;margin-top:-50px;margin-bottom:0;padding:20px;position:relative}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .problem__section-content{z-index:1;width:100%;margin-top:-50px;margin-bottom:0;padding:20px;position:relative}}
+.kimochiBusiness__wrapper .problem__section-content .text{opacity:0;max-width:90%;padding:12px 18px;font-family:Zen Kaku Gothic New,sans-serif;font-size:15px;line-height:1.6;transition:opacity .4s,transform .4s}
+.kimochiBusiness__wrapper .problem__section-content .text p{margin:0;font-size:15px}
+.kimochiBusiness__wrapper .problem__section-content .text.visible{opacity:1;transform:translate(0)!important}
+.kimochiBusiness__wrapper .problem__section-content .text-receive{color:#002f57;background-color:#fff;align-self:flex-start;transform:translate(-30px);box-shadow:0 2px 8px #00000014}
+.kimochiBusiness__wrapper .problem__section-content .text-self{color:#fff;background-color:#18a2ac;align-self:flex-end;transform:translate(30px);box-shadow:0 2px 8px #18a2ac66}
+.kimochiBusiness__wrapper .problem__section-content .text-self p{color:#fff}
+.kimochiBusiness__wrapper .service__section{flex-direction:column;justify-content:center;align-items:center;gap:15px;margin-top:100px;margin-bottom:80px;padding:10px;display:flex}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .service__section h2{text-align:center;padding:0 20px;font-size:24px}}
+.kimochiBusiness__wrapper .service__section h3{color:#002f57;letter-spacing:5%;font-family:Zen Kaku Gothic New,sans-serif;font-size:40px;font-weight:700}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .service__section h3{font-size:26px}}
+.kimochiBusiness__wrapper .service__section.contentLayout{align-items:left;flex-direction:row;justify-content:left;gap:30px;width:1090px;margin-top:40px;margin-bottom:-5px;display:flex}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .service__section.contentLayout{flex-direction:column;align-items:center;width:100%;padding:0 20px}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .service__section.contentLayout{flex-direction:column;align-items:center;width:100%;padding:0 20px}}
+@media screen and (width<=1024px){.kimochiBusiness__wrapper .service__section.contentLayout{width:100%;padding:0 20px}}
+.kimochiBusiness__wrapper .service__section.contentLayout img{width:420px;height:300px}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .service__section.contentLayout img{width:100%;height:auto}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .service__section.contentLayout img{width:100%;height:auto}}
+.kimochiBusiness__wrapper .service__section.contentLayout .service__section-textLayout{flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:30px;display:flex}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .service__section.contentLayout .service__section-textLayout{width:100%}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .service__section.contentLayout .service__section-textLayout{width:100%}}
+.kimochiBusiness__wrapper .service__section.contentLayout h2{color:#002f57;letter-spacing:5%;font-family:Zen Kaku Gothic New,sans-serif;font-size:28px;font-weight:700}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .service__section.contentLayout h2{font-size:20px}}
+.kimochiBusiness__wrapper .service__section.contentLayout span,.kimochiBusiness__wrapper .service__section.contentLayout h3 span.h3-accent{color:#18a2ac}
+.kimochiBusiness__wrapper .service__section.contentLayout h3 span.h3-main{color:#002f57}
+.kimochiBusiness__wrapper .service__section.contentLayout h3{font-size:22px}
+.kimochiBusiness__wrapper .service__section.contentLayout p{color:#002f57;font-size:16px}
+.kimochiBusiness__wrapper .service__section.contentLayout-reverse{flex-direction:row-reverse;gap:150px;width:1090px;margin-top:40px;margin-bottom:-5px;display:flex}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .service__section.contentLayout-reverse{flex-direction:column;align-items:center;gap:30px;width:100%;padding:0 20px}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .service__section.contentLayout-reverse{flex-direction:column;align-items:center;gap:30px;width:100%;padding:0 20px}}
+@media screen and (width<=1024px){.kimochiBusiness__wrapper .service__section.contentLayout-reverse{gap:30px;width:100%;padding:0 20px}}
+.kimochiBusiness__wrapper .service__section.contentLayout-reverse img{width:420px;height:300px}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .service__section.contentLayout-reverse img{width:100%;height:auto}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .service__section.contentLayout-reverse img{width:100%;height:auto}}
+.kimochiBusiness__wrapper .service__section.contentLayout-reverse .service__section-textLayout{flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:30px;display:flex}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .service__section.contentLayout-reverse .service__section-textLayout{width:100%}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .service__section.contentLayout-reverse .service__section-textLayout{width:100%}}
+.kimochiBusiness__wrapper .service__section.contentLayout-reverse h2{color:#002f57;letter-spacing:5%;font-family:Zen Kaku Gothic New,sans-serif;font-size:28px;font-weight:700}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .service__section.contentLayout-reverse h2{font-size:20px}}
+.kimochiBusiness__wrapper .service__section.contentLayout-reverse h3{font-size:22px}
+.kimochiBusiness__wrapper .service__section.contentLayout-reverse span{color:#18a2ac}
+.kimochiBusiness__wrapper .service__section.contentLayout-reverse p{color:#002f57;font-size:16px}
+.kimochiBusiness__wrapper .section__provide{color:#fff;background-color:#18a2ac;background-image:linear-gradient(#18a2acb3,#18a2acb3),url(/business/images/counseling/lp_1.webp);background-position:50%;background-repeat:no-repeat;background-size:cover;flex-direction:column;justify-content:center;align-items:center;gap:20px;height:472px;display:flex}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .section__provide{height:auto;padding:60px 20px}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .section__provide{height:auto;padding:60px 20px}}
+.kimochiBusiness__wrapper .section__provide-title{flex-direction:column;justify-content:center;align-items:center;display:flex}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .section__provide-title{text-align:center;width:100%}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .section__provide-title{text-align:center;width:100%}}
+.kimochiBusiness__wrapper .section__provide-title h2{letter-spacing:5%;margin-bottom:5px;font-family:Zen Kaku Gothic New,sans-serif;font-size:36px}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .section__provide-title h2{font-size:22px}}
+.kimochiBusiness__wrapper .section__provide-title h2 span{display:inline-block}
+.kimochiBusiness__wrapper .section__provide-buttonLayout{flex-direction:row;gap:20px;width:100%;max-width:960px;padding:0 10px;display:flex}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .section__provide-buttonLayout{flex-direction:column;align-items:center}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .section__provide-buttonLayout{flex-direction:column;align-items:center}}
+.kimochiBusiness__wrapper .section__provide .contactButton{background-color:#4db6d3;border-radius:6px;flex:1;height:155px;padding:10px;text-decoration:none}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .section__provide .contactButton{flex:none;width:100%;max-width:460px}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .section__provide .contactButton{flex:none;width:100%;max-width:460px}}
+.kimochiBusiness__wrapper .section__provide .contactButton{color:#fff;flex-direction:column;justify-content:center;align-items:center;gap:10px;font-family:Zen Kaku Gothic New,sans-serif;display:flex}
+.kimochiBusiness__wrapper .section__provide .contactButton .section__provide-icon{flex-shrink:0;width:40px;height:40px;position:relative;top:-2px;left:2px}
+.kimochiBusiness__wrapper .section__provide .contactButton .section__provide-icon-row{flex-direction:row;align-items:center;gap:5px;display:flex}
+.kimochiBusiness__wrapper .section__provide .contactButton .kb-btn-sub{letter-spacing:5%;border-radius:20px;padding:5px 10px;font-size:18px;display:inline-block}
+.kimochiBusiness__wrapper .section__provide .contactButton .kb-btn-main{letter-spacing:5%;font-size:22px;font-weight:700}
+.kimochiBusiness__wrapper .section__provide .downloadButton{background-color:#5785db;border-radius:6px;flex:1;height:155px;padding:10px;text-decoration:none}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .section__provide .downloadButton{flex:none;width:100%;max-width:460px}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .section__provide .downloadButton{flex:none;width:100%;max-width:460px}}
+.kimochiBusiness__wrapper .section__provide .downloadButton{color:#fff;flex-direction:column;justify-content:center;align-items:center;gap:10px;font-family:Zen Kaku Gothic New,sans-serif;display:flex}
+.kimochiBusiness__wrapper .section__provide .downloadButton .section__provide-icon{filter:brightness(0)invert();flex-shrink:0;width:40px;height:40px}
+.kimochiBusiness__wrapper .section__provide .downloadButton .section__provide-icon-row{flex-direction:row;align-items:center;gap:5px;display:flex}
+.kimochiBusiness__wrapper .section__provide .downloadButton .kb-btn-sub{letter-spacing:5%;background-color:#3e72d4;border-radius:20px;padding:5px 10px;font-size:18px;display:inline-block}
+.kimochiBusiness__wrapper .section__provide .downloadButton .kb-btn-main{letter-spacing:5%;font-size:22px;font-weight:700}
+.kimochiBusiness__wrapper .features__section{background-color:#f3f7f7}
+.kimochiBusiness__wrapper .features__section h3{color:#002f57;letter-spacing:5%;font-family:Zen Kaku Gothic New,sans-serif;font-size:40px;font-weight:700}
+.kimochiBusiness__wrapper .features__section p{color:#002f57;text-align:center;margin-top:30px;padding-bottom:50px;font-size:16px}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .features__section p{text-align:left;margin-top:10px;padding-bottom:10px;font-size:14px}}
+.kimochiBusiness__wrapper .features__section-grid{flex-wrap:wrap;justify-content:center;gap:30px;width:100%;max-width:1200px;display:flex}
+.kimochiBusiness__wrapper .effect__section{background-color:#fff}
+.kimochiBusiness__wrapper .effect__section span{display:inline-block}
+.kimochiBusiness__wrapper .effect__section h3{color:#002f57;letter-spacing:5%;font-family:Zen Kaku Gothic New,sans-serif;font-size:22px;font-weight:700}
+.kimochiBusiness__wrapper .effect__section p{color:#002f57;text-align:center;margin-top:30px;padding-bottom:20px;font-size:16px}
+.kimochiBusiness__wrapper .effect__section-grid{flex-direction:row;justify-content:center;gap:30px;width:100%;max-width:1200px;display:flex}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .effect__section-grid{flex-direction:column;align-items:center}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .effect__section-grid{flex-direction:column;align-items:center}}
+.kimochiBusiness__wrapper .data__section{background-color:#1da3af;margin:0 60px}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .data__section{border-radius:30px;margin:0 20px}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .data__section{border-radius:30px;margin:0 20px}}
+.kimochiBusiness__wrapper .data__section{border-radius:90px;flex-direction:column;justify-content:center;align-items:center;gap:30px;padding-top:100px;padding-bottom:80px;display:flex;position:relative}
+.kimochiBusiness__wrapper .data__section-transparentText{color:#84b7ce;opacity:.6;z-index:1;margin:0;font-family:Montserrat,sans-serif;font-size:108px;font-weight:700;position:absolute;top:60px;left:50%;transform:translate(-50%)}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .data__section-transparentText{font-size:56px}}
+.kimochiBusiness__wrapper .data__section-title{color:#fff;z-index:2;margin:20px 0 0;font-family:Zen Kaku Gothic New,sans-serif;font-size:40px;font-weight:700;position:relative}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .data__section-title{text-align:center;padding:0 30px;font-size:24px}}
+.kimochiBusiness__wrapper .data__section-yellow{color:#feffd3}
+.kimochiBusiness__wrapper .data__section-grid{z-index:2;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:140px;width:100%;max-width:1200px;margin-top:60px;display:flex;position:relative}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .data__section-grid{gap:40px;margin-top:40px}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .data__section-grid{gap:40px;margin-top:40px}}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .data__section-grid{flex-direction:column;align-items:center;gap:40px}}
+.kimochiBusiness__wrapper .data__section-grid-item{flex:0 auto}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .data__section-grid-item{justify-content:center;width:100%;max-width:300px;display:flex}}
+.kimochiBusiness__wrapper .service__section2{background-color:#46b5bd;position:relative;overflow:hidden}
+@media screen and (width<=1024px){.kimochiBusiness__wrapper .service__section2{padding-left:20px;padding-right:20px}}
+.kimochiBusiness__wrapper .service__section2:before{content:"";pointer-events:none;background-color:#0000;border:20px solid #fff3;border-radius:50%;width:350px;height:350px;position:absolute;top:-120px;right:-120px}
+.kimochiBusiness__wrapper .service__section2:after{content:"";pointer-events:none;background-color:#0000;border:20px solid #fff3;border-radius:50%;width:280px;height:280px;position:absolute;bottom:-120px;right:-80px}
+.kimochiBusiness__wrapper .service__section2 h4{color:#8ad0d5}
+.kimochiBusiness__wrapper .service__section2 h5{color:#fff;letter-spacing:5%;padding-top:90px;font-family:Zen Kaku Gothic New,sans-serif;font-size:32px;font-weight:700}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .service__section2 h5{padding-top:50px;font-size:22px}}
+.kimochiBusiness__wrapper .service__section2 h2{color:#fff}
+.kimochiBusiness__wrapper .service__section2-mainCard{background-color:#fff;border-radius:15px;flex-direction:column;justify-content:center;align-items:center;gap:50px;width:1000px;max-width:100%;height:590px;padding:40px;display:flex}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .service__section2-mainCard{width:100%;height:auto;padding:20px}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .service__section2-mainCard{width:100%;height:auto;padding:20px}}
+.kimochiBusiness__wrapper .service__section2-mainCard img{width:420px;height:220px}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .service__section2-mainCard img{width:100%;height:auto}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .service__section2-mainCard img{width:100%;height:auto}}
+.kimochiBusiness__wrapper .service__section2-mainCard .icon{width:55px;height:55px;margin:0 auto 10px}
+.kimochiBusiness__wrapper .service__section2-mainCard-box{background:linear-gradient(#f3f7f7,#e8f6fd);width:420px;height:190px}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .service__section2-mainCard-box{width:100%;height:auto}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .service__section2-mainCard-box{width:100%;height:auto}}
+.kimochiBusiness__wrapper .service__section2-mainCard-box{border-radius:15px;flex-direction:column;justify-content:center;align-items:center;gap:20px;padding:30px;display:flex}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .service__section2-mainCard-box{padding:20px}}
+.kimochiBusiness__wrapper .service__section2-mainCard-box p{color:#002f57;text-align:center;font-size:16px}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .service__section2-mainCard-box p{font-size:14px}}
+.kimochiBusiness__wrapper .service__section2-mainCard-box .titleLayout{flex-direction:row;align-items:center;gap:10px;display:flex}
+.kimochiBusiness__wrapper .service__section2-mainCard-box .titleLayout h3{color:#002f57;text-align:left;letter-spacing:5%;font-family:Zen Kaku Gothic New,sans-serif;font-size:24px;font-weight:700}
+.kimochiBusiness__wrapper .service__section2-optionLayout{flex-direction:row;gap:50px;padding-top:80px;display:flex;position:relative}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .service__section2-optionLayout{flex-direction:column;align-items:center;padding:40px 0}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .service__section2-optionLayout{flex-direction:column;align-items:center;padding:40px 0}}
+.kimochiBusiness__wrapper .service__section2-optionLayout:before{content:"";pointer-events:none;background-color:#0000;border:20px solid #fff3;border-radius:50%;width:300px;height:300px;position:absolute;top:50%;left:-150px;transform:translateY(-50%)}
+.kimochiBusiness__wrapper .service__section2-optionLayout .optionalCard{background:#fff;border:1px solid #e0e0e0;border-radius:10px;width:330px;padding:45px 25px 40px;position:relative}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .service__section2-optionLayout .optionalCard{width:100%;height:auto}}
+.kimochiBusiness__wrapper .service__section2-optionLayout .optionalCard img{width:80px;height:80px;position:absolute;top:-40px;left:50%;transform:translate(-50%)}
+.kimochiBusiness__wrapper .service__section2-optionLayout .optionalCard h3{color:#002f57;text-align:center;letter-spacing:5%;padding:10px;font-family:Zen Kaku Gothic New,sans-serif;font-size:22px}
+.kimochiBusiness__wrapper .service__section2-optionLayout .optionalCard p{color:#002f57;text-align:left;padding-top:10px;font-size:16px}
+.kimochiBusiness__wrapper .service__section2-optionLayout .optionalCard h5{color:#18a2ac;text-align:left;letter-spacing:5%;margin:20px 0 10px;padding:0;font-family:Montserrat,sans-serif;font-size:13px}
+.kimochiBusiness__wrapper .service__section2-optionLayout .optionalCard .lineSeparator{background-color:#e0e0e0;width:100%;height:1px;margin-top:5px;margin-bottom:5px}
+.kimochiBusiness__wrapper .service__section2-optionLayout .optionalCard .lineSeparator~p{margin-top:0;padding-top:0}
+.kimochiBusiness__wrapper .service__section2-textLayout{flex-direction:column;justify-content:center;align-items:flex-start;gap:30px;margin-left:50px;display:flex}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .service__section2-textLayout{align-items:center;width:100%;margin-left:0}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .service__section2-textLayout{align-items:center;width:100%;margin-left:0}}
+.kimochiBusiness__wrapper .service__section2-textLayout-upper{flex-direction:row;align-items:center;gap:30px;display:flex}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .service__section2-textLayout-upper{justify-content:center}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .service__section2-textLayout-upper{justify-content:center}}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .service__section2-textLayout-upper{flex-direction:column;align-items:center;gap:15px}}
+.kimochiBusiness__wrapper .service__section2-textLayout-upper h3{color:#002f57;text-align:left;letter-spacing:5%;font-family:Zen Kaku Gothic New,sans-serif;font-size:27px;font-weight:700}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .service__section2-textLayout-upper h3{font-size:20px}}
+.kimochiBusiness__wrapper .service__section2-textLayout-lower{flex-direction:column;gap:20px;display:flex}
+.kimochiBusiness__wrapper .service__section2-textLayout-lower p{color:#002f57;text-align:left;font-size:16px;font-weight:500}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .service__section2-textLayout-lower p{font-size:14px}}
+.kimochiBusiness__wrapper .reason__section{text-align:center;background-color:#fff;flex-direction:column;justify-content:center;align-items:center;gap:15px;padding:40px 80px;display:flex}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .reason__section{padding:40px 5%}}
+.kimochiBusiness__wrapper .reason__section h4{color:#84b7ce;font-family:Montserrat,sans-serif;font-size:28px;font-weight:700}
+.kimochiBusiness__wrapper .reason__section h2{color:#002f57;padding-bottom:50px;font-family:Zen Kaku Gothic New,sans-serif;font-size:40px;font-weight:700}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .reason__section h2{font-size:24px}}
+.kimochiBusiness__wrapper .reason__section-layout{flex-direction:row;justify-content:center;gap:30px;width:100%;max-width:1200px;display:flex}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .reason__section-layout{flex-direction:column;align-items:center}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .reason__section-layout{flex-direction:column;align-items:center}}
+.kimochiBusiness__wrapper .reason__section-layout .card{flex-direction:column;gap:20px;width:320px;height:370px;display:flex}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .reason__section-layout .card{width:100%;height:auto}}
+.kimochiBusiness__wrapper .reason__section-layout .card .kb-point{color:#18a2ac;width:fit-content;letter-spacing:5%;background-color:#fff;border-radius:20px;align-self:center;margin-top:-45px;padding:5px 30px;font-family:Montserrat,sans-serif;font-size:18px;font-weight:700}
+.kimochiBusiness__wrapper .reason__section-layout .card h3{color:#002f57;letter-spacing:5%;font-family:Zen Kaku Gothic New,sans-serif;font-size:24px;font-weight:700}
+.kimochiBusiness__wrapper .reason__section-layout .card p{color:#002f57;text-align:left;font-size:16px}
+.kimochiBusiness__wrapper .support__section{background-color:#f3f7f7}
+.kimochiBusiness__wrapper .support__section h2{padding-bottom:50px}
+.kimochiBusiness__wrapper .support__section-grid{grid-template-rows:1fr 1fr;grid-template-columns:1fr 1fr;justify-content:center;align-items:center;gap:30px;width:100%;max-width:1000px;min-height:200px;margin:0 auto;display:grid}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .support__section-grid{grid-template-rows:auto;grid-template-columns:1fr;justify-items:center}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .support__section-grid{grid-template-rows:auto;grid-template-columns:1fr;justify-items:center}}
+.kimochiBusiness__wrapper .support__section-grid p{color:#002f57;text-align:center;font-size:18px}
+.kimochiBusiness__wrapper .flow__section{color:#002f57;background-color:#fff;max-width:1200px;margin:0 auto}
+.kimochiBusiness__wrapper .flow__section p{text-align:center;font-size:16px}
+.kimochiBusiness__wrapper .flow__section .flow__layout{flex-direction:row;justify-content:center;align-items:center;gap:15px;padding-top:40px;display:flex}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .flow__section .flow__layout{flex-direction:column;justify-content:center;align-items:center;gap:10px;width:100%}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .flow__section .flow__layout{flex-direction:column;justify-content:center;align-items:center;gap:10px;width:100%}}
+.kimochiBusiness__wrapper .flow__section .flow__box{flex-direction:column;align-items:center;display:flex}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .flow__section .flow__box{text-align:left;flex-direction:row;justify-content:center;place-items:center;gap:20px;padding:15px 30px}.kimochiBusiness__wrapper .flow__section .flow__box .icon{flex-shrink:0;width:80px;height:80px}.kimochiBusiness__wrapper .flow__section .flow__box .flow__box-text{flex-direction:column;gap:6px;display:flex}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .flow__section .flow__box{text-align:left;flex-direction:row;justify-content:center;place-items:center;gap:20px;padding:15px 30px}.kimochiBusiness__wrapper .flow__section .flow__box .icon{flex-shrink:0;width:80px;height:80px}.kimochiBusiness__wrapper .flow__section .flow__box .flow__box-text{flex-direction:column;gap:6px;display:flex}}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .flow__section .flow__image{align-self:center;transform:rotate(90deg)}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .flow__section .flow__image{align-self:center;transform:rotate(90deg)}}
+.kimochiBusiness__wrapper .price__section{background-color:#fff}
+.kimochiBusiness__wrapper .price__section h3{color:#002f57;letter-spacing:5%;padding-top:50px;font-family:Zen Kaku Gothic New,sans-serif;font-size:30px;font-weight:700}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .price__section-graph-scroll{-webkit-overflow-scrolling:touch;width:100%;overflow-x:auto}.kimochiBusiness__wrapper .price__section-graph-scroll .price__section-image2{min-width:700px;padding:20px 0}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .price__section-graph-scroll{-webkit-overflow-scrolling:touch;width:100%;overflow-x:auto}.kimochiBusiness__wrapper .price__section-graph-scroll .price__section-image2{min-width:700px;padding:20px 0}}
+.kimochiBusiness__wrapper .price__section-image{width:100%;max-width:700px;height:auto}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .price__section-image{width:100%;height:auto}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .price__section-image{width:100%;height:auto}}
+.kimochiBusiness__wrapper .price__section .price__section-note{color:#486e7f;font-size:11px}
+.kimochiBusiness__wrapper .faq__section{background-color:#f3f7f7}
+.kimochiBusiness__wrapper .faq__section-content{width:100%;max-width:800px;margin-top:40px}
+.kimochiBusiness__wrapper .faq__section .faq-item-box{background-color:#fff;border-radius:15px;margin-bottom:15px;overflow:hidden}
+.kimochiBusiness__wrapper .faq__section .faq-item-box summary{cursor:pointer;-webkit-user-select:none;user-select:none;padding:20px 25px;list-style:none;transition:background-color .3s;position:relative}
+.kimochiBusiness__wrapper .faq__section .faq-item-box summary:hover{background-color:#fff}
+.kimochiBusiness__wrapper .faq__section .faq-item-box summary::-webkit-details-marker{display:none}
+.kimochiBusiness__wrapper .faq__section .faq-item-box summary:after{content:"+";color:#002f57;font-size:28px;font-weight:300;transition:all .3s;position:absolute;top:20px;right:25px}
+.kimochiBusiness__wrapper .faq__section .faq-item-box[open] summary:after{content:"−";transform:rotate(180deg)}
+.kimochiBusiness__wrapper .faq__section .faq-item-box .faq-item__title__wrapper{align-items:flex-start;gap:15px;padding-right:40px;display:flex}
+.kimochiBusiness__wrapper .faq__section .faq-item-box .faq-item-ttl{color:#18a2ac;flex-shrink:0;font-family:Zen Kaku Gothic New,sans-serif;font-size:20px;font-weight:700}
+.kimochiBusiness__wrapper .faq__section .faq-item-box .faq-item-Q{color:#002f57;margin:0;font-family:Zen Kaku Gothic New,sans-serif;font-size:18px;font-weight:600;line-height:1.5}
+.kimochiBusiness__wrapper .faq__section .faq-item-box .faq-item-txt-box{opacity:0;background-color:#fff;gap:15px;max-height:0;padding:0 25px;transition:max-height .4s,opacity .3s,padding .4s;display:flex;overflow:hidden}
+.kimochiBusiness__wrapper .faq__section .faq-item-box .faq-item-txt-box:before{content:"A.";color:#18a2ac;flex-shrink:0;font-family:Zen Kaku Gothic New,sans-serif;font-size:20px;font-weight:700}
+.kimochiBusiness__wrapper .faq__section .faq-item-box .faq-item-txt-box p{color:#002f57;text-align:left;margin:0;font-size:16px;line-height:1.6}
+.kimochiBusiness__wrapper .faq__section .faq-item-box[open] .faq-item-txt-box{opacity:1;max-height:500px;padding:0 25px 20px;transition:max-height .4s,opacity .3s .1s,padding .4s}
+.kimochiBusiness__wrapper .contact__section{background-color:#46b5bd;position:relative;overflow:hidden}
+.kimochiBusiness__wrapper .contact__section:before{content:"";pointer-events:none;background-color:#0000;border:20px solid #fff3;border-radius:50%;width:350px;height:350px;position:absolute;top:-120px;right:-120px}
+.kimochiBusiness__wrapper .contact__section:after{content:"";pointer-events:none;background-color:#0000;border:20px solid #fff3;border-radius:50%;width:280px;height:280px;position:absolute;bottom:-120px;right:-80px}
+.kimochiBusiness__wrapper .contact__section h4{color:#8ad0d5}
+.kimochiBusiness__wrapper .contact__section h2{color:#fff;padding-bottom:50px}
+.kimochiBusiness__wrapper .contact__section p{color:#fff;margin-bottom:50px;font-size:16px}
+.kimochiBusiness__wrapper .contact__section .contactLayout{background-color:#fff;border-radius:15px;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:20px;width:100%;max-width:1040px;height:auto;padding:60px 80px;display:flex}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .contact__section .contactLayout{padding:40px 20px}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .contact__section .contactLayout{padding:40px 20px}}
+.kimochiBusiness__wrapper .contact__section .contactLayout{position:relative}
+.kimochiBusiness__wrapper .contact__section .contactLayout:before{content:"";pointer-events:none;background-color:#0000;border:20px solid #fff3;border-radius:50%;width:300px;height:300px;position:absolute;top:50%;left:-150px;transform:translateY(-50%)}
+.kimochiBusiness__wrapper .footer__section{color:#fff;background-color:#273e4e;border-radius:30px 30px 0 0;margin-top:40px;padding:100px;position:relative}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .footer__section{padding:60px 20px}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .footer__section{padding:60px 20px}}
+.kimochiBusiness__wrapper .footer__section-layout{flex-direction:row-reverse;display:flex}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .footer__section-layout{flex-direction:column;gap:40px;margin-top:60px}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .footer__section-layout{flex-direction:column;gap:40px;margin-top:60px}}
+.kimochiBusiness__wrapper .footer__section .kimochi-logo{width:270px;height:auto;position:absolute;top:70px;left:140px}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .footer__section .kimochi-logo{margin-bottom:20px;position:static;top:auto;left:auto}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .footer__section .kimochi-logo{margin-bottom:20px;position:static;top:auto;left:auto}}
+.kimochiBusiness__wrapper .footer__section .footer__section-links{flex-direction:column;gap:20px;margin-right:110px;display:flex}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .footer__section .footer__section-links{margin-right:0}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .footer__section .footer__section-links{margin-right:0}}
+.kimochiBusiness__wrapper .footer__section .footer__section-links a{color:#fff;font-size:16px;text-decoration:none}
+.kimochiBusiness__wrapper .footer__section .footer__section-links a:hover{text-decoration:none}
+.kimochiBusiness__wrapper .footer__section .footer__section-links-bold{flex-direction:column;gap:45px;margin-right:110px;display:flex}
+@media screen and (width<=767px){.kimochiBusiness__wrapper .footer__section .footer__section-links-bold{gap:20px;margin-right:0}}
+@media screen and (orientation:portrait) and (width>=768px){.kimochiBusiness__wrapper .footer__section .footer__section-links-bold{gap:20px;margin-right:0}}
+.kimochiBusiness__wrapper .footer__section .footer__section-links-bold h3{color:#fff;cursor:pointer;font-size:16px;font-weight:700}
+.kimochiBusiness__wrapper .footer__section .footer__section-links-bold h3:hover{text-decoration:none}
+.kimochiBusiness__wrapper .rowLayout{flex-direction:row;justify-content:flex-start;align-items:flex-start;gap:20px;display:flex}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .rowLayout{flex-direction:column;gap:15px}}
+.kimochiBusiness__wrapper .columnLayout{flex-direction:column;justify-content:center;align-items:flex-start;gap:5px;display:flex}
+.kimochiBusiness__wrapper .u-line{background-color:#e0e0e0;width:100%;height:1px;margin-top:100px}
+.kimochiBusiness__wrapper .copyright{flex-direction:row;justify-content:space-between;align-items:center;padding:20px;display:flex}
+.kimochiBusiness__wrapper .copyright-left{flex-direction:row;gap:30px;display:flex}
+.kimochiBusiness__wrapper .copyright-left h4,.kimochiBusiness__wrapper .copyright-left h5{color:#fff;cursor:pointer;margin:0;font-size:14px;font-weight:400}
+.kimochiBusiness__wrapper .copyright-right{flex-direction:row;display:flex}
+.kimochiBusiness__wrapper .copyright-right p{color:#fff;margin:0;font-size:14px}
+.kimochiBusiness__wrapper .features-box{background-color:#fff;border-radius:16px;flex-direction:column;justify-content:center;align-items:center;width:340px;height:484px;margin-bottom:20px;padding:30px;transition:all .3s;display:flex}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .features-box{width:100%;height:auto}}
+.kimochiBusiness__wrapper .features-box:hover{transform:translateY(-4px);box-shadow:0 8px 24px #002f571a}
+.kimochiBusiness__wrapper .features-box__icon{justify-content:center;align-items:center;width:170px;height:160px;margin-bottom:20px;padding:0;display:flex}
+.kimochiBusiness__wrapper .features-box h2{color:#18a2ac;text-align:center;font-size:20px;font-weight:700}
+.kimochiBusiness__wrapper .features-box h3{color:#18a2ac;font-size:20px}
+.kimochiBusiness__wrapper .features-box__description{color:#002f57;font-size:16px}
+.kimochiBusiness__wrapper .effect-box{flex-direction:column;width:350px;height:500px;margin-bottom:20px;padding:20px;display:flex}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .effect-box{width:100%;height:auto;padding:20px 0}}
+.kimochiBusiness__wrapper .effect-box__icon{width:220px;height:220px;margin:0 auto 10px}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .effect-box__icon{width:160px;height:160px}}
+.kimochiBusiness__wrapper .support-box{background-color:#fff;border-radius:12px;width:80%;height:150px;margin-bottom:0;padding:20px}
+.kimochiBusiness__wrapper .support-box-layout{align-items:center;gap:10px;display:flex}
+.kimochiBusiness__wrapper .support-box-text{color:#002f57;line-height:1.5}
+.kimochiBusiness__wrapper .support-box-text h3{font-size:18px;font-weight:700}
+.kimochiBusiness__wrapper .support-box-text p{text-align:left;margin-top:5px;font-size:14px}
+.kimochiBusiness__wrapper .support-box__icon{color:#fff;border-radius:8px;justify-content:center;align-items:center;width:104px;height:104px;display:flex}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .support-box{width:100%;height:auto;padding:15px}.kimochiBusiness__wrapper .support-box-layout{text-align:center;flex-direction:column;align-items:center}.kimochiBusiness__wrapper .support-box-text h2,.kimochiBusiness__wrapper .support-box-text p{text-align:left}}
+.kimochiBusiness__wrapper .flow__box{background-color:#f3f7f7;border-radius:10px;flex-direction:column;justify-content:center;align-items:center;gap:15px;padding:20px;display:flex}
+.kimochiBusiness__wrapper .flow__box .icon{width:120px;height:100px}
+.kimochiBusiness__wrapper .flow__box .highlight-text{color:#18a2ac;letter-spacing:10%;background-color:#daecec;border-radius:30px;align-self:flex-start;padding:5px 10px;font-size:14px;font-weight:500}
+.kimochiBusiness__wrapper .flow__box .blue-text{letter-spacing:10%;font-size:14px;font-weight:700;color:#18a2ac!important}
+.kimochiBusiness__wrapper .flow__box .title{color:#002f57;letter-spacing:5%;text-align:center;margin-top:5px;font-size:20px;font-weight:700}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .flow__box .title{text-align:left}}
+.kimochiBusiness__wrapper .flow__box p{color:#002f57;letter-spacing:5%;text-align:left;font-size:15px;font-weight:500;line-height:1.6}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .flow__box{width:100%;height:auto;padding:15px}.kimochiBusiness__wrapper .flow__box .icon{width:100px;height:80px}.kimochiBusiness__wrapper .flow__box .title{text-align:left}}
+.kimochiBusiness__wrapper .data-chart{flex-direction:column;justify-content:center;align-items:center;gap:20px;width:300px;height:450px;display:flex;position:relative}
+.kimochiBusiness__wrapper .data-chart__container{justify-content:center;align-items:center;width:300px;height:300px;display:flex;position:relative}
+.kimochiBusiness__wrapper .data-chart__donut{background:conic-gradient(#b0eeff 0deg, #b0eeff calc(var(--percentage) * 3.6deg), #56c0c8 calc(var(--percentage) * 3.6deg), #56c0c8 360deg);border-radius:50%;justify-content:center;align-items:center;width:300px;height:300px;display:flex;position:relative}
+.kimochiBusiness__wrapper .data-chart__donut:before{content:"";z-index:1;background-color:#179ca5;border-radius:50%;width:230px;height:230px;position:absolute}
+.kimochiBusiness__wrapper .data-chart__value{z-index:2;color:#fff;align-items:baseline;gap:2px;font-size:36px;font-weight:700;display:flex;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.kimochiBusiness__wrapper .data-chart__value-number{color:#fff;font-size:78px}
+.kimochiBusiness__wrapper .data-chart__value-percent{color:#fff;font-size:28px}
+.kimochiBusiness__wrapper .data-chart__subtitle{color:#fff;text-align:center;margin-top:10px;font-size:18px;font-weight:500;line-height:1.4}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .data-chart{width:200px;height:320px}.kimochiBusiness__wrapper .data-chart__container,.kimochiBusiness__wrapper .data-chart__donut{width:200px;height:200px}.kimochiBusiness__wrapper .data-chart__donut:before{width:153px;height:153px}.kimochiBusiness__wrapper .data-chart__value{font-size:28px}.kimochiBusiness__wrapper .data-chart__value-number{font-size:36px}.kimochiBusiness__wrapper .data-chart__value-percent{font-size:22px}.kimochiBusiness__wrapper .data-chart__subtitle{font-size:16px}}
+.kimochiBusiness__wrapper .text{max-width:80%;margin-bottom:15px;position:relative}
+.kimochiBusiness__wrapper .text p{font-family:Zen Kaku Gothic New,sans-serif;font-weight:500;font-style:Medium;letter-spacing:10%;font-size:20px;line-height:160%}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .text p{font-size:16px}}
+.kimochiBusiness__wrapper .text-receive{color:#000;background-color:#fff;border-radius:4px 16px 16px;padding:16px 8px;box-shadow:0 4px 6px #0000001a}
+.kimochiBusiness__wrapper .text-receive p{color:#002f57}
+.kimochiBusiness__wrapper .text-self{background-color:#18a2ac;border-radius:16px 4px 16px 16px;margin-left:auto;padding:15px;box-shadow:0 4px 12px #00000026}
+@media screen and (width<=560px){.kimochiBusiness__wrapper .text-self{padding:10px}}
+.kimochiBusiness__wrapper .text-self p{color:#fff}

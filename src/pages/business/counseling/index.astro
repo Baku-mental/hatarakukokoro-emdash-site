@@ -1,0 +1,477 @@
+---
+/**
+ * 法人向けオンラインカウンセリング（/business/counseling/）。2026-12-23 作成。
+ * kimochi-mental.com/business のデザイン・構成・文章・画像をそのまま使い、カウンセリングだけの toB サービスのページにしたもの。
+ * 見た目は src/styles/k4b-counseling.css（元サイトの CSS から抜き出したもの）。クラス名も元ページのまま。
+ * 元ページから外したもの: オプション（研修・ストレスチェック・わたしの保健室）、感情データ・AI の話、「コーチング」、
+ * 終了したキャンペーン（2026-03-31まで）、料金表（研修・保健室・ストレスチェック込みのプランのため）、Jicoo の問い合わせフォーム（このサイトの資料請求・無料相談ページへ）。
+ * 数字は今の /business/ にそろえた（公認心理師150名以上、個人向け登録者15,000名以上）。
+ */
+import Base from "../../../layouts/Base.astro";
+import { LINKS, SITE } from "../../../site-config";
+import "../../../styles/k4b-counseling.css";
+
+if (!Astro.url.pathname.endsWith("/")) return Astro.redirect("/business/counseling/", 301);
+
+const IMG = "/business/images/counseling";
+
+const FEATURES = [
+	{ img: "feature_1.png", w: 440, h: 420, alt: "Kimochiに在籍するカウンセラーたちの顔写真", title: ["国家資格「公認心理師」が", "100%対応"], text: "厳しい基準をクリアした公認心理師だけが在籍。国家資格だから守秘義務も徹底。安心して本音を話せます。" },
+	{ img: "feature_2.png", w: 440, h: 420, alt: "笑顔で腕を組むカウンセラー", title: ["\"治療\"ではなく", "\"予防\"に特化"], text: "不調になってからではなく、なる前から。メンタル不調の予防から、こころの悩み、仕事のパフォーマンスまで幅広く対応します。" },
+	{ img: "feature_3.webp", w: 177, h: 180, alt: "スマートフォンを見て笑顔を見せる女性", title: ["オンライン完結で", "導入・運用の手間を最小限に"], text: "面倒な設定は不要。全国どこでも、同じ品質のケアを届けられます。" },
+	{ img: "feature_4.png", w: 440, h: 420, alt: "個人向けオンラインカウンセリング「Kimochi」のイメージ", title: ["個人向けKimochiで培った", "「使われる仕組み」"], text: "登録者15,000名以上の実績をもとに設計。「登録だけで終わる福利厚生」にしない、継続利用される仕組みがあります。" },
+];
+const DATA = [
+	{ p: 68.3, label: ["仕事や職業生活で", "強いストレスを感じている", "労働者の割合※1"] },
+	{ p: 25.3, label: ["過去3年以内にメンタル不調を", "経験した正規雇用者のうち", "実際に退職した人の割合※2"] },
+	{ p: 35.9, label: ["上記のうち20代の退職率※2", "若手ほど、メンタル不調が", "離職につながりやすい傾向"] },
+];
+const EFFECTS = [
+	{ icon: "effect_1.svg", title: ["人材の定着率を高め", "組織の安定性を強化"], text: "社員が離職すると、採用や教育のコストを含めて大きな損失が生まれると言われています。悩みが小さいうちに専門家へ相談できる環境は、離職の予防につながります。人材の定着は、コスト削減だけでなく、組織の安定と成長を支えます。" },
+	{ icon: "effect_2.svg", title: ["早期支援による", "パフォーマンスの回復と向上"], text: "公認心理師による継続的な伴走支援で、社員が本来の力を発揮できる状態をつくります。予防だけでなく、成果を生み出せる状態への回復を支えます。" },
+	{ icon: "effect_3.svg", title: ["エンゲージメント向上と", "生産性の最大化"], text: "導入企業では、従業員満足度調査における「福利厚生満足度」が平均15％向上※3。心が整った状態は、主体性・協働性・集中力を高め、組織全体の生産性向上につながります。メンタルケアを\"守り\"ではなく、\"成果を生む基盤\"へ。" },
+];
+const REASONS = [
+	{ img: "reason_1.jpg", alt: "スマートフォンを手に笑顔を見せる社員", title: "継続率90%以上の設計", text: "カウンセラー変更自由で、相性の良い「かかりつけカウンセラー」を見つけられます。" },
+	{ img: "reason_2.jpg", alt: "オフィスのパソコンの前で笑顔を見せる社員", title: ["人事担当者の負担を", "最小限に"], text: "社員向け案内メールや利用促進素材も完備しています。" },
+	{ img: "reason_3.jpg", alt: "オフィスで笑顔で話し合う社員たち", title: ["スタートアップ〜", "中小企業まで導入しやすい"], text: "少人数から始められます。全国どこでも、同じ品質のケアを届けられます。" },
+];
+const SUPPORT = [
+	["support_1.svg", "導入時サポート", "キックオフミーティングで最適な運用を設計。"],
+	["support_2.svg", "運用フォロー", "四半期ごとに匿名データをもとにした利用レポートを提出。"],
+	["support_3.svg", "人事向け相談窓口", "社員対応に関する相談にも専門家が対応。"],
+	["support_4.svg", "カスタマイズ支援", "貴社のニーズに合わせた柔軟な設定をサポート。"],
+];
+const FLOW = [
+	["flow_1.svg", "30秒で完了", "お問い合わせ", "無料相談のご予約、または資料請求からお問い合わせください。"],
+	["flow_2.svg", "30分～", "無料オンライン相談", "貴社の課題やご要望をヒアリング。サービス内容や活用方法について詳しくご説明いたします。"],
+	["flow_3.svg", "最短1営業日", "ご提案・お見積り", "ヒアリング内容をもとに、最適なプランをご提案。料金や導入スケジュールを明確にお伝えします。"],
+	["flow_4.svg", "最短3営業日", "ご契約・導入開始", "ご契約後、担当者がセットアップから運用開始までをサポート。スムーズな導入を実現します。"],
+];
+const FAQ = [
+	["相談内容が会社に知られることはありますか？", "ありません。守秘義務に基づき、本人の同意なく相談内容や個人が特定される情報を企業側に共有することはありません。安心してご利用いただけます。"],
+	["社員が本当に利用してくれるか不安です。", "社内告知用のポスターやメールテンプレートを無料でご提供し、利用促進までしっかりサポートいたします。また、匿名での相談も可能なため、心理的ハードルを下げる工夫をしています。"],
+	["産業医やEAPとの併用は可能ですか？", "はい、可能です。既存の産業医やEAPサービスと併用することで、より多層的なメンタルヘルスケア体制を構築できます。役割分担についてもご相談に応じます。"],
+	["利用状況はどこまで企業側で確認できますか？", "個人が特定されない形で、利用者数や相談件数、相談カテゴリーの傾向などを利用レポートとしてご提供いたします。プライバシーを守りながら、組織全体の課題を可視化できます。"],
+	["導入までにどのぐらい時間がかかりますか？", "ご契約から最短3営業日で導入可能です。担当者が初期設定から社員への案内方法まで迅速にサポートいたします。オンラインで完結するため、面倒な手続きはありません。"],
+	["料金はどのぐらいですか？", "従業員数に応じた月額制でご利用いただけます。詳しいお見積りは無料相談にてご案内いたしますので、お気軽にお問い合わせください。"],
+	["対応時間は何時から何時までですか？", "オンラインカウンセリングは24時間予約可能です。土日祝日も対応しております。"],
+	["医療機関の代わりになりますか？", "カウンセリングサービスであり、医療行為・診断・診療は行いません。医療機関の受診が必要と思われる場合は、受診をおすすめします。"],
+];
+---
+
+<Base
+	title="法人向けオンラインカウンセリング｜Kimochi for Business"
+	description="社員が国家資格「公認心理師」にオンラインで相談できる、法人向けのカウンセリングサービスです。PC・スマホから24時間予約でき、相談内容は本人の同意なく会社に伝わりません。導入サポートや利用レポートで、使われる相談窓口をつくれます。"
+	image={`${SITE.origin}/business/images/top/og.jpg`}
+	bare
+>
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" />
+
+	<div class="kimochiBusiness__wrapper">
+		<header class="kimochiBusiness__header">
+			<a href="/business/">
+				<img src={`${IMG}/kimochi_business.svg`} alt="Kimochi for Business" class="kimochiBusiness__header-image" width="200" height="30" />
+			</a>
+			<div class="kimochiBusiness__header-nav">
+				<nav class="kimochiBusiness__header-menu" id="kb-menu" aria-label="ページ内のメニュー">
+					<a href="#service" class="kimochiBusiness__header-link">サービス</a>
+					<a href="#features" class="kimochiBusiness__header-link">特徴</a>
+					<a href="#flow" class="kimochiBusiness__header-link">導入の流れ</a>
+					<a href="#pricing" class="kimochiBusiness__header-link">料金</a>
+					<a href={LINKS.download} class="kimochiBusiness__header-informationBox" data-cta-target="tob_document">
+						<img src={`${IMG}/download.svg`} alt="" class="kimochiBusiness__header-downloadIcon" />
+						<p>資料請求</p>
+					</a>
+				</nav>
+				<a href={LINKS.diagnosis} class="kimochiBusiness__header-contactBox" data-cta-target="tob_contact">
+					<img src={`${IMG}/contact.svg`} alt="" class="kimochiBusiness__header-contactIcon-desktop" />
+					<img src={`${IMG}/mail.svg`} alt="" class="kimochiBusiness__header-contactIcon-mobile" />
+					<p class="kimochiBusiness__header-contactBox-text-desktop">無料相談</p>
+					<p class="kimochiBusiness__header-contactBox-text-mobile">お問い合わせ</p>
+				</a>
+				<button class="kimochiBusiness__header-hamburger" id="kb-hamburger" aria-label="メニューを開く" aria-controls="kb-menu" aria-expanded="false">
+					<span class="kimochiBusiness__header-hamburger-line"></span>
+					<span class="kimochiBusiness__header-hamburger-line"></span>
+					<span class="kimochiBusiness__header-hamburger-line"></span>
+					<span class="kimochiBusiness__header-hamburger-text">MENU</span>
+				</button>
+			</div>
+		</header>
+
+		<main id="main" tabindex="-1">
+			<section class="kimochiBusiness__mainHeader" id="home">
+				<h1>
+					組織で働く人の<br />
+					<span class="kimochiBusiness__mainHeader-accent">感情と成果</span>を<br />
+					仕組みで高める
+				</h1>
+				<p class="kimochiBusiness__mainHeader-lead">
+					公認心理師によるオンラインカウンセリングで<br />
+					社員の心を整え、組織のパフォーマンスを高める
+				</p>
+				<div class="kimochiBusiness__mainHeader-buttonLayout">
+					<a href={LINKS.diagnosis} class="kimochiBusiness__mainHeader-buttonLayout-button kimochiBusiness__mainHeader-buttonLayout-button-contact" data-cta-target="tob_contact">
+						<img src={`${IMG}/contact.svg`} alt="" />
+						まずは無料相談する
+					</a>
+					<a href={LINKS.download} class="kimochiBusiness__mainHeader-buttonLayout-button kimochiBusiness__mainHeader-buttonLayout-button-information" data-cta-target="tob_document">
+						<img src={`${IMG}/download.svg`} alt="" />
+						資料請求する
+					</a>
+				</div>
+				<img class="kimochiBusiness__mainHeader-image" src={`${IMG}/lp_1.webp`} alt="明るいオフィスで、グラフが映るモニターを前に笑顔で話す社員" width="655" height="498" fetchpriority="high" />
+				<img class="kimochiBusiness__mainHeader-image-mobile" src={`${IMG}/lp_1-mobile.webp`} alt="" width="655" height="498" />
+			</section>
+			<section class="kimochiBusiness__mainHeader-footer" aria-label="サービスの特長">
+				<div class="kimochiBusiness__mainHeader-footer-layout">
+					<img src={`${IMG}/lp_2.webp`} alt="スマートフォンのビデオ通話でカウンセリングを受ける画面と、人事向け管理画面の画面例" class="kimochiBusiness__mainHeader-footer-image" width="312" height="166" />
+					<div class="columnLayout">
+						{[
+							["組織の安定", "公認心理師による継続伴走型のメンタルヘルスケア"],
+							["パフォーマンスUP", "離職・休職を防ぎ、エンゲージメントを高める"],
+							["安心品質", "オンライン完結／公認心理師のみが対応"],
+						].map(([b, t]) => (
+							<div class="kimochiBusiness__mainHeader-footer-buttonTextPair">
+								<span class="kimochiBusiness__mainHeader-footer-buttonTextPair-button">{b}</span>
+								<p class="kimochiBusiness__mainHeader-footer-buttonTextPair-text">{t}</p>
+							</div>
+						))}
+					</div>
+				</div>
+			</section>
+
+			<section class="problem__section">
+				<div class="problem__section-headerBox">
+					<div class="problem__section-englishContainer">
+						<div class="problem__section-point"></div>
+						<p class="problem__section-english" lang="en">The Problem</p>
+					</div>
+					<h2>こうした課題は<br />ありませんか？</h2>
+					<p>
+						退職理由の「メンタル・人間関係」<br />
+						その本音、会社には届いていません。<br />
+						話せる場所が、足りていない…
+					</p>
+				</div>
+				<div class="problem__section-content" id="kb-bubbles">
+					{["メンタル不調による休職・離職が増えている", "表面化しないストレスを把握できていない", "産業医・EAPだけでは十分にケアできない", "若手・女性社員の定着やメンタルケアに課題がある"].map((x) => (
+						<div class="text text-receive"><p>{x}</p></div>
+					))}
+					<div class="text text-self"><p>そのお悩み、Kimochiで解決しませんか？</p></div>
+				</div>
+			</section>
+
+			<section class="service__section" id="service">
+				<h4 lang="en">Service</h4>
+				<h2>Kimochi for Businessを導入するとこう変わる</h2>
+				<div class="service__section contentLayout">
+					<img src={`${IMG}/lp_3.jpg`} alt="窓辺でスマートフォンを見ながら笑顔を見せる女性" class="service__section-contentLayout-image" width="900" height="642" loading="lazy" />
+					<div class="service__section-textLayout">
+						<div class="point-box"><p lang="en">Point01</p></div>
+						<h3><span class="h3-accent">気軽に・継続的</span><span class="h3-main">に相談できる</span></h3>
+						<p>PC・スマホから24時間予約可能。<br />業務の合間や自宅から、まるでカフェに行くような感覚で<br />心のメンテナンスができます。</p>
+					</div>
+				</div>
+				<div class="service__section contentLayout-reverse">
+					<img src={`${IMG}/lp_4.webp`} alt="パソコンの前で腕を組み、笑顔でこちらを見るカウンセラー" class="service__section-textLayout-image" width="339" height="241" loading="lazy" />
+					<div class="service__section-textLayout">
+						<div class="point-box"><p lang="en">Point02</p></div>
+						<h3><span>公認心理師</span>による専門的なサポート</h3>
+						<p>「ただ話を聞くだけ」ではなく、<br />国家資格を持つ専門家が思考整理や行動変容まで支援します。</p>
+					</div>
+				</div>
+				<div class="service__section contentLayout">
+					<img src={`${IMG}/lp_5.jpg`} alt="明るいオフィスで笑顔で話す3人の社員" class="service__section-contentLayout-image" width="900" height="512" loading="lazy" />
+					<div class="service__section-textLayout">
+						<div class="point-box"><p lang="en">Point03</p></div>
+						<h3>組織としてのメンタルヘルスケアの<span>仕組みが整う</span></h3>
+						<p>社員を大切にする姿勢が伝わり、<br />採用力・企業イメージの向上にもつながります。</p>
+					</div>
+				</div>
+			</section>
+
+			<section class="section__provide">
+				<div class="section__provide-title">
+					<h2><span>社員のメンタルヘルスケア、</span><span>今すぐ始めませんか？</span></h2>
+					<p>すぐに始められる、企業向けメンタルヘルスケア<br />無料相談で最適なプランをご提案します</p>
+				</div>
+				<div class="section__provide-buttonLayout">
+					<a href={LINKS.diagnosis} class="contactButton" data-cta-target="tob_contact">
+						<p class="kb-btn-sub">30秒で無料相談を申し込む</p>
+						<div class="section__provide-icon-row"><img src={`${IMG}/contact.svg`} alt="" class="section__provide-icon" /><p class="kb-btn-main">今すぐ無料で相談する</p></div>
+					</a>
+					<a href={LINKS.download} class="downloadButton" data-cta-target="tob_document">
+						<p class="kb-btn-sub">3分でわかる活用ガイドをDL</p>
+						<div class="section__provide-icon-row"><img src={`${IMG}/download.svg`} alt="" class="section__provide-icon" /><p class="kb-btn-main">資料ダウンロード</p></div>
+					</a>
+				</div>
+			</section>
+
+			<section class="features__section" id="features">
+				<h4 lang="en">Features</h4>
+				<h2>Kimochi for Businessの<br /><span>特徴</span></h2>
+				<p>「導入したけど使われない」をなくす。<br />利用される設計と、手間のかからない運用を両立しました。</p>
+				<div class="features__section-grid">
+					{FEATURES.map((f) => (
+						<div class="features-box">
+							<img src={`${IMG}/${f.img}`} alt={f.alt} class="features-box__icon" width={f.w} height={f.h} loading="lazy" />
+							<h3>{f.title[0]}<br />{f.title[1]}</h3>
+							<p>{f.text}</p>
+						</div>
+					))}
+				</div>
+			</section>
+
+			<section class="data__section">
+				<h3 class="data__section-title"><span class="data__section-yellow">数値</span>でわかるメンタルヘルスの現状</h3>
+				<p class="data__section-transparentText" lang="en" aria-hidden="true">DATA</p>
+				<div class="data__section-grid">
+					{DATA.map((d) => (
+						<div class="data__section-grid-item">
+							<div class="data-chart">
+								<div class="data-chart__container">
+									<div class="data-chart__donut" style={`--percentage: ${d.p}`}>
+										<div class="data-chart__value">
+											<span class="data-chart__value-number">{d.p}</span>
+											<span class="data-chart__value-percent">%</span>
+										</div>
+									</div>
+								</div>
+								<p class="data-chart__subtitle">{d.label[0]}<br />{d.label[1]}<br />{d.label[2]}</p>
+							</div>
+						</div>
+					))}
+				</div>
+				<p class="kb-source">
+					※1 厚生労働省「令和6年 労働安全衛生調査（実態調査）」<br />
+					※2 パーソル総合研究所「若手従業員のメンタルヘルス不調についての定量調査」（2024年）
+				</p>
+			</section>
+
+			<section class="effect__section">
+				<h4 lang="en">Effect</h4>
+				<h2>Kimochi for Businessの<span>導入効果</span></h2>
+				<div class="effect__section-grid">
+					{EFFECTS.map((e) => (
+						<div class="effect-box">
+							<img src={`${IMG}/${e.icon}`} alt="" class="effect-box__icon" width="216" height="216" loading="lazy" />
+							<h3>{e.title[0]}<br />{e.title[1]}</h3>
+							<p>{e.text}</p>
+						</div>
+					))}
+				</div>
+				<p class="kb-source">※3 導入企業の従業員満足度調査より。カウンセリングの効果には個人差があります。</p>
+			</section>
+
+			<section class="section__provide">
+				<div class="section__provide-title">
+					<h2><span>社員のメンタルヘルスケア、</span><span>今すぐ始めませんか？</span></h2>
+					<p>すぐに始められる、企業向けメンタルヘルスケア<br />無料相談で最適なプランをご提案します</p>
+				</div>
+				<div class="section__provide-buttonLayout">
+					<a href={LINKS.diagnosis} class="contactButton" data-cta-target="tob_contact">
+						<p class="kb-btn-sub">30秒で無料相談を申し込む</p>
+						<div class="section__provide-icon-row"><img src={`${IMG}/contact.svg`} alt="" class="section__provide-icon" /><p class="kb-btn-main">今すぐ無料で相談する</p></div>
+					</a>
+					<a href={LINKS.download} class="downloadButton" data-cta-target="tob_document">
+						<p class="kb-btn-sub">3分でわかる活用ガイドをDL</p>
+						<div class="section__provide-icon-row"><img src={`${IMG}/download.svg`} alt="" class="section__provide-icon" /><p class="kb-btn-main">資料ダウンロード</p></div>
+					</a>
+				</div>
+			</section>
+
+			<section class="service__section2">
+				<h4 lang="en">Service</h4>
+				<h2>サービス内容</h2>
+				<div class="service__section2-mainCard">
+					<div class="rowLayout">
+						<img src={`${IMG}/lp_2.webp`} alt="スマートフォンのビデオ通話でカウンセリングを受ける画面と、人事向け管理画面の画面例" width="312" height="166" loading="lazy" />
+						<div class="service__section2-textLayout">
+							<div class="service__section2-textLayout-upper">
+								<img src={`${IMG}/call.svg`} alt="" class="icon" />
+								<h3>オンラインカウンセリング</h3>
+							</div>
+							<div class="service__section2-textLayout-lower">
+								<p>国家資格「公認心理師」をもつカウンセラーが150名以上在籍。24時間いつでも予約でき、仕事の悩みからプライベートの相談まで、幅広くサポートします。</p>
+							</div>
+						</div>
+					</div>
+					<div class="rowLayout">
+						<div class="service__section2-mainCard-box">
+							<div class="titleLayout"><img src={`${IMG}/group.svg`} alt="" class="icon" /><h3>社員側</h3></div>
+							<p>24時間予約可能。<br />好きなカウンセラー・日時を選択し、<br />PC・スマホでどこからでも利用可能。</p>
+						</div>
+						<div class="service__section2-mainCard-box">
+							<div class="titleLayout"><img src={`${IMG}/corporate_fare.svg`} alt="" class="icon" /><h3>企業側</h3></div>
+							<p>管理画面で利用人数・<br />カウンセリング回数などを確認可能。<br />※個人が特定される情報は一切表示されません。</p>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="reason__section">
+				<h4 lang="en">Reason</h4>
+				<h2>選ばれる理由</h2>
+				<div class="reason__section-layout">
+					{REASONS.map((r, i) => (
+						<div class="card">
+							<img src={`${IMG}/${r.img}`} alt={r.alt} class="icon" width="900" height="410" loading="lazy" />
+							<p class="kb-point" lang="en">Point0{i + 1}</p>
+							<h3>{Array.isArray(r.title) ? <Fragment>{r.title[0]}<br />{r.title[1]}</Fragment> : r.title}</h3>
+							<p>{r.text}</p>
+						</div>
+					))}
+				</div>
+			</section>
+
+			<section class="support__section">
+				<h4 lang="en">Support</h4>
+				<h2>導入サポート</h2>
+				<div class="support__section-grid">
+					{SUPPORT.map(([icon, t, d]) => (
+						<div class="support-box">
+							<div class="support-box-layout">
+								<img src={`${IMG}/${icon}`} alt="" class="support-box__icon" />
+								<div class="support-box-text"><h3>{t}</h3><p>{d}</p></div>
+							</div>
+						</div>
+					))}
+				</div>
+			</section>
+
+			<section class="flow__section" id="flow">
+				<h4 lang="en">Flow</h4>
+				<h2>導入までの流れ</h2>
+				<p>最短5日でご利用を開始いただけます。</p>
+				<div class="flow__layout">
+					{FLOW.map(([icon, tag, t, d], i) => (
+						<Fragment>
+							{i > 0 && <img src={`${IMG}/next.svg`} alt="" class="flow__image" />}
+							<div class="flow__box">
+								<img src={`${IMG}/${icon}`} alt="" class="icon" />
+								<div class="flow__box-text">
+									<span class="highlight-text">{tag}</span>
+									<h3 class="title">{t}</h3>
+									<p>{d}</p>
+								</div>
+							</div>
+						</Fragment>
+					))}
+				</div>
+			</section>
+
+			<section class="section__provide">
+				<div class="section__provide-title">
+					<h2><span>社員のメンタルヘルスケア、</span><span>今すぐ始めませんか？</span></h2>
+					<p>すぐに始められる、企業向けメンタルヘルスケア<br />無料相談で最適なプランをご提案します</p>
+				</div>
+				<div class="section__provide-buttonLayout">
+					<a href={LINKS.diagnosis} class="contactButton" data-cta-target="tob_contact">
+						<p class="kb-btn-sub">30秒で無料相談を申し込む</p>
+						<div class="section__provide-icon-row"><img src={`${IMG}/contact.svg`} alt="" class="section__provide-icon" /><p class="kb-btn-main">今すぐ無料で相談する</p></div>
+					</a>
+					<a href={LINKS.download} class="downloadButton" data-cta-target="tob_document">
+						<p class="kb-btn-sub">3分でわかる活用ガイドをDL</p>
+						<div class="section__provide-icon-row"><img src={`${IMG}/download.svg`} alt="" class="section__provide-icon" /><p class="kb-btn-main">資料ダウンロード</p></div>
+					</a>
+				</div>
+			</section>
+
+			<section class="price__section" id="pricing">
+				<h4 lang="en">Price</h4>
+				<h2>料金・プラン</h2>
+				<h3>従業員数に応じた<span>月額制</span></h3>
+				<p class="kb-price-text">規模や用途に合わせて選べるプランをご用意しています。<br />料金表はサービス資料でご確認いただけます。</p>
+			</section>
+
+			<section class="faq__section" id="faq">
+				<h4 lang="en">FAQ</h4>
+				<h2>よくある質問</h2>
+				<div class="faq__section-content">
+					{FAQ.map(([q, a]) => (
+						<details class="faq-item-box">
+							<summary>
+								<div class="faq-item__title__wrapper">
+									<div class="faq-item-ttl">Q.</div>
+									<h3 class="faq-item-Q">{q}</h3>
+								</div>
+							</summary>
+							<div class="faq-item-txt-box details-content">
+								<div class="faq-item-answer">A.</div>
+								<p>{a}</p>
+							</div>
+						</details>
+					))}
+				</div>
+			</section>
+
+			<section class="section__provide" id="contact">
+				<div class="section__provide-title">
+					<h2><span>資料請求・無料相談</span></h2>
+					<p>社内の状況をお聞きし、最適なプランをご提案します<br />無理な営業はいたしません</p>
+				</div>
+				<div class="section__provide-buttonLayout">
+					<a href={LINKS.diagnosis} class="contactButton" data-cta-target="tob_contact">
+						<p class="kb-btn-sub">30秒で無料相談を申し込む</p>
+						<div class="section__provide-icon-row"><img src={`${IMG}/contact.svg`} alt="" class="section__provide-icon" /><p class="kb-btn-main">今すぐ無料で相談する</p></div>
+					</a>
+					<a href={LINKS.download} class="downloadButton" data-cta-target="tob_document">
+						<p class="kb-btn-sub">3分でわかる活用ガイドをDL</p>
+						<div class="section__provide-icon-row"><img src={`${IMG}/download.svg`} alt="" class="section__provide-icon" /><p class="kb-btn-main">資料ダウンロード</p></div>
+					</a>
+				</div>
+			</section>
+
+			<div class="kb-more">
+				<p>研修や組織づくりのご支援もあわせてご検討の方は <a href="/business/">Kimochi for Business のサービス一覧</a> へ</p>
+				<p class="kb-disclaimer">本サービスはオンラインカウンセリングであり、医療行為・診断・診療は行いません。</p>
+			</div>
+		</main>
+	</div>
+</Base>
+
+<script>
+	// ハンバーガーメニュー（元ページの navigationToggle と同じ動き）
+	const btn = document.getElementById("kb-hamburger");
+	const menu = document.getElementById("kb-menu");
+	btn?.addEventListener("click", () => {
+		const open = !menu?.classList.contains("active");
+		menu?.classList.toggle("active", open);
+		btn.classList.toggle("active", open);
+		btn.setAttribute("aria-expanded", String(open));
+	});
+	menu?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => {
+		menu.classList.remove("active");
+		btn?.classList.remove("active");
+		btn?.setAttribute("aria-expanded", "false");
+	}));
+
+	// 課題の吹き出しを順に表示（元ページの bubbleAnimation と同じ動き）
+	const bubbles = document.querySelectorAll<HTMLElement>("#kb-bubbles .text");
+	const show = () => bubbles.forEach((b, i) => setTimeout(() => b.classList.add("visible"), i * 350));
+	if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+		bubbles.forEach((b) => b.classList.add("visible"));
+	} else {
+		const io = new IntersectionObserver((entries) => {
+			if (entries.some((e) => e.isIntersecting)) { show(); io.disconnect(); }
+		}, { threshold: 0.2 });
+		const box = document.getElementById("kb-bubbles");
+		if (box) io.observe(box);
+	}
+</script>
+
+<style is:global>
+	/* 元ページの CSS にない、このページで足した部分 */
+	.kimochiBusiness__wrapper .kb-source { max-width: 1000px; margin-top: 24px; padding-inline: 20px; font-size: 12px; line-height: 1.8; text-align: left; opacity: 0.85; }
+	.kimochiBusiness__wrapper .kb-price-text { margin-top: 10px; font-size: 16px; }
+	.kimochiBusiness__wrapper .kb-more { max-width: 1000px; margin: 0 auto; padding: 40px 20px 60px; font-size: 15px; text-align: center; }
+	.kimochiBusiness__wrapper .kb-more a { color: #18a2ac; text-decoration: underline; }
+	.kimochiBusiness__wrapper .kb-disclaimer { margin-top: 12px; color: #5b6f82; font-size: 12px; }
+	.kimochiBusiness__wrapper .features-box__icon { object-fit: contain; }
+	/* カードが4枚なので 2×2 に並べる（340px×2＋余白30px） */
+	.kimochiBusiness__wrapper .features__section-grid { max-width: 710px; margin-left: auto; margin-right: auto; }
+	.kimochiBusiness__wrapper .reason__section-layout .card .icon { aspect-ratio: 900 / 410; object-fit: cover; }
+</style>
