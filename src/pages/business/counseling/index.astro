@@ -4,7 +4,9 @@
  * kimochi-mental.com/business のデザイン・構成・文章・画像をそのまま使い、カウンセリングだけの toB サービスのページにしたもの。
  * 見た目は src/styles/k4b-counseling.css（元サイトの CSS から抜き出したもの）。クラス名も元ページのまま。
  * 元ページから外したもの: オプション（研修・ストレスチェック・わたしの保健室）、感情データ・AI の話、「コーチング」、
- * 終了したキャンペーン（2026-03-31まで）、料金表（研修・保健室・ストレスチェック込みのプランのため）、Jicoo の問い合わせフォーム（このサイトの資料請求・無料相談ページへ）。
+ * Jicoo の問い合わせフォーム（このサイトの資料請求・無料相談ページへ）。
+ * 初期費用0円キャンペーン（2027-03-31まで）は 2026-12-24 に Rioto の指示で追加。期間が過ぎたら kb-campaign を外す。
+ * 料金表は 2026-12-24 に Rioto の指示で追加（元ページの表のまま。行名の「コーチング」は外した）。
  * 数字は今の /business/ にそろえた（公認心理師150名以上、個人向け登録者15,000名以上）。
  */
 import Base from "../../../layouts/Base.astro";
@@ -38,15 +40,15 @@ const REASONS = [
 ];
 const SUPPORT = [
 	["support_1.svg", "導入時サポート", "キックオフミーティングで最適な運用を設計。"],
-	["support_2.svg", "運用フォロー", "四半期ごとに匿名データをもとにした利用レポートを提出。"],
+	["support_2.svg", "運用フォロー", "匿名データをもとに利用状況をレポート。※頻度はプランにより異なります。"],
 	["support_3.svg", "人事向け相談窓口", "社員対応に関する相談にも専門家が対応。"],
 	["support_4.svg", "カスタマイズ支援", "貴社のニーズに合わせた柔軟な設定をサポート。"],
 ];
 const FLOW = [
-	["flow_1.svg", "30秒で完了", "お問い合わせ", "無料相談のご予約、または資料請求からお問い合わせください。"],
-	["flow_2.svg", "30分～", "無料オンライン相談", "貴社の課題やご要望をヒアリング。サービス内容や活用方法について詳しくご説明いたします。"],
-	["flow_3.svg", "最短1営業日", "ご提案・お見積り", "ヒアリング内容をもとに、最適なプランをご提案。料金や導入スケジュールを明確にお伝えします。"],
-	["flow_4.svg", "最短3営業日", "ご契約・導入開始", "ご契約後、担当者がセットアップから運用開始までをサポート。スムーズな導入を実現します。"],
+	["flow_1.svg", "30秒で完了", "お問い合わせ", "無料相談のご予約、または資料請求のフォームからご連絡ください。"],
+	["flow_2.svg", "30分～", "無料オンライン相談", "貴社の課題やご要望をうかがい、サービスの内容と使い方をご説明します。"],
+	["flow_3.svg", "最短1営業日", "ご提案・お見積り", "うかがった内容をもとに最適なプランをご提案し、料金と導入日程をお伝えします。"],
+	["flow_4.svg", "最短3営業日", "ご契約・導入開始", "ご契約後は、担当者が初期設定から運用開始までサポートします。"],
 ];
 const FAQ = [
 	["相談内容が会社に知られることはありますか？", "ありません。守秘義務に基づき、本人の同意なく相談内容や個人が特定される情報を企業側に共有することはありません。安心してご利用いただけます。"],
@@ -54,7 +56,7 @@ const FAQ = [
 	["産業医やEAPとの併用は可能ですか？", "はい、可能です。既存の産業医やEAPサービスと併用することで、より多層的なメンタルヘルスケア体制を構築できます。役割分担についてもご相談に応じます。"],
 	["利用状況はどこまで企業側で確認できますか？", "個人が特定されない形で、利用者数や相談件数、相談カテゴリーの傾向などを利用レポートとしてご提供いたします。プライバシーを守りながら、組織全体の課題を可視化できます。"],
 	["導入までにどのぐらい時間がかかりますか？", "ご契約から最短3営業日で導入可能です。担当者が初期設定から社員への案内方法まで迅速にサポートいたします。オンラインで完結するため、面倒な手続きはありません。"],
-	["料金はどのぐらいですか？", "従業員数に応じた月額制でご利用いただけます。詳しいお見積りは無料相談にてご案内いたしますので、お気軽にお問い合わせください。"],
+	["料金はどのぐらいですか？", "従業員数に応じた月額制で、30人までのスタートアッププランは月19,800円（税込）からご利用いただけます。71人以上のプランや詳しいお見積りは無料相談にてご案内いたしますので、お気軽にお問い合わせください。"],
 	["対応時間は何時から何時までですか？", "オンラインカウンセリングは24時間予約可能です。土日祝日も対応しております。"],
 	["医療機関の代わりになりますか？", "カウンセリングサービスであり、医療行為・診断・診療は行いません。医療機関の受診が必要と思われる場合は、受診をおすすめします。"],
 ];
@@ -122,12 +124,13 @@ const FAQ = [
 						資料請求する
 					</a>
 				</div>
+				<p class="kb-fv-note">※公認心理師は、公認心理師法に基づく心理職唯一の国家資格です。</p>
 				<img class="kimochiBusiness__mainHeader-image" src={`${IMG}/lp_1.webp`} alt="明るいオフィスで、グラフが映るモニターを前に笑顔で話す社員" width="655" height="498" fetchpriority="high" />
 				<img class="kimochiBusiness__mainHeader-image-mobile" src={`${IMG}/lp_1-mobile.webp`} alt="" width="655" height="498" />
 			</section>
 			<section class="kimochiBusiness__mainHeader-footer" aria-label="サービスの特長">
 				<div class="kimochiBusiness__mainHeader-footer-layout">
-					<img src={`${IMG}/lp_2.webp`} alt="スマートフォンのビデオ通話でカウンセリングを受ける画面と、人事向け管理画面の画面例" class="kimochiBusiness__mainHeader-footer-image" width="312" height="166" />
+					<img src={`${IMG}/lp_2.png`} alt="スマートフォンのビデオ通話でカウンセリングを受ける画面と、人事向け管理画面の画面例" class="kimochiBusiness__mainHeader-footer-image" width="1483" height="790" />
 					<div class="columnLayout">
 						{[
 							["組織の安定", "公認心理師による継続伴走型のメンタルヘルスケア"],
@@ -288,7 +291,7 @@ const FAQ = [
 				<h2>サービス内容</h2>
 				<div class="service__section2-mainCard">
 					<div class="rowLayout">
-						<img src={`${IMG}/lp_2.webp`} alt="スマートフォンのビデオ通話でカウンセリングを受ける画面と、人事向け管理画面の画面例" width="312" height="166" loading="lazy" />
+						<img src={`${IMG}/lp_2.png`} alt="スマートフォンのビデオ通話でカウンセリングを受ける画面と、人事向け管理画面の画面例" width="1483" height="790" loading="lazy" />
 						<div class="service__section2-textLayout">
 							<div class="service__section2-textLayout-upper">
 								<img src={`${IMG}/call.svg`} alt="" class="icon" />
@@ -306,7 +309,7 @@ const FAQ = [
 						</div>
 						<div class="service__section2-mainCard-box">
 							<div class="titleLayout"><img src={`${IMG}/corporate_fare.svg`} alt="" class="icon" /><h3>企業側</h3></div>
-							<p>管理画面で利用人数・<br />カウンセリング回数などを確認可能。<br />※個人が特定される情報は一切表示されません。</p>
+							<p>管理画面で利用人数・<br />カウンセリング回数などを確認可能。<span class="kb-box-note">※個人が特定される情報は一切表示されません。</span></p>
 						</div>
 					</div>
 				</div>
@@ -384,7 +387,48 @@ const FAQ = [
 				<h4 lang="en">Price</h4>
 				<h2>料金・プラン</h2>
 				<h3>従業員数に応じた<span>月額制</span></h3>
-				<p class="kb-price-text">規模や用途に合わせて選べるプランをご用意しています。<br />料金表はサービス資料でご確認いただけます。</p>
+				<img src={`${IMG}/campaign.png`} alt="今ならキャンペーン実施中。初期導入費用・サポート費用が、通常100,000円のところ0円。キャンペーン期間は2027年3月31日まで" class="kb-campaign-img" width="1200" height="542" loading="lazy" />
+				<p class="kb-plan-lead">規模や用途に合わせて選べる<span>4</span>つのプラン</p>
+				<div class="kb-plan-scroll">
+					<table class="kb-plan">
+						<thead>
+							<tr>
+								<th scope="col" class="kb-plan__label kb-plan__label--head">プラン名</th>
+								<th scope="col" class="kb-plan__name kb-plan__name--1">スタートアップ<br />プラン</th>
+								<th scope="col" class="kb-plan__name kb-plan__name--2">ベーシック<br />プラン</th>
+								<th scope="col" class="kb-plan__name kb-plan__name--3">アクティブサポート<br />プラン</th>
+								<th scope="col" class="kb-plan__name kb-plan__name--4">エンパワーメント<br />プラン</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr class="kb-plan__price">
+								<th scope="row" class="kb-plan__label">月費用・人数</th>
+								<td><b>19,800</b><small>円</small><em>〜30人</em></td>
+								<td><b>39,800</b><small>円</small><em>〜70人</em></td>
+								<td><b>500</b><small>円〜/人</small><i>※要お問い合わせ</i><em>71〜300人</em></td>
+								<td><b>300</b><small>円〜/人</small><i>※要お問い合わせ</i><em>301人〜</em></td>
+							</tr>
+							<tr class="kb-plan__gray">
+								<th scope="row" class="kb-plan__label">カウンセリング・<br />キャリア相談</th>
+								<td>月1回/名<span class="kb-plan__min">（1回〜60分）</span></td><td>月1回/名<span class="kb-plan__min">（1回〜60分）</span></td><td>月2回/名<span class="kb-plan__min">（1回〜60分）</span></td><td>月2回/名<span class="kb-plan__min">（1回〜60分）</span></td>
+							</tr>
+							<tr>
+								<th scope="row" class="kb-plan__label">公開研修</th>
+								<td>年2回</td><td>年2回</td><td>年4回</td><td>年4回＋カスタム</td>
+							</tr>
+							<tr class="kb-plan__gray">
+								<th scope="row" class="kb-plan__label">専任サポート</th>
+								<td>-</td><td>-</td><td><span class="kb-plan__check" role="img" aria-label="あり"></span></td><td><span class="kb-plan__check" role="img" aria-label="あり"></span></td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<ul class="kb-plan-notes">
+					<li>※価格はすべて税込表示です。</li>
+					<li>※研修のみ、カウンセリングのみなど、ニーズに応じた柔軟な対応が可能です。</li>
+					<li>※カウンセリング・キャリア相談は1回あたり最大60分です。</li>
+					<li>※スタートアッププランは、会社設立から2年以内の企業様を対象にご利用いただけます。</li>
+				</ul>
 			</section>
 
 			<section class="faq__section" id="faq">
@@ -481,9 +525,242 @@ const FAQ = [
 	@media (min-width: 561px) and (max-width: 1099px) {
 		.kimochiBusiness__wrapper .features__section-grid { max-width: 710px; margin-left: auto; margin-right: auto; }
 	}
+	/* 全体が大きく見えるので、パソコン・タブレットでは全体を 85% に縮める（スマホはそのまま） */
+	@media (min-width: 768px) {
+		.kimochiBusiness__wrapper { zoom: 0.85; }
+		/* ヘッダーとファーストビュー（下の帯まで）は元ページと同じ 100% に戻す（0.85 × 1/0.85 = 1） */
+		.kimochiBusiness__wrapper .kimochiBusiness__header,
+		.kimochiBusiness__wrapper .kimochiBusiness__mainHeader,
+		.kimochiBusiness__wrapper .kimochiBusiness__mainHeader-footer { zoom: 1.17647; }
+	}
+	/* 数値の帯: 画面いっぱいに広がりすぎないよう幅を抑え、円・余白・文字も同じ割合で小さくしてバランスを保つ */
+	@media (min-width: 1100px) {
+		.kimochiBusiness__wrapper .data__section { max-width: 1100px; margin-left: auto; margin-right: auto; padding: 80px 60px 60px; border-radius: 60px; box-sizing: border-box; }
+		.kimochiBusiness__wrapper .data__section-transparentText { font-size: 90px; top: 45px; }
+		.kimochiBusiness__wrapper .data__section-title { font-size: 34px; }
+		.kimochiBusiness__wrapper .data__section-grid { gap: 70px; margin-top: 40px; }
+		.kimochiBusiness__wrapper .data-chart { width: 240px; height: auto; }
+		.kimochiBusiness__wrapper .data-chart__container,
+		.kimochiBusiness__wrapper .data-chart__donut { width: 240px; height: 240px; }
+		.kimochiBusiness__wrapper .data-chart__donut:before { width: 184px; height: 184px; }
+		.kimochiBusiness__wrapper .data-chart__value-number { font-size: 48px; }
+		.kimochiBusiness__wrapper .data-chart__value-percent { font-size: 22px; }
+		.kimochiBusiness__wrapper .data-chart__subtitle { font-size: 16px; }
+	}
+	/* 導入サポート: カードが列の 80% 幅で左に寄り、真ん中に大きな隙間ができていたので、列いっぱいに広げて間を詰める */
+	@media (min-width: 768px) {
+		.kimochiBusiness__wrapper .support__section-grid { max-width: 960px; gap: 24px; padding: 0 20px; box-sizing: border-box; }
+		.kimochiBusiness__wrapper .support-box { width: 100%; height: 100%; min-height: 150px; padding: 24px 28px; display: flex; align-items: center; box-sizing: border-box; }
+		.kimochiBusiness__wrapper .support-box-layout { gap: 20px; }
+		.kimochiBusiness__wrapper .support-box__icon { flex-shrink: 0; }
+		.kimochiBusiness__wrapper .support-box-text h3 { text-align: left; font-size: 19px; }
+		.kimochiBusiness__wrapper .support-box-text p { font-size: 15px; }
+	}
+	/* 料金表（元ページの料金表の見た目に合わせた HTML の表） */
+	.kimochiBusiness__wrapper .kb-plan-lead { margin-top: 20px; color: #002f57; font-size: 26px; font-weight: 700; }
+	.kimochiBusiness__wrapper .kb-plan-lead span { color: #18a2ac; font-size: 32px; margin: 0 4px; font-family: Montserrat, sans-serif; }
+	.kimochiBusiness__wrapper .kb-plan-scroll { width: 100%; max-width: 1100px; margin: 30px auto 0; padding: 0 20px; overflow-x: auto; box-sizing: border-box; }
+	.kimochiBusiness__wrapper .kb-plan { width: 100%; min-width: 820px; border-collapse: separate; border-spacing: 8px 0; color: #002f57; text-align: center; table-layout: fixed; }
+	.kimochiBusiness__wrapper .kb-plan th, .kimochiBusiness__wrapper .kb-plan td { padding: 16px 8px; font-weight: 700; font-size: 16px; line-height: 1.5; vertical-align: middle; }
+	.kimochiBusiness__wrapper .kb-plan thead th { padding: 14px 8px; border-radius: 6px; font-size: 17px; letter-spacing: .08em; }
+	.kimochiBusiness__wrapper .kb-plan__label { width: 16%; font-size: 15px; }
+	.kimochiBusiness__wrapper .kb-plan__label--head { border: 1px solid #002f57; background: #fff; }
+	.kimochiBusiness__wrapper .kb-plan__name--1 { background: #c3e5e7; color: #18a2ac; }
+	.kimochiBusiness__wrapper .kb-plan__name--2 { background: #18a2ac; color: #fff; }
+	.kimochiBusiness__wrapper .kb-plan__name--3 { background: #0f747b; color: #fff; }
+	.kimochiBusiness__wrapper .kb-plan__name--4 { background: #004d56; color: #fff; }
+	.kimochiBusiness__wrapper .kb-plan__price td { padding: 24px 8px; }
+	.kimochiBusiness__wrapper .kb-plan__price b { font-family: Montserrat, sans-serif; font-size: 34px; line-height: 1.2; }
+	.kimochiBusiness__wrapper .kb-plan__price small { font-size: 18px; font-weight: 700; }
+	.kimochiBusiness__wrapper .kb-plan__price i { display: block; font-style: normal; font-size: 13px; }
+	.kimochiBusiness__wrapper .kb-plan__price em { display: block; margin-top: 8px; color: #18a2ac; font-style: normal; font-size: 15px; }
+	.kimochiBusiness__wrapper .kb-plan__gray th, .kimochiBusiness__wrapper .kb-plan__gray td { background: #f3f4f5; }
+	.kimochiBusiness__wrapper .kb-plan tbody tr + tr th, .kimochiBusiness__wrapper .kb-plan tbody tr + tr td { border-top: 6px solid #fff; }
+	.kimochiBusiness__wrapper .kb-plan__check { display: inline-block; width: 20px; height: 20px; border-radius: 50%; background: #18a2ac; position: relative; vertical-align: middle; }
+	.kimochiBusiness__wrapper .kb-plan__check::after { content: ""; position: absolute; left: 7px; top: 4px; width: 5px; height: 9px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+	.kimochiBusiness__wrapper .kb-plan-notes { margin-top: 24px; padding: 0 20px; color: #5b6f82; font-size: 13px; line-height: 1.8; text-align: center; }
+	@media (max-width: 767px) {
+		.kimochiBusiness__wrapper .kb-plan-lead { font-size: 20px; }
+		.kimochiBusiness__wrapper .kb-plan-notes { text-align: left; }
+	}
+	/* キャンペーン（初期費用0円）: Rioto 提供の画像 */
+	.kimochiBusiness__wrapper .kb-campaign-img { display: block; width: calc(100% - 40px); max-width: 596px; height: auto; margin: 40px auto 10px; }
+	.kimochiBusiness__wrapper .price__section .kb-plan__min { display: block; font-size: 13px; font-weight: 500; color: #5b6f82; }
 	/* 数値の円: 数字が途中で折り返さないようにし、少し小さくする */
 	.kimochiBusiness__wrapper .data-chart__value { white-space: nowrap; font-family: Montserrat, sans-serif; }
-	.kimochiBusiness__wrapper .data-chart__value-number { font-size: 60px; }
+	@media (min-width: 561px) and (max-width: 1099px) { .kimochiBusiness__wrapper .data-chart__value-number { font-size: 60px; } }
 	@media (max-width: 560px) { .kimochiBusiness__wrapper .data-chart__value-number { font-size: 36px; } }
 	.kimochiBusiness__wrapper .reason__section-layout .card .icon { aspect-ratio: 900 / 410; object-fit: cover; }
+	/* 文字の読みやすさ: 小さすぎる文字を大きくする（パソコンは全体 85% 表示なので、その分大きめに指定） */
+	@media (min-width: 768px) {
+		.kimochiBusiness__wrapper .problem__section p,
+		.kimochiBusiness__wrapper .problem__section-content .text,
+		.kimochiBusiness__wrapper .problem__section-content .text p,
+		.kimochiBusiness__wrapper .service__section.contentLayout p,
+		.kimochiBusiness__wrapper .service__section.contentLayout-reverse p,
+		.kimochiBusiness__wrapper .features__section p,
+		.kimochiBusiness__wrapper .features-box__description,
+		.kimochiBusiness__wrapper .effect__section p,
+		.kimochiBusiness__wrapper .service__section2-mainCard-box p,
+		.kimochiBusiness__wrapper .service__section2-textLayout-lower p,
+		.kimochiBusiness__wrapper .reason__section-layout .card p,
+		.kimochiBusiness__wrapper .flow__section p,
+		.kimochiBusiness__wrapper .flow__box p,
+		.kimochiBusiness__wrapper .support-box-text p,
+		.kimochiBusiness__wrapper .faq__section .faq-item-box .faq-item-txt-box p,
+		.kimochiBusiness__wrapper .contact__section p,
+		.kimochiBusiness__wrapper .data-chart__subtitle { font-size: 18px; line-height: 1.8; }
+		.kimochiBusiness__wrapper .flow__box .highlight-text,
+		.kimochiBusiness__wrapper .flow__box .blue-text { font-size: 17px; }
+		.kimochiBusiness__wrapper .kb-source,
+		.kimochiBusiness__wrapper .kb-disclaimer,
+		.kimochiBusiness__wrapper .kb-plan-notes,
+		.kimochiBusiness__wrapper .price__section .kb-plan__min,
+		.kimochiBusiness__wrapper .kb-plan__price i { font-size: 15px; }
+		.kimochiBusiness__wrapper .kb-plan th, .kimochiBusiness__wrapper .kb-plan td { font-size: 18px; }
+		.kimochiBusiness__wrapper .kb-plan__label { font-size: 17px; }
+		.kimochiBusiness__wrapper .kb-plan__price em { font-size: 17px; }
+		.kimochiBusiness__wrapper .kb-more { font-size: 17px; }
+		.kimochiBusiness__wrapper .reason__section-layout .card { height: auto; min-height: 370px; }
+	}
+	@media (max-width: 767px) {
+		.kimochiBusiness__wrapper .problem__section p,
+		.kimochiBusiness__wrapper .problem__section-content .text,
+		.kimochiBusiness__wrapper .problem__section-content .text p,
+		.kimochiBusiness__wrapper .service__section.contentLayout p,
+		.kimochiBusiness__wrapper .service__section.contentLayout-reverse p,
+		.kimochiBusiness__wrapper .features__section p,
+		.kimochiBusiness__wrapper .features-box__description,
+		.kimochiBusiness__wrapper .effect__section p,
+		.kimochiBusiness__wrapper .service__section2-mainCard-box p,
+		.kimochiBusiness__wrapper .service__section2-textLayout-lower p,
+		.kimochiBusiness__wrapper .reason__section-layout .card p,
+		.kimochiBusiness__wrapper .flow__section p,
+		.kimochiBusiness__wrapper .flow__box p,
+		.kimochiBusiness__wrapper .support-box-text p,
+		.kimochiBusiness__wrapper .faq__section .faq-item-box .faq-item-txt-box p,
+		.kimochiBusiness__wrapper .contact__section p,
+		.kimochiBusiness__wrapper .data-chart__subtitle { font-size: 15px; line-height: 1.8; }
+		.kimochiBusiness__wrapper .flow__box .highlight-text,
+		.kimochiBusiness__wrapper .flow__box .blue-text { font-size: 14px; }
+		.kimochiBusiness__wrapper .kb-source,
+		.kimochiBusiness__wrapper .kb-disclaimer,
+		.kimochiBusiness__wrapper .kb-plan-notes,
+		.kimochiBusiness__wrapper .price__section .kb-plan__min,
+		.kimochiBusiness__wrapper .kb-plan__price i { font-size: 13px; }
+	}
+	/* ① FV のリード文が大きすぎたので小さく */
+	@media (min-width: 768px) { .kimochiBusiness__wrapper .kimochiBusiness__mainHeader .kimochiBusiness__mainHeader-lead { font-size: 24px; line-height: 1.7; } }
+	/* ② FV のボタン下の注記 */
+	.kimochiBusiness__wrapper .kb-fv-note { position: relative; z-index: 2; margin-top: 12px; padding: 0 20px; color: #5b6f82; font-size: 14px; }
+	@media (max-width: 767px) { .kimochiBusiness__wrapper .kb-fv-note { font-size: 12px; text-align: center; } }
+	/* ③ The Problem: 元の「.problem__section p { margin-top: 20px }」が英字にも効いて点とずれていたので消す */
+	.kimochiBusiness__wrapper .problem__section .problem__section-english { margin-top: 0; font-size: 20px; line-height: 1.6; }
+	/* ④ ※3 の注記が上のカードに近すぎたので間をあける */
+	.kimochiBusiness__wrapper .effect__section .kb-source { margin-top: 50px; }
+	/* ⑤ サービス内容の社員側・企業側: 高さ固定で文がはみ出していたので中身に合わせる。アイコンの大きさもそろえる */
+	.kimochiBusiness__wrapper .rowLayout:has(> .service__section2-mainCard-box) { align-items: stretch; }
+	.kimochiBusiness__wrapper .service__section2-mainCard-box { height: auto; min-height: 190px; justify-content: flex-start; padding: 30px 28px; box-sizing: border-box; }
+	.kimochiBusiness__wrapper .service__section2-mainCard-box .titleLayout .icon { width: 40px; height: 40px; object-fit: contain; }
+	/* ② ※3 の注記の上をもう少しあける */
+	.kimochiBusiness__wrapper .effect__section .kb-source { margin-top: 70px; }
+	/* ③④ サービス内容: 白い枠を横に広げ、高さ固定（590px）をやめて下に余白。社員側・企業側の箱も広げる */
+	.kimochiBusiness__wrapper .service__section2 { padding-bottom: 120px; }
+	@media (min-width: 768px) {
+		.kimochiBusiness__wrapper .service__section2-mainCard { width: 1120px; height: auto; padding: 50px 60px 60px; box-sizing: border-box; }
+		.kimochiBusiness__wrapper .service__section2-mainCard-box { width: 480px; }
+	}
+	.kimochiBusiness__wrapper .price__section .kb-box-note, .kimochiBusiness__wrapper .kb-box-note { display: block; margin-top: 6px; color: #5b6f82; font-size: 0.85em; white-space: nowrap; }
+	@media (max-width: 560px) { .kimochiBusiness__wrapper .kb-box-note { white-space: normal; } }
+	/* ⑤ 導入までの流れ: 箱の幅をそろえ、内側の余白と文字間を整えて詰まりをなくす */
+	@media (min-width: 768px) {
+		.kimochiBusiness__wrapper .flow__section { max-width: 1240px; padding-left: 20px; padding-right: 20px; box-sizing: border-box; }
+		.kimochiBusiness__wrapper .flow__section .flow__layout { align-items: stretch; gap: 12px; width: 100%; }
+		.kimochiBusiness__wrapper .flow__section .flow__box { flex: 1 1 0; min-width: 0; justify-content: flex-start; gap: 18px; padding: 36px 26px 32px; box-sizing: border-box; }
+		.kimochiBusiness__wrapper .flow__section .flow__box .flow__box-text { gap: 10px; align-items: center; }
+		.kimochiBusiness__wrapper .flow__box .highlight-text { align-self: center; }
+		.kimochiBusiness__wrapper .flow__box p { letter-spacing: .02em; line-height: 1.8; }
+		.kimochiBusiness__wrapper .flow__section .flow__image { align-self: center; width: 24px; flex-shrink: 0; }
+	}
+	/* 見出しまわりの余白をそろえる: 英字ラベル → 見出し → （リード文）→ 中身 の間隔を全セクション共通に */
+	@media (min-width: 768px) {
+		.kimochiBusiness__wrapper section.service__section,
+		.kimochiBusiness__wrapper section.features__section,
+		.kimochiBusiness__wrapper section.effect__section,
+		.kimochiBusiness__wrapper section.service__section2,
+		.kimochiBusiness__wrapper section.reason__section,
+		.kimochiBusiness__wrapper section.support__section,
+		.kimochiBusiness__wrapper section.flow__section,
+		.kimochiBusiness__wrapper section.price__section,
+		.kimochiBusiness__wrapper section.faq__section { gap: 15px; margin-top: 0; margin-bottom: 0; padding-top: 100px; padding-bottom: 100px; }
+		.kimochiBusiness__wrapper section.service__section2 { padding-bottom: 120px; }
+	}
+	@media (max-width: 767px) {
+		.kimochiBusiness__wrapper section.service__section,
+		.kimochiBusiness__wrapper section.features__section,
+		.kimochiBusiness__wrapper section.effect__section,
+		.kimochiBusiness__wrapper section.service__section2,
+		.kimochiBusiness__wrapper section.reason__section,
+		.kimochiBusiness__wrapper section.support__section,
+		.kimochiBusiness__wrapper section.flow__section,
+		.kimochiBusiness__wrapper section.price__section,
+		.kimochiBusiness__wrapper section.faq__section { gap: 12px; margin-top: 0; margin-bottom: 0; padding-top: 60px; padding-bottom: 60px; }
+	}
+	.kimochiBusiness__wrapper section.service__section > h4,
+		.kimochiBusiness__wrapper section.features__section > h4,
+		.kimochiBusiness__wrapper section.effect__section > h4,
+		.kimochiBusiness__wrapper section.service__section2 > h4,
+		.kimochiBusiness__wrapper section.reason__section > h4,
+		.kimochiBusiness__wrapper section.support__section > h4,
+		.kimochiBusiness__wrapper section.flow__section > h4,
+		.kimochiBusiness__wrapper section.price__section > h4,
+		.kimochiBusiness__wrapper section.faq__section > h4 { margin: 0; padding: 0; line-height: 1.2; }
+	.kimochiBusiness__wrapper section.service__section > h2,
+		.kimochiBusiness__wrapper section.features__section > h2,
+		.kimochiBusiness__wrapper section.effect__section > h2,
+		.kimochiBusiness__wrapper section.service__section2 > h2,
+		.kimochiBusiness__wrapper section.reason__section > h2,
+		.kimochiBusiness__wrapper section.support__section > h2,
+		.kimochiBusiness__wrapper section.flow__section > h2,
+		.kimochiBusiness__wrapper section.price__section > h2,
+		.kimochiBusiness__wrapper section.faq__section > h2 { margin: 0; padding: 0; line-height: 1.4; }
+	.kimochiBusiness__wrapper section.service__section > h2 + p,
+		.kimochiBusiness__wrapper section.features__section > h2 + p,
+		.kimochiBusiness__wrapper section.effect__section > h2 + p,
+		.kimochiBusiness__wrapper section.service__section2 > h2 + p,
+		.kimochiBusiness__wrapper section.reason__section > h2 + p,
+		.kimochiBusiness__wrapper section.support__section > h2 + p,
+		.kimochiBusiness__wrapper section.flow__section > h2 + p,
+		.kimochiBusiness__wrapper section.price__section > h2 + p,
+		.kimochiBusiness__wrapper section.faq__section > h2 + p { margin: 4px 0 0; padding: 0; }
+	.kimochiBusiness__wrapper section.service__section > h2 + :not(p),
+		.kimochiBusiness__wrapper section.features__section > h2 + :not(p),
+		.kimochiBusiness__wrapper section.effect__section > h2 + :not(p),
+		.kimochiBusiness__wrapper section.service__section2 > h2 + :not(p),
+		.kimochiBusiness__wrapper section.reason__section > h2 + :not(p),
+		.kimochiBusiness__wrapper section.support__section > h2 + :not(p),
+		.kimochiBusiness__wrapper section.flow__section > h2 + :not(p),
+		.kimochiBusiness__wrapper section.price__section > h2 + :not(p),
+		.kimochiBusiness__wrapper section.faq__section > h2 + :not(p) { margin-top: 40px; }
+	.kimochiBusiness__wrapper section.service__section > h2 + p + *,
+		.kimochiBusiness__wrapper section.features__section > h2 + p + *,
+		.kimochiBusiness__wrapper section.effect__section > h2 + p + *,
+		.kimochiBusiness__wrapper section.service__section2 > h2 + p + *,
+		.kimochiBusiness__wrapper section.reason__section > h2 + p + *,
+		.kimochiBusiness__wrapper section.support__section > h2 + p + *,
+		.kimochiBusiness__wrapper section.flow__section > h2 + p + *,
+		.kimochiBusiness__wrapper section.price__section > h2 + p + *,
+		.kimochiBusiness__wrapper section.faq__section > h2 + p + * { margin-top: 40px; }
+	.kimochiBusiness__wrapper section.price__section > h3 { padding-top: 0; }
+	/* 導入までの流れ: 行の切れ目を文節で（対応ブラウザのみ）。文は短くそろえた */
+	.kimochiBusiness__wrapper .flow__box p { word-break: auto-phrase; }
+	@media (min-width: 768px) {
+		.kimochiBusiness__wrapper .flow__section .flow__box { gap: 14px; padding: 32px 24px; }
+		.kimochiBusiness__wrapper .flow__section .flow__box .icon { width: 96px; height: 80px; }
+	}
+	/* 導入までの流れ: ラベル・見出し・説明文の間をあける */
+	.kimochiBusiness__wrapper .flow__section .flow__box .flow__box-text { display: flex; flex-direction: column; align-items: center; gap: 0; }
+	.kimochiBusiness__wrapper .flow__section .flow__box .flow__box-text > p { align-self: stretch; }
+	.kimochiBusiness__wrapper .flow__box .highlight-text { display: inline-block; margin-bottom: 14px; }
+	.kimochiBusiness__wrapper .flow__box .title { margin: 0 0 14px; line-height: 1.4; }
 </style>
