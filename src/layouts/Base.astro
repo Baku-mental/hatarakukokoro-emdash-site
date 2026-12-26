@@ -235,9 +235,11 @@ const year = new Date().getFullYear();
 		{!bare && (
 		<header class="site-header">
 			<div class="frame site-header__inner">
+				{hideMediaBrand && (
 				<a href="/business/" class="k4b">
 					<img src="/business/images/top/kimochi-for-biz.png" alt="Kimochi for Biz" width="770" height="115" />
 				</a>
+				)}
 				{!hideMediaBrand && (
 				<a href={COLUMN.path} class="brand">
 					{
@@ -256,6 +258,12 @@ const year = new Date().getFullYear();
 							</>
 						)
 					}
+				</a>
+				)}
+				{!hideMediaBrand && (
+				<a href="/business/" class="k4b k4b--operator">
+					<span class="k4b__label">運営</span>
+					<img src="/business/images/top/kimochi-for-biz.png" alt="Kimochi for Biz" width="770" height="115" />
 				</a>
 				)}
 			</div>
@@ -917,6 +925,34 @@ const year = new Date().getFullYear();
 				height: auto;
 			}
 
+			/* メディア名を左に、運営の Kimochi for Biz は右端に小さく */
+			.k4b--operator {
+				display: inline-flex;
+				align-items: center;
+				gap: 8px;
+				margin-inline-start: auto;
+				padding: 6px 0 6px 18px;
+				border-inline-end: 0;
+				border-inline-start: 1px solid var(--color-border);
+				color: var(--color-text-secondary);
+				text-decoration: none;
+			}
+
+			.k4b--operator img {
+				width: 112px;
+			}
+
+			.k4b__label {
+				font-size: 0.6875rem;
+				font-weight: 500;
+				letter-spacing: 0.08em;
+				white-space: nowrap;
+			}
+
+			.k4b--operator:hover {
+				opacity: 0.75;
+			}
+
 			.brand__text {
 				display: grid;
 				min-width: 0;
@@ -1267,6 +1303,21 @@ const year = new Date().getFullYear();
 
 				.k4b img {
 					width: 98px;
+				}
+
+				.k4b--operator {
+					gap: 0;
+					padding-inline: 10px 0;
+					flex-direction: column;
+					align-items: flex-end;
+				}
+
+				.k4b--operator img {
+					width: 76px;
+				}
+
+				.k4b__label {
+					font-size: 0.5625rem;
 				}
 
 				.brand__name {
