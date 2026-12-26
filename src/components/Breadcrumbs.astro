@@ -77,6 +77,8 @@ const jsonLd = {
 	.crumbs li {
 		display: inline-flex;
 		align-items: center;
+		min-width: 0;
+		max-width: 100%;
 	}
 
 	.crumbs a {
@@ -111,7 +113,7 @@ const jsonLd = {
 	/* 記事タイトルなど長い現在地は1行で省略 */
 	.crumbs [aria-current="page"] {
 		display: inline-block;
-		max-width: 32em;
+		max-width: min(32em, 100%);
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;

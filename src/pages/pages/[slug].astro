@@ -51,7 +51,7 @@ const seo = getSeoMeta(page, {
 	content={{ collection: "pages", id: page.data.id, slug }}
 >
 	<article class="band page">
-		<div class="frame page__layout">
+		<div class:list={["frame page__layout", EMBED_TOOLS[slug] && "page__layout--stack"]}>
 			<header class="page__header">
 				<Breadcrumbs items={[{ label: page.data.title }]} />
 				<h1 class="page__title" {...page.edit.title}>{page.data.title}</h1>
@@ -98,5 +98,21 @@ const seo = getSeoMeta(page, {
 			top: calc(var(--nav-height) + var(--spacing-8));
 			align-self: start;
 		}
+
+		/* チェックツールのページはタイトルが長く、ツールに横幅も要るので、タイトルを上・本文を下の1列にする */
+		.page__layout--stack {
+			grid-template-columns: minmax(0, var(--content-width));
+			justify-content: center;
+			row-gap: var(--spacing-6);
+		}
+
+		.page__layout--stack .page__header {
+			position: static;
+		}
+	}
+
+	.page__layout--stack .page__title {
+		max-width: none;
+		font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem);
 	}
 </style>
