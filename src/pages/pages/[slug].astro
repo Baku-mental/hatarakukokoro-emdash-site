@@ -10,7 +10,8 @@ import {
 import { PortableText } from "emdash/ui";
 import Base from "../../layouts/Base.astro";
 import { resolveBlogSiteIdentity } from "../../utils/site-identity";
-import { EMBED_TOOLS } from "../../utils/tool-html";
+import { EMBED_TOOLS, fixToolBlocks } from "../../utils/tool-html";
+import RawHtmlBlock from "../../components/RawHtmlBlock.astro";
 import "../../styles/prose.css";
 
 const slug = decodeSlug(Astro.params.slug);
@@ -33,9 +34,12 @@ if (!page) {
 
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 const { siteTitle } = resolveBlogSiteIdentity(await getSiteSettings());
-// 本文は CMS のものをそのまま渡す。作り直した配列を渡すと、EmDash が htmlBlock の style・script・入力欄を
-// 落としてしまう（2026-12-26 にツールが動かなくなった）。古い Jicoo のボタンは CMS の html 側で直す
-const content = page.data.content;
+// チェックツールのページは、古い Jicoo のボタンを自前の無料相談・資料請求ページにして表示し（CMS の中身は変えない）、
+// HTML ブロックは RawHtmlBlock で消毒せずに出す（EmDash 1.8 の標準だと style・script・入力欄が消えて動かない）
+const isTool = Boolean(EMBED_TOOLS[slug]);
+const content = isTool ? fixToolBlocks(page.data.content, slug) : page.data.content;
+// ツール一覧（tools）も HTML ブロックに style を持っているので同じ扱い
+const ptComponents = isTool || slug === "tools" ? { type: { htmlBlock: RawHtmlBlock } } : undefined;
 const seo = getSeoMeta(page, {
 	siteTitle,
 	siteUrl: Astro.url.origin,
@@ -70,7 +74,7 @@ const titleSub = titleRest.join("｜");
 
 			<div class="page__main">
 				<div class="prose page__body" {...page.edit.content}>
-					<PortableText value={content} />
+					<PortableText value={content} components={ptComponents} />
 				</div>
 				{EMBED_TOOLS[slug] && <ToolEmbedShare slug={slug} />}
 			</div>

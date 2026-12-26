@@ -1,0 +1,20 @@
+---
+/**
+ * 固定ページの HTML ブロックを、消毒せずにそのまま出す（2026-12-26 追加）。
+ * EmDash 1.8 の標準の HTML ブロックは sanitize-html を通すため、チェックツールの
+ * style・script・input・button が消えて動かなくなる。中身は管理画面で自分たちが入れたものだけなので、
+ * チェックツールのページ（EMBED_TOOLS）に限ってこの部品で出す。
+ */
+interface Props {
+	node: { _type: "htmlBlock"; _key?: string; html?: string };
+}
+const { node } = Astro.props;
+const html = typeof node?.html === "string" ? node.html : "";
+---
+{html && <div class="emdash-html-block" set:html={html} />}
+
+<style>
+	.emdash-html-block {
+		margin: 1.5rem 0;
+	}
+</style>
