@@ -10,7 +10,7 @@ import {
 import { PortableText } from "emdash/ui";
 import Base from "../../layouts/Base.astro";
 import { resolveBlogSiteIdentity } from "../../utils/site-identity";
-import { EMBED_TOOLS, fixToolBlocks } from "../../utils/tool-html";
+import { EMBED_TOOLS } from "../../utils/tool-html";
 import "../../styles/prose.css";
 
 const slug = decodeSlug(Astro.params.slug);
@@ -33,8 +33,9 @@ if (!page) {
 
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 const { siteTitle } = resolveBlogSiteIdentity(await getSiteSettings());
-// チェックツールの古い Jicoo のボタンを、自前の無料相談・資料請求ページにして表示する（CMS の中身は変えない）
-const content = fixToolBlocks(page.data.content, slug);
+// 本文は CMS のものをそのまま渡す。作り直した配列を渡すと、EmDash が htmlBlock の style・script・入力欄を
+// 落としてしまう（2026-12-26 にツールが動かなくなった）。古い Jicoo のボタンは CMS の html 側で直す
+const content = page.data.content;
 const seo = getSeoMeta(page, {
 	siteTitle,
 	siteUrl: Astro.url.origin,
