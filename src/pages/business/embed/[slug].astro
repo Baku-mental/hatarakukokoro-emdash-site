@@ -1,0 +1,71 @@
+---
+/**
+ * チェックツールの埋め込み版（/business/embed/<slug>/、2026-12-26 追加）。
+ * 社労士事務所・産業医事務所・人事ブログなど、よそのサイトに iframe で貼ってもらう用。
+ * - 中身は固定ページ（CMS）の htmlBlock をそのまま使う（直すのは CMS の1か所だけ）
+ * - 検索には出さない（noindex）。本体のページ /business/<slug>/ を canonical にする
+ * - よそのサイトの中に表示できるよう、frame-ancestors を許可する
+ *   （EmDash は Content-Security-Policy が無いと X-Frame-Options: SAMEORIGIN を付けるため）
+ * - 営業用の案内の枠は隠し、リンクは新しいタブで開く。下に「提供：はたらくこころ研究所」
+ * - 中の高さが変わったら postMessage で貼った側へ知らせる（貼るコードのスクリプトが受け取る）
+ */
+import { getEmDashEntry, decodeSlug } from "emdash";
+import { SITE } from "../../../site-config";
+import { EMBED_TOOLS, EMBED_HIDE, toolHtml } from "../../../utils/tool-html";
+
+const slug = decodeSlug(Astro.params.slug);
+const tool = slug ? EMBED_TOOLS[slug] : undefined;
+if (!slug || !tool) return Astro.rewrite("/404");
+if (!Astro.url.pathname.endsWith("/")) return Astro.redirect(`/business/embed/${slug}/${Astro.url.search}`, 301);
+
+const { entry: page, cacheHint } = await getEmDashEntry("pages", slug);
+if (!page) return Astro.rewrite("/404");
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const html = toolHtml(page.data.content, slug);
+if (!html) return Astro.rewrite("/404");
+
+const pageUrl = `${SITE.origin}/business/${slug}/`;
+Astro.response.headers.set("Content-Security-Policy", "frame-ancestors *");
+Astro.response.headers.set("X-Robots-Tag", "noindex");
+---
+<!doctype html>
+<html lang="ja">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex" />
+		<title>{tool.title}｜はたらくこころ研究所</title>
+		<link rel="canonical" href={pageUrl} />
+		<base target="_blank" />
+		<style set:html={`
+			html,body{margin:0;padding:0;background:transparent;}
+			body{padding:2px;}
+			body > .msos, body > .msm, body > .mkf, body > .mrc, body > .mng{margin:0 auto !important;}
+			${EMBED_HIDE.join(",")}{display:none !important;}
+			.hkt-credit{max-width:760px;margin:8px auto 0;font:12px/1.6 "Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;color:#6B7B88;text-align:right;}
+			.hkt-credit a{color:#2f8389;}
+		`} />
+	</head>
+	<body>
+		<Fragment set:html={html} />
+		<p class="hkt-credit">提供：<a href={pageUrl} rel="noopener">はたらくこころ研究所（株式会社remental）</a></p>
+		<script is:inline>
+			(function () {
+				if (window.parent === window) return;
+				var last = 0;
+				function send() {
+					var h = Math.ceil(document.documentElement.getBoundingClientRect().height);
+					if (h && Math.abs(h - last) > 2) {
+						last = h;
+						window.parent.postMessage({ type: "hkt-embed-height", h: h }, "*");
+					}
+				}
+				if ("ResizeObserver" in window) new ResizeObserver(send).observe(document.body);
+				window.addEventListener("load", send);
+				setInterval(send, 1000);
+				send();
+			})();
+		</script>
+	</body>
+</html>

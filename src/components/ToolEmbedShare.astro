@@ -1,0 +1,108 @@
+---
+/**
+ * チェックツールのページの下に出す「このツールをあなたのサイトに設置できます」（2026-12-26 追加）。
+ * 社労士事務所・産業医事務所・人事ブログなどに貼ってもらい、提供リンクで被リンクを集める。
+ */
+import { SITE } from "../site-config";
+import { EMBED_TOOLS, embedSnippet } from "../utils/tool-html";
+
+interface Props {
+	slug: string;
+}
+const { slug } = Astro.props;
+const tool = EMBED_TOOLS[slug];
+const code = tool ? embedSnippet(SITE.origin, slug, tool) : "";
+---
+{
+	tool && (
+		<section class="tes" aria-labelledby="tes-title">
+			<h2 id="tes-title" class="tes__title">このツールをあなたのサイトに設置できます</h2>
+			<p class="tes__lead">
+				社労士事務所・産業医事務所・人事向けブログなどで、無料でお使いいただけます。下のコードを、ページの HTML を書ける場所に貼り付けてください。
+			</p>
+			<textarea class="tes__code" readonly rows="6" aria-label="埋め込み用のコード">{code}</textarea>
+			<div class="tes__row">
+				<button type="button" class="tes__copy" data-tes-copy>コードをコピー</button>
+				<a class="tes__preview" href={`/business/embed/${slug}/`} target="_blank" rel="noopener">埋め込み版を見る</a>
+			</div>
+			<ul class="tes__notes">
+				<li>「提供：はたらくこころ研究所」のリンクは消さずにお使いください。</li>
+				<li>内容は、法改正などに合わせてこちらで更新します。貼り直しは要りません。</li>
+				<li>スクリプトが使えないサイトでも表示されます（高さは自動で変わりません）。</li>
+			</ul>
+		</section>
+	)
+}
+<script is:inline>
+	document.querySelectorAll("[data-tes-copy]").forEach(function (b) {
+		b.addEventListener("click", function () {
+			var t = b.closest(".tes").querySelector(".tes__code");
+			var done = function () { b.textContent = "コピーしました"; };
+			if (navigator.clipboard) navigator.clipboard.writeText(t.value).then(done, function () { t.select(); });
+			else { t.select(); document.execCommand("copy"); done(); }
+		});
+	});
+</script>
+<style>
+	.tes {
+		margin-top: 40px;
+		padding: 24px 24px 20px;
+		border: 1px solid #dceff0;
+		border-radius: 14px;
+		background: #f9fbfc;
+	}
+	.tes__title {
+		margin: 0;
+		font-size: 18px;
+		line-height: 1.5;
+	}
+	.tes__lead {
+		margin: 8px 0 14px;
+		font-size: 14px;
+		line-height: 1.8;
+	}
+	.tes__code {
+		display: block;
+		width: 100%;
+		box-sizing: border-box;
+		padding: 10px 12px;
+		border: 1px solid #ccd9de;
+		border-radius: 8px;
+		background: #fff;
+		font: 12px/1.6 ui-monospace, Menlo, monospace;
+		color: #33475b;
+		resize: vertical;
+	}
+	.tes__row {
+		display: flex;
+		align-items: center;
+		gap: 16px;
+		flex-wrap: wrap;
+		margin-top: 12px;
+	}
+	.tes__copy {
+		padding: 8px 18px;
+		border: 0;
+		border-radius: 8px;
+		background: #2f8389;
+		color: #fff;
+		font: inherit;
+		font-size: 14px;
+		font-weight: 700;
+		cursor: pointer;
+	}
+	.tes__copy:hover {
+		background: #287278;
+	}
+	.tes__preview {
+		font-size: 14px;
+		color: #2f8389;
+	}
+	.tes__notes {
+		margin: 14px 0 0;
+		padding-left: 1.2em;
+		font-size: 12.5px;
+		line-height: 1.8;
+		color: #5b6b78;
+	}
+</style>

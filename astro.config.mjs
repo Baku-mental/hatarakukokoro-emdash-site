@@ -45,5 +45,6 @@ export default defineConfig({
 		"/business/sitemap.xml": { maxAge: 3600, swr: 86400 },
 		"/business/rss.xml": { maxAge: 3600, swr: 86400 },
 		"/sitemap": { maxAge: 3600, swr: 86400 },
+		"/business/embed/[slug]": { maxAge: 3600, swr: 86400 },
 	},
 });
