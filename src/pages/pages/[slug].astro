@@ -40,6 +40,9 @@ const seo = getSeoMeta(page, {
 	siteUrl: Astro.url.origin,
 	path: `/business/${slug}/`,
 });
+// ツールのページは「ツール名｜説明」の「｜」で分け、説明を副題として小さく出す
+const [titleMain, ...titleRest] = String(page.data.title ?? "").split("｜");
+const titleSub = titleRest.join("｜");
 ---
 
 <Base
@@ -54,7 +57,14 @@ const seo = getSeoMeta(page, {
 		<div class:list={["frame page__layout", EMBED_TOOLS[slug] && "page__layout--stack"]}>
 			<header class="page__header">
 				<Breadcrumbs items={[{ label: page.data.title }]} />
-				<h1 class="page__title" {...page.edit.title}>{page.data.title}</h1>
+				{EMBED_TOOLS[slug] && titleSub ? (
+					<h1 class="page__title" {...page.edit.title}>
+						<span class="page__title-main">{titleMain}</span>
+						<span class="page__title-sub">{titleSub}</span>
+					</h1>
+				) : (
+					<h1 class="page__title" {...page.edit.title}>{page.data.title}</h1>
+				)}
 			</header>
 
 			<div class="page__main">
@@ -111,8 +121,30 @@ const seo = getSeoMeta(page, {
 		}
 	}
 
+	.page:has(.page__layout--stack) {
+		padding-block-start: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+	}
+
+	.page__layout--stack .page__header {
+		--crumb-gap: 12px;
+	}
+
 	.page__layout--stack .page__title {
 		max-width: none;
 		font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem);
+	}
+
+	.page__title-main,
+	.page__title-sub {
+		display: block;
+	}
+
+	.page__title-sub {
+		margin-top: 0.4em;
+		font-size: 0.55em;
+		line-height: 1.5;
+		color: var(--color-text-secondary);
+		word-break: auto-phrase;
+		text-wrap: balance;
 	}
 </style>
