@@ -1,9 +1,10 @@
 /**
  * チェックツール（固定ページの htmlBlock に入っている HTML）まわりの共通処理。2026-12-26 追加。
  * - EMBED_TOOLS: よそのサイトに埋め込める（/business/embed/<slug>/ を出す）ツールの一覧
- * - fixToolHtml: 古い Jicoo のフォームへのボタンを、自前の無料相談・資料請求ページにする（計測の印も付ける）
+ * - fixToolHtml: 古い Jicoo のフォームへのボタンを、LINKS の無料相談・資料請求の行き先にする（計測の印も付ける）
  * - toolHtml: 固定ページの本文から htmlBlock の HTML だけを取り出す
  */
+import { LINKS } from "../site-config";
 
 export interface EmbedTool {
 	/** 埋め込み版の <title> と、提供リンクの文言 */
@@ -24,8 +25,8 @@ export const EMBED_TOOLS: Record<string, EmbedTool> = {
 export const EMBED_HIDE = [".msos-cta", ".msm-cta", ".mkf-cta", ".mrc-cta", ".mng-cta"];
 
 const OLD = [
-	{ id: "TsIogv9EWwor", to: "/business/soudan/", target: "tob_contact" },
-	{ id: "37kJrBL59zGV", to: "/business/shiryo/", target: "tob_document" },
+	{ id: "TsIogv9EWwor", to: LINKS.diagnosis, target: "tob_contact" },
+	{ id: "37kJrBL59zGV", to: LINKS.download, target: "tob_document" },
 ];
 
 export function fixToolHtml(html: string, slug: string): string {

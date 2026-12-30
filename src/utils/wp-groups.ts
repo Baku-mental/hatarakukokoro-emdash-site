@@ -13,10 +13,11 @@
  *
  * 組織診断はもう案内しない（2026-12-10 Rioto）。本文の地の文・箇条書きにある組織診断の紹介も、表示のときに外す（cleanDiagnosis）
  */
+import { LINKS } from "../site-config";
 
 const OLD_FORMS: Record<string, { url: string; text?: string }> = {
-	TsIogv9EWwor: { url: "/business/soudan/", text: "無料相談を予約する" },
-	"37kJrBL59zGV": { url: "/business/shiryo/" },
+	TsIogv9EWwor: { url: LINKS.diagnosis, text: "無料相談を予約する" },
+	"37kJrBL59zGV": { url: LINKS.download },
 };
 const CONSULT_TITLE = "まずは無料相談で、今の状況を整理しませんか";
 const CONSULT_TEXT =

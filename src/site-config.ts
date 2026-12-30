@@ -14,13 +14,15 @@ export const SITE = {
 };
 
 /**
- * 申し込み・資料請求のボタンの行き先。2026-12-10 から自前のページ（同じタブで開く）。
- * 以前は Jicoo のフォーム（diagnosis: 組織診断 TsIogv9EWwor、download: 資料請求 37kJrBL59zGV）を新しいタブで開いていた。
- * 記事本文に残っている Jicoo のボタンは utils/wp-groups.ts の OLD_FORMS で表示のときに差し替える
+ * 申し込み・資料請求のボタンの行き先。2026-12-30 から Jicoo に直接つなぐ（Rioto 指定）。
+ * diagnosis: 無料相談の予約（イベント business-mtg）、download: 資料請求のフォーム（37kJrBL59zGV）。
+ * 2026-12-10〜12-30 は自前のページ（/business/soudan/・/business/shiryo/）に送っていた。ページ自体は残してある。
+ * それより前は Jicoo のフォーム（組織診断 TsIogv9EWwor、資料請求 37kJrBL59zGV）を新しいタブで開いていた。
+ * 記事本文に残っている古い Jicoo のボタンは utils/wp-groups.ts の OLD_FORMS で表示のときに差し替える
  */
 export const LINKS = {
-	diagnosis: "/business/soudan/",
-	download: "/business/shiryo/",
+	diagnosis: "https://www.jicoo.com/t/remental/e/business-mtg",
+	download: "https://www.jicoo.com/t/remental/f/37kJrBL59zGV",
 };
 
 /**
