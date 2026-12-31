@@ -23,6 +23,8 @@ import PopularPosts from "../../components/PopularPosts.astro";
 import { COLUMN, DIAGNOSIS_TEXT_HOLD, KIMOCHI, POPULAR_SLUGS } from "../../site-config";
 import KimochiCta from "../../components/KimochiCta.astro";
 import KimochiBlock from "../../components/KimochiBlock.astro";
+import ExtraCta from "../../components/ExtraCta.astro";
+import ExtraCtaBlock from "../../components/ExtraCtaBlock.astro";
 import { groupWpBlocks } from "../../utils/wp-groups";
 import { legacyWpPath } from "../../utils/wp-legacy";
 import { buildToc, linkedSlugs, splitAtFirstH2 } from "../../utils/toc";
@@ -172,7 +174,35 @@ const grouped = isEditing
 // Kimochi の案内を出す記事（site-config.ts の KIMOCHI.slugs）: 「資料ダウンロード」枠と最後の申し込み枠を Kimochi に差し替える。
 // 途中の申し込み枠（会社向け）はそのまま残す。CMS の中身は変えない
 const isKimochi = !isEditing && KIMOCHI.slugs.includes(slug);
-const content = isKimochi ? withKimochi(grouped as Array<Record<string, unknown>>, slug) : grouped;
+const withK = isKimochi ? withKimochi(grouped as Array<Record<string, unknown>>, slug) : grouped;
+// 長い記事は後半にも案内を1つ足す（2026-12-31 Rioto「全体にCTAを強めに」）。既存の案内と同じ節には置かない
+const content = isEditing ? withK : withLateCta(withK as Array<Record<string, unknown>>);
+function withLateCta(blocks: Array<Record<string, unknown>>) {
+	const textOf = (b: Record<string, unknown>) =>
+		((b.children as Array<{ text?: string }> | undefined) ?? []).map((c) => c.text ?? "").join("").trim();
+	const isH2 = (b: Record<string, unknown>) => b._type === "block" && b.style === "h2";
+	const isCta = (b: Record<string, unknown>) =>
+		b._type === "kimochiCta" || (b._type === "kGroup" && (b.variant === "cta-mid" || b.variant === "cta-foot"));
+	const h2 = blocks.map((b, i) => (isH2(b) ? i : -1)).filter((i) => i >= 0);
+	if (h2.length < 5) return blocks;
+	const skip = /^(まとめ|よくある質問|Q&A|FAQ|上司・人事の方へ|人事の方へ)|よくある質問|まとめ：/;
+	// 節 k の範囲: h2[k] から次の H2 の手前まで
+	const sectionHasCta = (k: number) => {
+		const end = k + 1 < h2.length ? h2[k + 1] : blocks.length;
+		return blocks.slice(h2[k], end).some(isCta);
+	};
+	const target = Math.round(h2.length * 0.65);
+	const order = [...h2.keys()].sort((a, b) => Math.abs(a - target) - Math.abs(b - target) || b - a);
+	for (const k of order) {
+		if (k < 2 || skip.test(textOf(blocks[h2[k]]))) continue;
+		// 差し込む位置は H2 の前＝前の節の終わり。前の節にも、この節にも案内がないところだけ
+		if (sectionHasCta(k) || sectionHasCta(k - 1)) continue;
+		const out = blocks.slice();
+		out.splice(h2[k], 0, { _type: "extraCta", _key: `xc-late-${k}`, kimochiSlug: isKimochi ? slug : undefined });
+		return out;
+	}
+	return blocks;
+}
 function withKimochi(blocks: Array<Record<string, unknown>>, s: string) {
 	const lastFoot = blocks.map((b) => b._type === "kGroup" && b.variant === "cta-foot").lastIndexOf(true);
 	const bridges = KIMOCHI.bridges[s] ?? {};
@@ -207,7 +237,7 @@ function withKimochi(blocks: Array<Record<string, unknown>>, s: string) {
 	});
 	return out;
 }
-const contentComponents = { type: { kGroup: WpGroup, kimochiCta: KimochiBlock }, block: PostBlock };
+const contentComponents = { type: { kGroup: WpGroup, kimochiCta: KimochiBlock, extraCta: ExtraCtaBlock }, block: PostBlock };
 
 // 目次（H2・H3）。本文の中（最初の H2 の前）と、パソコンの右の列に出す
 const toc = buildToc(post.data.content);
@@ -382,6 +412,7 @@ const updateDate = showUpdated ? formatDate(updatedAt, "long") : null;
 											)}
 										</nav>
 									)}
+									<ExtraCta variant="top" kimochiSlug={isKimochi ? slug : undefined} />
 									<PortableText value={contentBody} components={contentComponents} />
 								</>
 							)

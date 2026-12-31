@@ -1,0 +1,142 @@
+---
+/**
+ * 記事の冒頭（目次のすぐ下）と後半に足す案内（2026-12-31 Rioto「全体にCTAを強めに」）。
+ * variant: top＝冒頭の小さな案内、late＝長い記事の後半の案内（[slug].astro が H2 の前に差し込む）。
+ * kimochiSlug があれば Kimochi（働く本人向け）、なければ会社向けの無料相談。
+ * GA4 の置き場所は .xc-top＝記事_冒頭、.xc-late＝記事_後半（layouts/Base.astro の PLACES）
+ */
+import { LINKS, kimochiUrl } from "../site-config";
+
+interface Props {
+	variant: "top" | "late";
+	kimochiSlug?: string;
+}
+
+const { variant, kimochiSlug } = Astro.props;
+---
+
+<aside class:list={["xc", `xc-${variant}`, { "xc--kimochi": !!kimochiSlug }]} aria-label="ご案内">
+	{
+		kimochiSlug ? (
+			<>
+				<div class="xc__body">
+					<p class="xc__badge">{variant === "top" ? "ひとりで抱えていませんか" : "読みながら、つらくなった方へ"}</p>
+					<p class="xc__title">
+						{variant === "top" ? "職場の悩みを、公認心理師にオンラインで相談できます" : "その気持ち、公認心理師に話してみませんか"}
+					</p>
+					{variant === "late" && <p class="xc__text">顔を出さずに、スマホから自分のペースで話せます。社内の人に言いにくいことも大丈夫です。</p>}
+				</div>
+				<a class="xc__btn" href={kimochiUrl(kimochiSlug)} target="_blank" rel="noopener" data-cta-target="toc_kimochi">
+					Kimochiで相談してみる
+				</a>
+			</>
+		) : (
+			<>
+				<div class="xc__body">
+					<p class="xc__badge">人事・総務の方へ</p>
+					<p class="xc__title">
+						{variant === "top" ? "社員のメンタルヘルス対策、何から始めるか無料で相談できます" : "社員の相談先づくりを、専門家と一緒に進めませんか"}
+					</p>
+					{variant === "late" && <p class="xc__text">導入を決めていない段階でも大丈夫です。今の体制をうかがい、進め方をご案内します（オンライン）。</p>}
+				</div>
+				<div class="xc__actions">
+					<a class="xc__btn" href={LINKS.diagnosis}>無料相談を予約する</a>
+					<a class="xc__sub" href={LINKS.download}>サービス資料を見る</a>
+				</div>
+			</>
+		)
+	}
+</aside>
+
+<style>
+	.xc {
+		container-type: inline-size;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--spacing-3) var(--spacing-5);
+		margin-block: var(--spacing-6);
+		padding: var(--spacing-4) var(--spacing-5);
+		border: 1px solid var(--color-teal-pale);
+		border-left: 5px solid var(--color-teal);
+		border-radius: 10px;
+		background: var(--color-teal-bg);
+	}
+
+	.xc-late {
+		padding: var(--spacing-5) var(--spacing-6);
+		border-left-width: 1px;
+		border-top: 5px solid var(--color-teal);
+	}
+
+	.xc__body {
+		flex: 1 1 18rem;
+		min-width: 0;
+	}
+
+	.xc .xc__badge {
+		margin: 0;
+		font-size: 0.8rem;
+		font-weight: 700;
+		color: var(--color-teal-dark);
+	}
+
+	.xc .xc__title {
+		margin: var(--spacing-1) 0 0;
+		font-weight: 700;
+		line-height: 1.5;
+		color: var(--color-navy);
+	}
+
+	.xc-late .xc__title {
+		font-size: 1.1rem;
+	}
+
+	.xc .xc__text {
+		margin: var(--spacing-2) 0 0;
+		font-size: 0.9rem;
+		line-height: 1.7;
+	}
+
+	.xc__actions {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: var(--spacing-2);
+	}
+
+	.xc .xc__btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 48px;
+		padding: 10px 28px;
+		border-radius: 10px;
+		background: var(--color-teal);
+		color: #ffffff;
+		font-weight: 700;
+		text-decoration: none;
+		white-space: nowrap;
+		transition: background-color 0.15s;
+	}
+
+	.xc .xc__btn::after {
+		content: " →";
+	}
+
+	.xc .xc__btn:hover {
+		background: var(--color-teal-dark);
+	}
+
+	.xc .xc__sub {
+		font-size: 0.85rem;
+		color: var(--color-teal-dark);
+	}
+
+	@container (max-width: 520px) {
+		.xc__btn,
+		.xc__actions {
+			width: 100%;
+		}
+	}
+</style>

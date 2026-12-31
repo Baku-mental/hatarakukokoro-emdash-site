@@ -1,0 +1,12 @@
+---
+/** 本文の中に差し込む後半の案内（[slug].astro の extraCta ブロック）。中身は ExtraCta */
+import ExtraCta from "./ExtraCta.astro";
+
+interface Props {
+	node: { kimochiSlug?: string };
+}
+
+const { node } = Astro.props;
+---
+
+<ExtraCta variant="late" kimochiSlug={node.kimochiSlug} />
