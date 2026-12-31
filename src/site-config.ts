@@ -121,6 +121,13 @@ export const KIMOCHI = {
 		"taishoku-saishubi-aisatsu", // 12/26 公開
 		"shinnenkai-ikitakunai", // 1/4 公開
 		"tokiutsu-shigoto", // 1/5 公開
+		"joshi-genin-taicho", // 1/8 公開
+		"kasuhara-kaisha-taio", // 1/9 公開
+		"shigoto-yametai-amae", // 1/3 公開
+		"kyushoku-taishoku-docchi", // 1/6 公開
+		"shigoto-muitenai", // 1/7 公開
+		"shigoto-tsukareta", // 1/10 公開
+		"taicho-furyo-taishoku", // 1/11 公開
 	],
 	/**
 	 * 案内の前に置く「つなぎ」の段落（2026-12-05 Rioto「CTA の前に自然に Kimochi への流れを」）。
