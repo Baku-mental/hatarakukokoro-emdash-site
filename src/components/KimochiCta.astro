@@ -36,18 +36,10 @@ const href = kimochiUrl(slug);
 
 {
 	variant === "foot" && (
-		<aside class="kc-card kc-card--foot" aria-label="Kimochi のご案内">
-			<div class="kc-grid kc-grid--foot">
-				<div class="kc-body">
-					<p class="kc-title kc-title--lg"><span class="kc-mark">その悩み、ひとりで抱えなくて大丈夫です</span></p>
-					<p class="kc-text">Kimochiは、公認心理師にスマホで相談できるオンラインカウンセリングです。顔を出さずに、自分のペースで話せます。</p>
-				</div>
-				<img class="kc-img kc-img--foot" src="/business/images/kimochi/kimochi-cta-man.jpg" width="440" height="406" alt="" loading="lazy" decoding="async" />
-				<a class="kc-btn" href={href} target="_blank" rel="noopener" data-cta-target="toc_kimochi">
-					Kimochiを見てみる
-					<svg class="kc-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
-				</a>
-			</div>
+		<aside class="kc-card kc-card--foot kc-card--banner" aria-label="Kimochi のご案内">
+			<a class="kc-banner" href={href} target="_blank" rel="noopener" data-cta-target="toc_kimochi">
+				<img src="/business/images/kimochi/kimochi-banner-960.jpg" width="960" height="960" alt="仕事や職場で不安やストレスを感じていませんか？ 公認心理師に相談できるオンラインカウンセリング Kimochi。初月限定特別価格 2,980円〜（税込3,278円〜）、通常税込価格4,840円から30%OFF。詳しくはこちら" loading="lazy" decoding="async" />
+			</a>
 			<p class="kc-tob">
 				<a href={LINKS.diagnosis}>
 					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
@@ -61,14 +53,9 @@ const href = kimochiUrl(slug);
 {
 	variant === "rail" && (
 		<div class="kc-rail-wrap">
-			<aside class="kc-card kc-card--rail" aria-label="Kimochi のご案内">
-				<p class="kc-badge">働く人のためのカウンセリング</p>
-				<p class="kc-title"><span class="kc-mark">仕事の悩みを、公認心理師に相談</span></p>
-				<p class="kc-text">職場のストレスや人間関係の悩みを、オンラインで気軽に話せます。</p>
-				<img class="kc-img kc-img--rail" src="/business/images/kimochi/kimochi-cta-woman.jpg" width="600" height="271" alt="" loading="lazy" decoding="async" />
-				<a class="kc-btn" href={href} target="_blank" rel="noopener" data-cta-target="toc_kimochi">
-					Kimochiを見てみる
-					<svg class="kc-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+			<aside class="kc-card kc-card--rail kc-card--banner" aria-label="Kimochi のご案内">
+				<a class="kc-banner" href={href} target="_blank" rel="noopener" data-cta-target="toc_kimochi">
+					<img src="/business/images/kimochi/kimochi-banner-600.jpg" width="600" height="600" alt="仕事や職場で不安やストレスを感じていませんか？ 公認心理師に相談できるオンラインカウンセリング Kimochi。初月限定特別価格 2,980円〜（税込3,278円〜）、通常税込価格4,840円から30%OFF。詳しくはこちら" loading="lazy" decoding="async" />
 				</a>
 			</aside>
 		</div>
@@ -76,6 +63,42 @@ const href = kimochiUrl(slug);
 }
 
 <style>
+	/* 2026-12-31 Rioto 作成のバナー（1200×1200 を 960・600 に縮小）。記事の最後と右の列 */
+	.kc-card--banner {
+		padding: 0;
+		border: 0;
+		background: transparent;
+	}
+
+	.kc-banner {
+		display: block;
+		max-width: 480px;
+		margin-inline: auto;
+		border-radius: 12px;
+		overflow: hidden;
+		box-shadow: 0 4px 16px rgb(0 47 87 / 0.12);
+		transition: opacity 0.15s;
+	}
+
+	.kc-banner:hover {
+		opacity: 0.9;
+	}
+
+	.kc-banner img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.kc-card--rail.kc-card--banner .kc-banner {
+		max-width: none;
+	}
+
+	.kc-card--banner .kc-tob {
+		margin-top: 0.75rem;
+		text-align: center;
+	}
+
 	.kc-card {
 		container-type: inline-size;
 		margin-block: 2rem;
