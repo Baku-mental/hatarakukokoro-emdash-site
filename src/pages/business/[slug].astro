@@ -18,6 +18,7 @@ import SideBanner from "../../components/SideBanner.astro";
 import SpotCard from "../../components/SpotCard.astro";
 import RailCta from "../../components/RailCta.astro";
 import CtaDock from "../../components/CtaDock.astro";
+import PcDock from "../../components/PcDock.astro";
 import PostBlock from "../../components/PostBlock.astro";
 import PopularPosts from "../../components/PopularPosts.astro";
 import { COLUMN, DIAGNOSIS_TEXT_HOLD, KIMOCHI, POPULAR_SLUGS } from "../../site-config";
@@ -445,6 +446,7 @@ const updateDate = showUpdated ? formatDate(updatedAt, "long") : null;
 	</article>
 
 	<CtaDock kimochiSlug={isKimochi ? slug : undefined} />
+	<PcDock kimochiSlug={isKimochi ? slug : undefined} />
 
 	{
 		otherPostsWithTags.length > 0 && (

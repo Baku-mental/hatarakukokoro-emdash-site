@@ -89,7 +89,8 @@ export const SIDE_BANNER = {
  * リンクには ?ref=hataraku と UTM（utm_campaign は記事のスラッグ）を付ける。GA4 では cta_target=toc_kimochi
  */
 export const KIMOCHI = {
-	href: "https://kimochi-care.net/lp_v2_work/",
+	/** 2026-12-31 Rioto「直でいい」: LP（https://kimochi-care.net/lp_v2_work/）をやめ、登録ページへ直接 */
+	href: "https://kimochi-mental.com/client/register",
 	/** 第1段（2026-12 から約2週間）: 悩む本人が読んでいる記事6本 */
 	slugs: [
 		"crusher-joshi",

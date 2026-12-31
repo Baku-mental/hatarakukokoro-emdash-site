@@ -1,0 +1,230 @@
+---
+/**
+ * パソコンの記事ページで、画面の下に出しっぱなしにする申し込み（2026-12-31 Rioto 依頼、参考はスクショ）。
+ * 真ん中下に横長のボタン、右下に小さなカード（× で閉じられる、そのページだけ）。
+ * 少しスクロールしたら出し、フッターが見えたら隠す。スマホ・タブレット（1100px 未満）は CtaDock を使うので出さない
+ */
+import { LINKS, kimochiUrl } from "../site-config";
+
+interface Props {
+	/** Kimochi の案内を出す記事のときだけ、そのスラッグ */
+	kimochiSlug?: string;
+}
+
+const { kimochiSlug } = Astro.props;
+const k = kimochiSlug ? kimochiUrl(kimochiSlug) : "";
+---
+
+<div class="pc-dock" data-pc-dock hidden>
+	<div class="pc-dock__card" data-pc-dock-card>
+		<button type="button" class="pc-dock__close" data-pc-dock-close aria-label="閉じる">
+			<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+		</button>
+		{
+			kimochiSlug ? (
+				<>
+					<p class="pc-dock__text">
+						公認心理師150名以上のカウンセリング
+						<br />
+						<strong>初月30%OFF</strong>（税込3,278円から）
+					</p>
+					<a href={k} class="pc-dock__more" target="_blank" rel="noopener" data-cta-target="toc_kimochi">
+						登録ページへ進む
+					</a>
+				</>
+			) : (
+				<>
+					<p class="pc-dock__text">
+						人事・総務の方へ
+						<br />
+						<strong>職場のメンタルヘルス対策</strong>の資料
+					</p>
+					<a href={LINKS.download} class="pc-dock__more">
+						資料をダウンロード
+					</a>
+				</>
+			)
+		}
+	</div>
+	<div class="pc-dock__bar">
+		{
+			kimochiSlug ? (
+				<a href={k} class="pc-dock__btn" target="_blank" rel="noopener" data-cta-target="toc_kimochi">
+					Kimochi に登録してカウンセリングを予約
+				</a>
+			) : (
+				<>
+					<p class="pc-dock__label">＼ メンタルヘルス対策を導入して働きやすい職場へ ／</p>
+					<a href={LINKS.diagnosis} class="pc-dock__btn">
+						日程を見て無料相談を予約する
+					</a>
+				</>
+			)
+		}
+	</div>
+</div>
+
+<script>
+	const dock = document.querySelector<HTMLElement>("[data-pc-dock]");
+	if (dock && window.matchMedia("(min-width: 1100px)").matches) {
+		let started = false;
+		let footerVisible = false;
+		const update = () => {
+			dock.hidden = !started || footerVisible;
+		};
+		const onScroll = () => {
+			if (!started && window.scrollY > window.innerHeight * 0.5) {
+				started = true;
+				update();
+				window.removeEventListener("scroll", onScroll);
+			}
+		};
+		window.addEventListener("scroll", onScroll, { passive: true });
+		onScroll();
+
+		const footer = document.querySelector(".site-footer");
+		if (footer) {
+			new IntersectionObserver((entries) => {
+				footerVisible = entries.some((e) => e.isIntersecting);
+				update();
+			}).observe(footer);
+		}
+
+		dock.querySelector("[data-pc-dock-close]")?.addEventListener("click", () => {
+			dock.querySelector<HTMLElement>("[data-pc-dock-card]")?.remove();
+		});
+	}
+</script>
+
+<style>
+	.pc-dock {
+		display: none;
+	}
+
+	@media (min-width: 1100px) {
+		.pc-dock {
+			display: block;
+		}
+
+		.pc-dock[hidden] {
+			display: none;
+		}
+
+		/* 2026-12-31: スマホと同じく、画面の下いっぱいの白い帯の真ん中に（会社向けは上に小さな一文） */
+		.pc-dock__bar {
+			position: fixed;
+			inset-inline: 0;
+			bottom: 0;
+			z-index: 40;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 6px;
+			padding: 10px 24px 12px;
+			background: #ffffff;
+			box-shadow: 0 -4px 16px rgb(0 47 87 / 0.12);
+		}
+
+		.pc-dock__label {
+			margin: 0;
+			font-size: 0.85rem;
+			font-weight: 700;
+			line-height: 1.2;
+			color: var(--color-navy);
+		}
+
+		.pc-dock__btn {
+			position: relative;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: min(480px, calc(100vw - 48px));
+			min-height: 52px;
+			padding: 0 48px;
+			border-radius: 4px;
+			background: #efb03d;
+			color: #ffffff;
+			font-size: 1rem;
+			font-weight: 700;
+			letter-spacing: 0.04em;
+			text-decoration: none;
+			transition: background-color 0.15s;
+		}
+
+		.pc-dock__btn::after {
+			content: "";
+			position: absolute;
+			right: 24px;
+			top: 50%;
+			width: 10px;
+			height: 10px;
+			border-top: 2px solid currentColor;
+			border-right: 2px solid currentColor;
+			transform: translateY(-50%) rotate(45deg);
+		}
+
+		.pc-dock__btn:hover {
+			background: #e09a1f;
+		}
+
+		.pc-dock__card {
+			position: fixed;
+			right: 24px;
+			bottom: 112px;
+			z-index: 41;
+			width: 340px;
+			padding: 20px 24px 16px;
+			border-radius: 16px;
+			background: #fffdf9;
+			box-shadow: 0 6px 24px rgb(0 47 87 / 0.15);
+			text-align: center;
+		}
+
+		.pc-dock__text {
+			margin: 0 0 10px;
+			font-size: 0.85rem;
+			line-height: 1.7;
+			color: var(--color-text, #171717);
+		}
+
+		.pc-dock__text strong {
+			font-size: 1rem;
+		}
+
+		.pc-dock__more {
+			display: inline-block;
+			font-size: 1.05rem;
+			font-weight: 700;
+			color: var(--color-teal-dark);
+			text-decoration: none;
+		}
+
+		.pc-dock__more::after {
+			content: " ›";
+		}
+
+		.pc-dock__more:hover {
+			text-decoration: underline;
+		}
+
+		.pc-dock__close {
+			position: absolute;
+			top: 8px;
+			right: 8px;
+			display: grid;
+			place-items: center;
+			width: 28px;
+			height: 28px;
+			padding: 0;
+			border: 0;
+			background: transparent;
+			color: #555555;
+			cursor: pointer;
+		}
+
+		.pc-dock__close svg {
+			width: 16px;
+			height: 16px;
+		}
+	}
+</style>

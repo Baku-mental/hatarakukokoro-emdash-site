@@ -1,5 +1,5 @@
 ---
-/** パソコンの右の列の一番下に置く、小さな申し込みカード。読み進めても画面に残る（sticky） */
+/** パソコンの右の列の一番下に置く、小さな申し込みカード。2026-12-31 Rioto「追従じゃなくていい」で画面に残す（sticky）のをやめた（追従はパソコンの下の固定ボタン PcDock に任せる） */
 import { LINKS } from "../site-config";
 ---
 
@@ -20,8 +20,6 @@ import { LINKS } from "../site-config";
 	}
 
 	.rail-cta {
-		position: sticky;
-		top: var(--spacing-6);
 		padding: var(--spacing-6);
 		border: 1px solid var(--color-teal-pale);
 		border-radius: 12px;
@@ -48,7 +46,8 @@ import { LINKS } from "../site-config";
 	}
 
 	.rail-cta__btn {
-		display: block;
+		/* block だと文字が上に寄るので flex で上下の真ん中に（2026-12-31 Rioto「ズレている」） */
+		display: flex;
 		width: 100%;
 		margin-top: var(--spacing-4);
 		text-align: center;
