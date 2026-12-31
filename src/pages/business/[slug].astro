@@ -418,14 +418,14 @@ const updateDate = showUpdated ? formatDate(updatedAt, "long") : null;
 							)
 						}
 					</div>
-					<SideBanner class="banner--inline" />
+					{!isKimochi && <SideBanner class="banner--inline" />}
 					<SpotCard class="banner--inline" ref="hataraku-article" />
 					<AuthorBox />
 					<PopularPosts posts={popularPosts} class="popular--inline" />
 				</div>
 
 				<div class="post-rail">
-					<SideBanner class="banner--rail" />
+					{!isKimochi && <SideBanner class="banner--rail" />}
 					<SpotCard class="banner--rail" ref="hataraku-rail" />
 
 					<PopularPosts
