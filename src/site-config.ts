@@ -35,7 +35,8 @@ export const LINKS = {
  */
 export const SOUDAN = {
 	path: "/business/soudan/",
-	jicooUrl: "https://www.jicoo.com/t/remental/e/business",
+	/** 2026-12-31 Rioto「business-mtg に統一」（それまでは e/business） */
+	jicooUrl: "https://www.jicoo.com/t/remental/e/business-mtg",
 };
 
 /**
